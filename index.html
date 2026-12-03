@@ -695,11 +695,7 @@ button.app-back-brand{left:16px;top:55px}
 .mb-summary .mb-position-switch{padding-inline:0;border-radius:0;background:transparent;border-bottom:1px solid #383838}
 .mir-boards.mt-page .mb-position-switch{margin-top:2cqw;padding:1.3cqw 2cqw;min-height:max(44px,8cqw);font:400 3cqw/1.4 Poppins,sans-serif}
 .mir-boards.mt-page .mb-summary .mb-position-switch{padding-inline:0}
-.mb-class-control{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0;color:#bdbdbd;font:var(--app-caption)}
-.mb-class-control select{width:auto;max-width:66%;min-height:44px;padding:6px 9px;border:1px solid #424242;border-radius:10px;color:#fff;background:#242424;color-scheme:dark;font:400 13px/18px var(--app-font)}
-.mb-class-control select:focus-visible,.mb-position-switch:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.mir-boards .mb-class-control{font:400 2.6cqw/1.4 Poppins,sans-serif}
-.mir-boards .mb-class-control select{font:400 2.9cqw/1.4 Poppins,sans-serif}
+.mb-position-switch:focus-visible{outline:2px solid #fff;outline-offset:2px}
 
 </style>
 <style>
@@ -1375,7 +1371,7 @@ button.app-back-brand{left:16px;top:55px}
       <dt>A streak might help Linda notice progress.</dt><dd>Her personal streak lives in My Progress. A shared milestone starts when the team is together. I’d test whether celebrating together helps or makes a member feel responsible when life gets busy.</dd>
       <dt>Some members will want a phone companion.</dt><dd>The app is new. I’m assuming some members will save a recommendation there. I’d compare that route with trying a class and joining directly on the Mirror.</dd>
       <dt>Members understand who can see an update.</dt><dd>Linda can choose to share a streak with the whole Community, post to her team or keep her progress private. I’d ask who she expects to see each update, including family walking past the Mirror.</dd>
-      <dt>Members might enjoy comparing scores on a class they know.</dt><dd>The Mirror already shows a Class Score during a workout. The prototype compares each member’s best score for the same class over the last 28 days. I’d confirm with MAGIC how scoring works across repeat attempts, then test whether seeing nearby members gives Linda a reason to return.</dd>
+      <dt>Monthly reps could give members a fresh reason to check in.</dt><dd>Each optional leaderboard adds up the reps recorded in completed workouts since the first of the month. I’d test whether seeing nearby members encourages Linda to come back, especially if she joins late in the month.</dd>
     </dl></section>
 </article>
 <article class="story" data-story="next" hidden>
@@ -2169,21 +2165,34 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
   ];
   const canonicalId = id => id === 'arms-shoulders' ? 'upper-body' : id;
   const valid = score => Number.isFinite(score) && score >= 0;
-  function best(entries, id, now=Date.now()) {
-    const since = new Date(now);
-    since.setHours(0,0,0,0);
-    since.setDate(since.getDate()-27);
-    let result = null;
-    for (const entry of entries || []) {
-      const at = Date.parse(entry.at);
-      if (canonicalId(entry.id) === id && valid(entry.classScore) && at >= since && at <= now) {
-        result = result === null ? entry.classScore : Math.max(result,entry.classScore);
-      }
-    }
-    return result;
-  }
   const example = id => classes.find(item=>item.id === canonicalId(id))?.exampleScore;
-  window.MagicClassScores = {classes, best, example, valid};
+  window.MagicClassScores = {example, valid};
+})();
+
+</script><script>
+(() => {
+  'use strict';
+
+  const valid = reps => Number.isSafeInteger(reps) && reps >= 0;
+
+  function total(entries, now = Date.now()) {
+    const end = new Date(now);
+    const start = new Date(end.getFullYear(), end.getMonth(), 1);
+    const countedSessions = new Set();
+    let reps = null;
+
+    for (const entry of entries || []) {
+      if (!entry || !valid(entry.reps) || entry.at == null) continue;
+      const at = new Date(entry.at).getTime();
+      if (!(at >= start && at <= end)) continue;
+      if (entry.sessionId && countedSessions.has(entry.sessionId)) continue;
+      if (entry.sessionId) countedSessions.add(entry.sessionId);
+      reps = (reps ?? 0) + entry.reps;
+    }
+    return reps;
+  }
+
+  window.MagicMonthlyReps = { total, valid };
 })();
 
 </script><script>
@@ -2214,9 +2223,8 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
     };
   }
 
-  const classScores=window.MagicClassScores;
-  const defaultClass=classScores.classes.find(item=>item.id==='fusion');
-  const compareClass=record=>classScores.classes.find(item=>item.id===record?.classId)||defaultClass;
+  const monthFormat=new Intl.DateTimeFormat('en-GB',{month:'long',year:'numeric'});
+  const monthLabel=()=>monthFormat.format(new Date());
 
   function sampleMembers() {
     const members = [];
@@ -2230,21 +2238,16 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
     const womenOptIns=new Set(['Grace','Maya','Isha','Tess','Toni','Zoe','Lara','Beth','Nina','Gia','Luz']);
     const over50OptIns=new Set(['Grace','Ollie','Isha','Pip','Zoe','Dev','Beth','Jules','Bo','Sim']);
     const workouts=random(716203);
-    // Each sample entry represents a recorded Class Score. The demo does not calculate points from exercise.
-    const now=Date.now();
-    function sampleScores(){
-      const entries=[];
-      for(const item of classScores.classes){
-        if(workouts()<.27)continue;
-        const range=2*Math.round(item.exampleScore*.32/5)+1;
-        const points=item.exampleScore+(Math.floor(workouts()*range)-Math.floor(range/2))*5;
-        const daysAgo=Math.floor(workouts()*35);
-        entries.push({id:item.id,classScore:points,at:new Date(now-daysAgo*86400000).toISOString()});
+    // The fictional roster has dated workouts with rep totals, just like the member's history.
+    function sampleWorkouts(){
+      const sessions=[];
+      for(let day=1+Math.floor(workouts()*6);day<=31;day+=2+Math.floor(workouts()*5)){
+        sessions.push({day,reps:(2+Math.floor(workouts()*5))*(5+Math.floor(workouts()*12))});
       }
-      return Object.fromEntries(classScores.classes.map(item=>[item.id,classScores.best(entries,item.id,now)]));
+      return sessions;
     }
     familiar.forEach(([name,goal,newMember=false])=>members.push({
-      name,scores:sampleScores(),photo:name.toLowerCase(),all:true,new:newMember,
+      name,sessions:sampleWorkouts(),photo:name.toLowerCase(),all:true,new:newMember,
       women:womenOptIns.has(name),over50:over50OptIns.has(name),twice:goal===2
     }));
     const draw=random(794153);
@@ -2260,36 +2263,41 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
       const goal=goalChoice<.18?1:goalChoice<.56?2:goalChoice<.83?3:4;
       const all=draw()<.70, twice=draw()<.76&&goal===2, newBoard=draw()<.73&&newMember;
       const over50=draw()<.30, women=identity.womenBoardEligible&&cohortDraw()<.68;
-      members.push({name:identity.name+' '+last,scores:sampleScores(),all,new:newBoard,women,over50,twice});
+      members.push({name:identity.name+' '+last,sessions:sampleWorkouts(),all,new:newBoard,women,over50,twice});
     }
     return members;
   }
 
   const members=sampleMembers();
   const compareNames=new Intl.Collator('en-GB',{sensitivity:'base'}).compare;
-  const byScore=(left,right)=>right.score-left.score||compareNames(left.name,right.name);
+  const byReps=(left,right)=>right.reps-left.reps||compareNames(left.name,right.name);
   const cohorts=Object.fromEntries(boards.map(board=>[
     board.id,members.filter(person=>person[board.id])
   ]));
-  // Keep each portrait attached to the same sample member across boards and devices.
+  // Preserve each sample member's portrait across boards and across months.
   let nextPhoto=1;
-  function assignPhoto(person){
-    if(person&&!person.photo&&nextPhoto<=64)person.photo='community-'+String(nextPhoto++).padStart(2,'0');
+  for(const person of members){
+    if(!person.photo&&nextPhoto<=64)person.photo='community-'+String(nextPhoto++).padStart(2,'0');
   }
-  const rankedCohorts={};
-  for(const board of boards){
-    rankedCohorts[board.id]={};
-    for(const item of classScores.classes){
-      const ranked=cohorts[board.id].filter(person=>person.scores[item.id]!==null)
-        .map(person=>({person,name:person.name,score:person.scores[item.id]})).sort(byScore);
-      rankedCohorts[board.id][item.id]=ranked;
-      const anchor=ranked.findIndex(person=>byScore(person,{name:'Linda',score:item.exampleScore})>=0);
-      if(anchor>=0){assignPhoto(ranked[anchor-1]?.person);assignPhoto(ranked[anchor]?.person);}
-      if(ranked.length)assignPhoto(ranked[0].person);
+
+  let cachedDay='', rankedCohorts={};
+  function cohortStandings(id,now){
+    const date=new Date(now),year=date.getFullYear(),month=date.getMonth(),day=date.getDate();
+    const dayKey=[year,month,day].join('-');
+    if(cachedDay!==dayKey){
+      const ranked=[];
+      for(const person of members){
+        const entries=person.sessions.filter(session=>session.day<=day).map(session=>({
+          at:new Date(year,month,session.day).toISOString(),reps:session.reps
+        }));
+        const reps=window.MagicMonthlyReps.total(entries,now);
+        if(reps!==null)ranked.push({...person,reps});
+      }
+      ranked.sort(byReps);
+      rankedCohorts=Object.fromEntries(boards.map(board=>[board.id,ranked.filter(person=>person[board.id])]));
+      cachedDay=dayKey;
     }
-  }
-  for(const list of Object.values(cohorts)){
-    for(let i=0;i<list.length&&nextPhoto<=64;i+=97)assignPhoto(list[i]);
+    return rankedCohorts[id];
   }
   const icons = {
     members:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m0-15a3 3 0 0 1 0 6m2 3a5 5 0 0 1 4 5"/>',
@@ -2305,7 +2313,6 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
   let currentPage = 0;
   let browsingAll = false;
   let previewOwnPlace = true;
-  let previewClass = defaultClass.id;
 
   function membership(data,id){
     return data.leaderboardMemberships?.[id];
@@ -2328,7 +2335,7 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
     if(data.boardsHidden)return '<p class="mt-copy">Leaderboards are hidden in Community.</p>'+action('Show leaderboards','lb:show');
     const joined=joinedSummaries(data,progress);
     const available=cards(data,progress,{availableOnly:true});
-    const intro=joined?'':'<p class="mt-copy">Compare your best Class Score with members who took the same Mirror class in the last 28 days.</p>';
+    const intro=joined?'':'<p class="mt-copy">See how many reps members have recorded across their workouts this calendar month.</p>';
     return intro+joined+(available?'<h2 class="mb-label">Explore leaderboards</h2><div class="mb-group">'+available+'</div>':'')+
       '<button type="button" class="mb-text-action" data-action="board">Leaderboard settings '+chevron+'</button>';
   }
@@ -2341,27 +2348,23 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
   function positionSwitch(board,record){
     return '<button type="button" class="mb-switch mb-position-switch" role="switch" aria-checked="'+!!record.own+'" aria-label="Show my position on '+board.title+'" data-action="lb:own:'+board.id+'"><span>Show my position</span><i aria-hidden="true"></i></button>';
   }
-  function classSelector(board,item){
-    const options=classScores.classes.map(option=>'<option value="'+option.id+'"'+(option.id===item.id?' selected':'')+'>'+escape(option.name)+'</option>').join('');
-    return '<label class="mb-class-control"><span>Compare class</span><select data-board-class="'+board.id+'" aria-label="Compare class on '+board.title+'">'+options+'</select></label>';
-  }
   function preferences(data){
     return '<div class="mb-group">'+switchButton('Show leaderboards in Community','Choose whether the leaderboard directory appears in Community.','lb:display',!data.boardsHidden)+'</div>'+
       (boards.some(b=>membership(data,b.id)) ? '<h2 class="mb-label">My leaderboards</h2><div class="mb-group">'+boards.filter(b=>membership(data,b.id)).map(b=>'<button type="button" class="mb-row" data-action="lb:open:'+b.id+'"><span class="mb-icon">'+icon(b.icon)+'</span><span class="mb-row-copy"><strong>'+b.title+'</strong><small>Manage my place and visibility</small></span>'+chevron+'</button>').join('')+'</div>' : '');
   }
   function positions(board,record,data){
-    const item=compareClass(record);
-    const ordered=rankedCohorts[board.id][item.id].map(row=>({name:row.name,photo:row.person.photo,score:row.score}));
-    const ownScore=record.own||record.listed?classScores.best(data.workoutHistory||[],item.id):null;
-    if(ownScore!==null){
-      const person={name:data.name||'You',score:ownScore,me:true,photo:'you'};
-      const next=ordered.findIndex(other=>byScore(other,person)>0);
+    const now=Date.now();
+    const ordered=cohortStandings(board.id,now).slice();
+    const reps=record.own||record.listed?window.MagicMonthlyReps.total(data.workoutHistory||[],now):null;
+    if(reps!==null){
+      const person={name:data.name||'You',reps,me:true,photo:'you'};
+      const next=ordered.findIndex(other=>byReps(other,person)>0);
       ordered.splice(next<0?ordered.length:next,0,person);
     }
     let place=0;
     const rows=[];
     ordered.forEach((person,i)=>{
-      if(i===0||ordered[i-1].score!==person.score)place=i+1;
+      if(i===0||ordered[i-1].reps!==person.reps)place=i+1;
       // A member can stay publicly listed while hiding their own row on this device.
       if(!person.me||record.own)rows.push({person,place});
     });
@@ -2369,8 +2372,8 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
   }
   function rankRow({person,place}){
     const portrait=window.MagicPortrait.image(person.photo,person.name);
-    const score=number.format(person.score);
-    return '<div class="mb-rank'+(person.me?' mb-mine':'')+'"'+(person.me?' tabindex="-1" aria-current="true"':'')+'><span class="mb-num" aria-label="Place '+number.format(place)+'">'+number.format(place)+'</span><span class="mb-rank-avatar" aria-hidden="true">'+portrait+'</span><b>'+escape(person.name)+(person.me?' (you)':'')+'</b><small aria-label="'+score+' Class Score">'+score+'</small></div>';
+    const reps=number.format(person.reps);
+    return '<div class="mb-rank'+(person.me?' mb-mine':'')+'"'+(person.me?' tabindex="-1" aria-current="true"':'')+'><span class="mb-num" aria-label="Place '+number.format(place)+'">'+number.format(place)+'</span><span class="mb-rank-avatar" aria-hidden="true">'+portrait+'</span><b>'+escape(person.name)+(person.me?' (you)':'')+'</b><small aria-label="'+reps+' reps this month">'+reps+'</small></div>';
   }
   function nearby(rows,limit){
     const ownIndex=rows.findIndex(row=>row.person.me);
@@ -2381,8 +2384,8 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
   function aroundYou(rows,record,limit){
     if(!record.own)return '<p class="mb-summary-metric">Your position is hidden from your view.</p>';
     const neighbours=nearby(rows,limit);
-    if(!neighbours.length)return '<p class="mb-summary-metric">Complete '+escape(compareClass(record).name)+' on the Mirror to record a Class Score and see your position. Scores count for 28 days.</p>';
-    return '<p class="mb-summary-metric">Around you · Last 28 days</p><div class="mb-rank-head"><span>Place</span><span>Class Score</span></div><div class="mb-summary-rows">'+neighbours.map(rankRow).join('')+'</div>';
+    if(!neighbours.length)return '<p class="mb-summary-metric">Record reps in a workout to see your position for '+monthLabel()+'.</p>';
+    return '<p class="mb-summary-metric">Around you · '+monthLabel()+'</p><div class="mb-rank-head"><span>Place</span><span>Reps this month</span></div><div class="mb-summary-rows">'+neighbours.map(rankRow).join('')+'</div>';
   }
   function joinedBoard(board,data,progress){
     const reason=restriction(board,data,progress);
@@ -2395,7 +2398,7 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
       content='<p class="mb-summary-paused">'+reason+'. Your place is paused.</p>';
     }else{
       const rows=positions(board,record,data);
-      content=classSelector(board,compareClass(record))+aroundYou(rows,record,3);
+      content=aroundYou(rows,record,3);
     }
     return '<article class="mb-summary" aria-label="'+board.title+' standings">'+header+positionSwitch(board,record)+content+link+'</article>';
   }
@@ -2424,8 +2427,8 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
     if(!browsingAll)return '<div class="mb-nearby">'+aroundYou(rows,record,5)+'</div><button type="button" class="mb-inline" data-action="lb:browse">Browse all standings</button>';
     const offset=currentPage*pageSize;
     const mine=rows.some(row=>row.person.me)?'<button type="button" class="mb-inline" data-action="lb:mine">Around me</button>':'';
-    return '<div class="mb-table-title"><h2 class="mb-label">All standings · Last 28 days</h2>'+mine+'</div>'+
-      pagination(currentPage,rows.length)+'<div class="mb-rank-head"><span>Place</span><span>Class Score</span></div><div class="mb-ranks" tabindex="-1">'+rows.slice(offset,offset+pageSize).map(rankRow).join('')+'</div>'+pagination(currentPage,rows.length,true);
+    return '<div class="mb-table-title"><h2 class="mb-label">All standings · '+monthLabel()+'</h2>'+mine+'</div>'+
+      pagination(currentPage,rows.length)+'<div class="mb-rank-head"><span>Place</span><span>Reps this month</span></div><div class="mb-ranks" tabindex="-1">'+rows.slice(offset,offset+pageSize).map(rankRow).join('')+'</div>'+pagination(currentPage,rows.length,true);
   }
   function bringIntoView(selector,block='start',root){
     const target=typeof document==='undefined'?null:(root||document.querySelector('#team-content'))?.querySelector(selector);
@@ -2438,8 +2441,8 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
     const reason=restriction(board,data,progress);
     const heading='<div class="mb-heading"><span class="mb-icon">'+icon(board.icon)+'</span><div><h2>'+board.title+'</h2><p>'+memberCount(board,data,progress)+'</p></div></div>';
     if(reason)return heading+(record?positionSwitch(board,record):'')+'<p class="mt-copy">'+reason+'.</p>'+action(record?'Leave this leaderboard':'Back to leaderboards',record?'lb:leave':'back',false);
-    if(!record)return heading+'<p class="mb-about">'+board.summary+'</p>'+classSelector(board,compareClass({classId:previewClass}))+'<div class="mb-info"><h3>How places work</h3><p>Your highest Class Score for the selected Mirror class in the last 28 days sets your place. Equal scores share a place.</p></div><div class="mb-group mb-join-privacy">'+switchButton('Show my position to me','Your position is private unless you choose to share it.','lb:preview-own',previewOwnPlace)+'</div>'+action('Join leaderboard','lb:join');
-    return heading+positionSwitch(board,record)+classSelector(board,compareClass(record))+'<div class="mb-context"><p>Your best Class Score in the last 28 days sets your place. Equal scores share a place.</p><button type="button" class="mb-inline" data-action="lb:visibility">Sharing settings</button></div>'+standings(board,record,data)+
+    if(!record)return heading+'<p class="mb-about">'+board.summary+'</p><div class="mb-info"><h3>How places work</h3><p>All reps recorded in your workouts this calendar month count towards your total. Equal totals share a place. Totals start fresh on the first of each month.</p></div><div class="mb-group mb-join-privacy">'+switchButton('Show my position to me','Your position is private unless you choose to share it.','lb:preview-own',previewOwnPlace)+'</div>'+action('Join leaderboard','lb:join');
+    return heading+positionSwitch(board,record)+'<div class="mb-context"><p>Your total recorded reps this calendar month set your place. Equal totals share a place.</p><button type="button" class="mb-inline" data-action="lb:visibility">Sharing settings</button></div>'+standings(board,record,data)+
       '<h2 class="mb-label mb-visibility-heading" tabindex="-1">Sharing settings</h2><div class="mb-group">'+
       switchButton('Share my position with others','Let members of this board see my photo, display name and position.','lb:listed',record.listed)+'</div>'+
       action('Leave leaderboard','lb:leave',false);
@@ -2453,9 +2456,9 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
   }
   function handle(actionName,data,ui){
     if(!actionName.startsWith('lb:'))return false;
-    const [,action,id,classId]=actionName.split(':');
+    const [,action,id]=actionName.split(':');
     if(action==='open'){
-      if(boards.some(board=>board.id===id)){selected=id;currentPage=0;browsingAll=false;previewOwnPlace=true;previewClass=defaultClass.id;ui.move('board-detail');}
+      if(boards.some(board=>board.id===id)){selected=id;currentPage=0;browsingAll=false;previewOwnPlace=true;ui.move('board-detail');}
       return true;
     }
     if(action==='display'||action==='show'){
@@ -2487,20 +2490,14 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
       return true;
     }
     const records={...data.leaderboardMemberships};
-    const restoreControl=action==='own'||action==='class';
+    const restoreControl=action==='own';
     const mirrorScroll=restoreControl?ui.root?.querySelector('.mir-body')?.scrollTop:undefined;
     if(action==='join'){
       currentPage=0;
       const board=boards.find(b=>b.id===selected);
       if(restriction(board,data,ui.phase()))return true;
-      records[selected]=records[selected]||{own:previewOwnPlace,listed:false,classId:previewClass};
+      records[selected]=records[selected]||{own:previewOwnPlace,listed:false};
       browsingAll=false;
-    }else if(action==='class'){
-      if(!boards.some(board=>board.id===id)||!classScores.classes.some(item=>item.id===classId))return true;
-      if(records[id])records[id]={...records[id],classId};
-      else if(selected===id)previewClass=classId;
-      else return true;
-      browsingAll=false;currentPage=0;
     }else if(action==='own'&&records[id]){
       records[id]={...records[id],own:!records[id].own};
       browsingAll=false;
@@ -2518,7 +2515,7 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
     }
     if(restoreControl&&typeof document!=='undefined'){
       const root=ui.root||document.querySelector('#team-content');
-      const selector=action==='own'?'[data-action="lb:own:'+id+'"]':'[data-board-class="'+id+'"]';
+      const selector='[data-action="lb:own:'+id+'"]';
       root?.querySelector(selector)?.focus({preventScroll:true});
     }
     return true;
@@ -3223,7 +3220,10 @@ function addStartingHistory(profile){
    const day=new Date((monday+1+Math.floor(i*5/profile.goal))*86400000);
    const at=new Date(day.getUTCFullYear(),day.getUTCMonth(),day.getUTCDate(),12).toISOString();
    const entry={id:name.toLowerCase().replaceAll(' ','-'),name,at,category:workout.type,trainer:workout.guide,minutes:workout.duration};
-   if(entry.id==='fusion')entry.classScore=ago===1?465:440;
+   if(entry.id==='fusion'){
+    entry.classScore=ago===1?465:440;
+    entry.reps=ago===1?40:32;
+   }
    entries.push(entry);
   }
  }
@@ -3597,10 +3597,6 @@ window.MagicTeam={
  app.onclick=click;app.oninput=e=>{window.MagicTeamBoard.input(e,data);if(e.target.id==='mt-name')draft.name=e.target.value;if(e.target.id==='mt-team-name')draft.teamName=e.target.value;};
  app.onchange=e=>{
   const control=e.target;
-  if(control.matches('select[data-board-class]')){
-   window.MagicBoards.handle('lb:class:'+control.dataset.boardClass+':'+control.value,data,{save,move,back,render,phase});
-   return;
-  }
   if(control.matches('select[data-board-pages]')){
    window.MagicBoards.handle('lb:page:'+control.value,data,{save,move,back,render,phase});
    return;
@@ -3667,6 +3663,7 @@ window.MagicTeam={
   if(workout.sessionId&&owner.workoutHistory?.some(entry=>entry.sessionId===workout.sessionId))return;
   logWorkout(owner);
   const entry={sessionId:workout.sessionId,id:workout.id||'',name:workout.name||'Workout',category:workout.category||'',minutes:workout.minutes||null,trainer:workout.trainer||'',at:new Date().toISOString()};
+  if(window.MagicMonthlyReps.valid(workout.reps))entry.reps=workout.reps;
   if(window.MagicClassScores.valid(workout.classScore))entry.classScore=workout.classScore;
   owner.workoutHistory=[entry,...(owner.workoutHistory||[])];
   if(owner===live)save();
@@ -3820,7 +3817,8 @@ window.MagicTeam={
         const date=new Date(entry.at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:new Date(entry.at).getFullYear()===new Date().getFullYear()?undefined:'numeric'});
         const image=window.MagicExplore.photo(entry.name,entry.trainer);
         const score=window.MagicClassScores.valid(entry.classScore)?'Class Score '+entry.classScore:'';
-        const metadata=[entry.category,entry.minutes?entry.minutes+' min':'',entry.trainer,score].filter(Boolean).join(' · ');
+        const reps=window.MagicMonthlyReps.valid(entry.reps)?entry.reps+' '+(entry.reps===1?'rep':'reps'):'';
+        const metadata=[entry.category,entry.minutes?entry.minutes+' min':'',entry.trainer,reps,score].filter(Boolean).join(' · ');
         const content=(image?'<img alt="" src="'+escape(image)+'">':'')+'<span><b>'+escape(entry.name)+'</b><small>'+escape(metadata)+'</small></span><time datetime="'+escape(entry.at)+'">'+escape(date)+'</time>';
         return entry.id?'<button type="button" class="mp-history-row" data-log="'+index+'">'+content+'</button>':'<div class="mp-history-row">'+content+'</div>';
       }).join('');
@@ -5944,10 +5942,18 @@ QRCode.createBytes = function(buffer, rsBlocks) {
     if(!s||s.done)return;
     clearInterval(timing);
     s.classScore=window.MagicClassScores.example(selected.id);
-    window.MagicTeam.recordWorkout({...selected,sessionId:s.sessionId,classScore:s.classScore});
+    window.MagicTeam.recordWorkout({...selected,sessionId:s.sessionId,reps:s.reps,classScore:s.classScore});
     s.done=true;s.paused=true;if(selected===classes[0])state.pick=false;if(s.teamPick)state.canThank=true;persist();chime();view='complete';render();
   }
-  function next(){if(state.session.step===selected.steps.length-1){finish();return;}state.session.step++;state.session.left=8;persist();render();}
+  function next(){
+    const session=state.session;
+    if(!session||session.done)return;
+    if(selected.category==='Strength'){
+      session.reps=(session.reps??0)+Math.max(0,Math.min(8,8-session.left));
+    }
+    if(session.step===selected.steps.length-1){finish();return;}
+    session.step++;session.left=8;persist();render();
+  }
   function startTimer(){clearInterval(timing);if(!state.session||state.session.done||state.session.paused)return;
     timing=setInterval(()=>{if(!state.session||state.session.done||state.session.paused)return;if(--state.session.left<=0){next();return;}persist();const n=surface.querySelector('.mir-ring b');if(n)n.textContent=selected.category==='Strength'?String(8-state.session.left).padStart(2,'0'):state.session.left;
       const seconds=(selected.steps.length-state.session.step-1)*8+state.session.left;
@@ -5961,9 +5967,10 @@ QRCode.createBytes = function(buffer, rsBlocks) {
   function complete(){
     const p=window.MagicTeam.personalProgress(),s=state.session;
     const offerTeam=s.suggested&&!p.joined&&!member().declined&&!member().awaitingMatch;
+    const reps=window.MagicMonthlyReps.valid(s.reps)?'<div class="mir-receipt"><b>'+s.reps+'</b><span>'+(s.reps===1?'rep':'reps')+' tracked in this workout</span></div>':'';
     const score=window.MagicClassScores.valid(s.classScore)?'<div class="mir-receipt"><b>'+s.classScore+'</b><span>Class Score · example result</span></div>':'';
     return '<div class="mir-complete"><div class="mir-flame">'+window.MagicProgress.flame+'</div><small>WORKOUT COMPLETE</small><h1>'+ (s.returning?'Welcome back, '+esc(member().name)+'.':p.complete?'Weekly goal reached.':'You showed up.')+'</h1><p>'+ (s.returning?'You made time for yourself again. Your past milestones are still yours.':esc(selected.name)+' is in your workout history.')+'</p>'+(s.teamPick&&state.showTeam&&p.joined?'<aside class="mir-cheer">'+window.MagicPortrait.image('alex')+'<div><small>ALEX · TEAM HOST</small><p>“Glad you found time for this one.”</p></div></aside>':'')+'<div class="mir-receipt"><b>'+p.current+' of '+p.goal+'</b><span>workouts this week</span></div>'+
-      score+(offerTeam?'<section class="mir-after-class"><h2>Would you like more picks like this?</h2><p>Find members at a similar stage or across experience levels. You can also start a team with friends.</p></section>':'')+'</div>'+
+      reps+score+(offerTeam?'<section class="mir-after-class"><h2>Would you like more picks like this?</h2><p>Find members at a similar stage or across experience levels. You can also start a team with friends.</p></section>':'')+'</div>'+
       (offerTeam?footer(btn('mirror-finish-solo','Keep training solo','mir-secondary'),btn('mirror-after-join','Explore teams','mir-primary')):footer(btn('mirror-receipt','My Progress','mir-secondary'),btn('done','Done','mir-primary')));
   }
   function render(){
@@ -6106,8 +6113,7 @@ QRCode.createBytes = function(buffer, rsBlocks) {
   surface.oninput=e=>{if(e.target.id==='mir-message'){draftText=e.target.value;surface.querySelector('[data-m="post-send"]').disabled=!draftText.trim();}if(e.target.id==='mirror-display-name'&&teamDraft)teamDraft.name=e.target.value; if(e.target.id==='mirror-team-name'&&teamDraft){teamDraft.teamName=e.target.value;surface.querySelector('[data-m="mirror-privacy"]').disabled=!teamDraft.teamName.trim();}};
   surface.onchange=e=>{
     const control=e.target;
-    if(control.matches('select[data-board-class]'))boardAction('lb:class:'+control.dataset.boardClass+':'+control.value);
-    else if(control.matches('select[data-board-pages]'))boardAction('lb:page:'+control.value);
+    if(control.matches('select[data-board-pages]'))boardAction('lb:page:'+control.value);
   };
   surface.onclick=e=>{const boardButton=e.target.closest('.mir-boards button[data-action]');if(boardButton){boardAction(boardButton.dataset.action);return;}const b=e.target.closest('button[data-m]');if(b)onAction(b.dataset.m);};
   remote.onclick=e=>{const b=e.target.closest('button[data-m]');if(!b)return;if(b.dataset.m==='show')setDevice('mirror');else onAction(b.dataset.m);};
