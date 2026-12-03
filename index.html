@@ -432,21 +432,34 @@
 .mc-nav{display:flex;gap:4px;margin:14px 0 18px;padding:4px;background:#1b1b1b;border-radius:30px}
 .mt-page .mc-nav button{flex:1;min-width:0;min-height:40px;padding:4px 5px;background:transparent;border:0;border-radius:24px;color:#c5c5c5;font:500 12px/16px Poppins,Arial,sans-serif;white-space:nowrap}
 .mt-page .mc-nav button[aria-current]{background:#ceff00;color:#10110c}
-.mc-discovery{display:grid;gap:8px;margin:18px 0}
-.mc-shortcut{width:100%;display:flex;align-items:center;gap:11px;padding:12px;border:0;background:#1b1b1b;border-radius:15px;text-align:left;color:#fff}
-.mc-shortcut>i{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:10px;background:#292b22;color:#ceff00}
-.mc-shortcut>span:not(.mt-stack){flex:1}
-.mc-shortcut strong,.mc-shortcut small{display:block}
-.mc-shortcut strong{font:500 15px/21px Poppins,Arial,sans-serif}
-.mc-shortcut small{margin-top:1px;color:#bdbdbd;font:400 12px/17px Poppins,Arial,sans-serif}
-.mc-find{border-radius:18px;overflow:hidden;background:#1b1b1b}
-.mt-page .mc-find .mc-team-invite{aspect-ratio:3;margin:0;border-radius:0}
-.mt-page .mc-find .mc-team-invite h2{font-size:27px;line-height:1.04}
-.mc-find-body{padding:14px}
-.mc-find-body p{margin:0 0 12px;color:#e5e5e5;font:400 14px/20px Poppins,Arial,sans-serif}
-.mc-find-body .mt-btn{width:100%;min-height:44px}
-.mt-page .mc-find .mi-team-preview{padding:10px 0 0;margin:8px 0 0;background:transparent;border-top:1px solid #343434;border-radius:0}
-.mc-create{margin-top:12px}
+.mc-team-choices{margin:22px 0 0}
+.mc-team-choices h2,.mc-about h2,.mc-team-example>h2{margin:0;color:#fff;font:500 20px/26px Poppins,Arial,sans-serif}
+.mc-team-choices>p,.mc-about p{margin:5px 0 16px;color:#c5c5c5;font:400 14px/21px Poppins,Arial,sans-serif}
+.mt-page .mc-team-option{width:100%;display:grid;grid-template-columns:71px minmax(0,1fr) 12px;align-items:center;column-gap:12px;min-height:94px;padding:10px 14px 10px 10px;border:0;border-radius:18px;color:#fff;background:#1d1d1d;text-align:left}
+.mc-team-option+.mc-team-option{margin-top:10px}
+.mc-option-art{display:grid;place-items:center;position:relative;width:71px;height:74px;overflow:hidden;border-radius:11px}
+.mc-match-art{background:#c9e93e}
+.mc-match-art>img{display:block;width:100%;height:100%;object-fit:cover;object-position:61% center}
+.mc-invite-art{background:#41344d}
+.mc-founder{display:grid;place-items:center;width:43px;height:43px;border-radius:50%;overflow:hidden;background:#e3cea9;color:#111}
+.mc-founder .member-portrait{width:100%;height:100%;object-fit:cover}
+.mc-plus{position:absolute;bottom:10px;right:9px;display:grid;place-items:center;width:19px;height:19px;border-radius:50%;border:2px solid #41344d;background:#e6c6ff;color:#24172b;font:500 14px/1 Poppins,Arial,sans-serif}
+.mc-option-copy strong,.mc-option-copy small{display:block}
+.mc-option-copy strong{font:500 16px/22px Poppins,Arial,sans-serif}
+.mc-option-copy small{margin-top:4px;color:#c0c0c0;font:400 12px/17px Poppins,Arial,sans-serif}
+.mt-page .mc-team-option svg.mt-chevron,.mt-page .mc-learn svg.mt-chevron{width:12px;height:14px;color:#d3d3d3}
+.mc-learn{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:50px;margin:8px 0 0;padding:0 7px;border:0;background:transparent;color:#e4e4e4;text-align:left;font:400 14px/20px Poppins,Arial,sans-serif}
+.mc-about-intro .mt-stack{margin-bottom:13px}
+.mc-about-intro .mt-stack i{width:33px;height:33px}
+.mc-about-intro p{margin:7px 0 16px}
+.mc-about dl{margin:0;padding:0 14px;border-radius:17px;background:#1b1b1b}
+.mc-about dl>div{padding:12px 0}
+.mc-about dl>div+div{border-top:1px solid #343434}
+.mc-about dt{font:500 14px/20px Poppins,Arial,sans-serif}
+.mc-about dd{margin:4px 0 0;color:#c3c3c3;font:400 13px/19px Poppins,Arial,sans-serif}
+.mc-team-example{margin-top:24px}
+.mc-team-example .mc-thread-topic{margin:3px 0 11px}
+.mc-team-example .mc-thread-topic h3{font-size:13px;color:#bdbdbd;font-weight:400}
 .mc-solo{display:block;width:100%;min-height:44px;margin:6px 0 0;border:0;background:none;color:#c3c3c3;font:400 13px/20px Poppins,Arial,sans-serif}
 .mc-thread-topic{display:flex;align-items:center;gap:7px;margin:0 0 9px}
 .mc-thread-topic svg{color:#ceff00}
@@ -676,6 +689,15 @@ button.app-back-brand{left:16px;top:55px}
 .mir-boards .mb-nearby .mb-summary-metric{font:500 3.1cqw/1.4 Poppins,sans-serif}
 .mir-boards .mb-summary .mb-rank.mb-mine{padding-inline:6px}
 .mir-boards .mb-summary .mb-summary-link{min-height:9.5cqw;font:400 2.8cqw/1.4 Poppins,sans-serif}
+.mt-page .mb-position-switch{margin-top:12px;min-height:44px;padding:8px 12px;border-radius:12px;background:#242424;color:#fff;font:400 13px/18px var(--app-font)}
+.mb-summary .mb-position-switch{padding-inline:0;border-radius:0;background:transparent;border-bottom:1px solid #383838}
+.mir-boards.mt-page .mb-position-switch{margin-top:2cqw;padding:1.3cqw 2cqw;min-height:max(44px,8cqw);font:400 3cqw/1.4 Poppins,sans-serif}
+.mir-boards.mt-page .mb-summary .mb-position-switch{padding-inline:0}
+.mb-class-control{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0;color:#bdbdbd;font:var(--app-caption)}
+.mb-class-control select{width:auto;max-width:66%;min-height:44px;padding:6px 9px;border:1px solid #424242;border-radius:10px;color:#fff;background:#242424;color-scheme:dark;font:400 13px/18px var(--app-font)}
+.mb-class-control select:focus-visible,.mb-position-switch:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.mir-boards .mb-class-control{font:400 2.6cqw/1.4 Poppins,sans-serif}
+.mir-boards .mb-class-control select{font:400 2.9cqw/1.4 Poppins,sans-serif}
 
 </style>
 <style>
@@ -1051,25 +1073,34 @@ button.app-back-brand{left:16px;top:55px}
 .mir-frame .mir-community-nav{display:flex;gap:.6cqw;margin:0 0 4.5cqw;padding:.7cqw;background:#191919;border-radius:99px}
 .mir-community-nav button{min-width:0;background:transparent;font-size:3.05cqw;min-height:7.4cqw;padding:.9cqw 1.3cqw;color:#c4c4c4}
 .mir-community-nav button[aria-current=page]{background:#303030;box-shadow:inset 0 0 0 1px #666;color:white;font-weight:500}
-.mir-team-discovery-art{position:relative;overflow:hidden;display:flex;align-items:flex-end;min-height:27cqw;border-radius:3cqw;background:#bbdb1f;isolation:isolate}
-.mir-team-discovery-art img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-.mir-team-discovery-art::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#c7e52d 0%,#c7e52dda 30%,transparent 62%)}
-.mir-team-discovery-art h1{padding:3.6cqw;color:#111;font-size:6.7cqw}
-.mir-frame .mir-team-discovery>p{margin:2.5cqw 0 4cqw;font-size:3.4cqw;color:#d1d1d1}
-.mir-frame .mir-preview-door,.mir-frame .mir-community-shortcut{width:100%;border-radius:3cqw;background:#1d1d1d;text-align:left}
-.mir-frame .mir-preview-door{display:block;padding:3cqw}
-.mir-preview-heading,.mir-community-shortcut{display:flex;align-items:center;gap:2cqw}
-.mir-preview-heading strong,.mir-community-shortcut b,.mir-thread-person strong,.mir-thread-class b{font-size:3.55cqw;font-weight:500}
-.mir-preview-heading>svg,.mir-community-shortcut>svg,.mir-thread-class>svg{width:3.2cqw;height:3.2cqw;margin-left:auto}
-.mir-preview-heading .mir-people,.mir-community-shortcut .mir-people{padding:0;flex-shrink:0}
-.mir-preview-heading .mir-people img,.mir-community-shortcut .mir-people img{width:6.2cqw;height:6.2cqw;border-color:#1d1d1d}
-.mir-preview-copy{display:block;margin-top:1.75cqw;color:#cacaca;font-size:3.1cqw;line-height:1.5}
-.mir-community-shortcuts{display:grid;gap:1.2cqw;margin:4cqw 0}
-.mir-frame .mir-community-shortcut{padding:2.5cqw 3cqw;min-height:12cqw}
-.mir-community-shortcut b,.mir-community-shortcut small,.mir-thread-person small,.mir-thread-class small{display:block}
-.mir-community-shortcut small,.mir-thread-person small,.mir-thread-class small{font-size:2.75cqw;line-height:1.4;color:#bdbdbd;letter-spacing:0;font-weight:400}
-.mir-shortcut-symbol{display:grid;place-items:center;width:6.2cqw;height:6.2cqw;border-radius:1.4cqw;background:#303124;color:#d1ff00;flex-shrink:0}
-.mir-shortcut-symbol svg{width:4cqw;height:4cqw}
+.mir-team-options{display:grid;gap:2.4cqw}
+.mir-frame .mir-team-option{display:grid;grid-template-columns:minmax(0,1fr) 36%;position:relative;overflow:hidden;isolation:isolate;padding:0;width:100%;min-height:35cqw;border-radius:3.2cqw;background:#202020;text-align:left}
+.mir-option-body{align-self:center;display:grid;gap:1.5cqw;padding:3.75cqw}
+.mir-option-body strong{font-size:4.8cqw;font-weight:500;letter-spacing:-.025em;line-height:1.17}
+.mir-option-body small{font:400 3.05cqw/1.45 Poppins,sans-serif;letter-spacing:0;color:#d0d0d0}
+.mir-option-body i{display:grid;place-items:center;justify-self:start;width:5.75cqw;height:5.75cqw;margin-top:.5cqw;border-radius:50%;background:#353535}
+.mir-option-body i svg{width:3cqw;height:3cqw}
+.mir-option-art{position:relative;min-height:100%;overflow:hidden}
+.mir-option-match{background:#c6e42f}
+.mir-option-match img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:69% 40%}
+.mir-option-friends{background:linear-gradient(145deg,#ad86de,#d7b9f8);display:grid;place-items:center}
+.mir-option-friends img{position:absolute;width:14cqw;height:14cqw;object-fit:cover;border:.5cqw solid #e4d5f6;border-radius:50%}
+.mir-option-friends img:nth-child(1){top:13%;left:10%}
+.mir-option-friends img:nth-child(2){top:24%;right:8%}
+.mir-option-friends img:nth-child(3){left:28%;bottom:9%}
+.mir-frame .mir-about-teams{display:flex;align-items:center;gap:1.8cqw;width:100%;min-height:10cqw;margin-top:2cqw;padding:1.4cqw .4cqw;text-align:left;font-size:3.35cqw;font-weight:500}
+.mir-about-teams>svg:last-child{margin-left:auto;width:3cqw;height:3cqw}
+.mir-frame .mir-solo-status{margin-bottom:3cqw}
+.mir-frame .mir-solo-action{min-height:8cqw;color:#bfbfbf;font:500 3.05cqw Poppins,sans-serif}
+.mir-team-explanation{background:#1c1c1c;border-radius:2.8cqw;margin:3.2cqw 0 4.6cqw;padding:0 3cqw}
+.mir-team-explanation section{padding:2.65cqw 0}
+.mir-team-explanation section+section{border-top:1px solid #353535}
+.mir-team-explanation h2{font-size:3.6cqw}
+.mir-frame .mir-team-explanation p{margin-top:.7cqw;font-size:3.05cqw}
+.mir-team-body>.mir-example-title{font-size:3.9cqw}
+.mir-thread-person strong,.mir-thread-class b{font-size:3.55cqw;font-weight:500}
+.mir-thread-class>svg{width:3.2cqw;height:3.2cqw;margin-left:auto}
+.mir-thread-person small,.mir-thread-class small{display:block;font-size:2.75cqw;line-height:1.4;color:#bdbdbd;letter-spacing:0;font-weight:400}
 .mir-thread-post{margin-top:3.4cqw;padding:3.4cqw;border-radius:3cqw;background:#1b1b1b}
 .mir-thread-person{display:flex;align-items:center;gap:1.8cqw}
 .mir-thread-person img{width:7.4cqw;height:7.4cqw;object-fit:cover;border-radius:50%}
@@ -1282,6 +1313,36 @@ button.app-back-brand{left:16px;top:55px}
 .nf-surface .nf-footer button:disabled {opacity:.4;}
 .nf-surface .nf-footer [data-nf-action="cancel"] {color:#dedede; background:transparent;}
 
+.nf-surface .nf-workout {
+  display:block; width:100%; margin:var(--nf-gap) 0 0; padding:0; overflow:hidden;
+  border:1px solid #383838; border-radius:calc(var(--nf-radius)*.72);
+  background:#242424; color:white; text-align:left; font:inherit;
+}
+.nf-workout-summary {display:flex; align-items:center; gap:var(--nf-gap); padding:var(--nf-small);}
+.nf-workout-summary img {
+  flex:none; width:calc(var(--nf-avatar)*1.7); height:calc(var(--nf-avatar)*1.7);
+  border-radius:calc(var(--nf-small)*.7); object-fit:cover; object-position:center 32%;
+}
+.nf-workout-copy {flex:1; min-width:0;}
+.nf-surface .nf-workout-kind {
+  display:flex; align-items:center; gap:.3em; color:#d3ff29; font-size:calc(var(--nf-note)*.87);
+  font-weight:500; line-height:1.4; letter-spacing:.045em; text-transform:uppercase;
+}
+.nf-workout-copy strong,.nf-workout-copy .nf-trainer {display:block;}
+.nf-workout-copy strong {margin:.16em 0; font-size:var(--nf-name); font-weight:500; line-height:1.25;}
+.nf-workout-copy .nf-trainer {color:#c6c6c6; font-size:var(--nf-note); line-height:1.35;}
+.nf-surface .nf-workout-summary>svg {width:1em; height:1em; margin-right:calc(var(--nf-small)*.55); color:#ddd;}
+.nf-surface .nf-workout-meta,.nf-surface .nf-workout-stats {
+  display:flex; align-items:center; gap:var(--nf-gap); border-top:1px solid #3d3d3d; padding:var(--nf-small) var(--nf-gap);
+}
+.nf-surface .nf-workout-meta {color:#ddd; font:400 var(--nf-note)/1.35 Poppins,Arial,sans-serif;}
+.nf-workout-stats>span {flex:1; min-width:0;}
+.nf-workout-stats>span+span {border-left:1px solid #494949; padding-left:var(--nf-gap);}
+.nf-surface .nf-workout-stats small,.nf-workout-stats b {display:block; letter-spacing:0;}
+.nf-surface .nf-workout-stats small {font:400 var(--nf-note)/1.35 Poppins,Arial,sans-serif; color:#bdbdbd;}
+.nf-workout-stats b {margin:.12em 0 0; font-size:var(--nf-name); line-height:1.3; font-weight:500;}
+.nf-surface .nf-thread-class {margin:var(--nf-small) 0 0; color:#d9f77a; font:400 var(--nf-note)/1.4 Poppins,Arial,sans-serif;}
+
 </style>
 </head><body>
 <nav id="device-controls" aria-label="Presentation views">
@@ -1311,7 +1372,7 @@ button.app-back-brand{left:16px;top:55px}
       <dt>A streak might help Linda notice progress.</dt><dd>Her personal streak lives in My Progress. A shared milestone starts when the team is together. I’d test whether celebrating together helps or makes a member feel responsible when life gets busy.</dd>
       <dt>Some members will want a phone companion.</dt><dd>The app is new. I’m assuming some members will save a recommendation there. I’d compare that route with trying a class and joining directly on the Mirror.</dd>
       <dt>Members understand who can see an update.</dt><dd>Linda can choose to share a streak with the whole Community, post to her team or keep her progress private. I’d ask who she expects to see each update, including family walking past the Mirror.</dd>
-      <dt>A weekly goal makes comparison feel fairer.</dt><dd>Leaderboards rank members by the percentage of their own weekly goal completed, up to 100%. I’d test whether seeing nearby members feels encouraging at both the start and end of the week.</dd>
+      <dt>Members might enjoy comparing scores on a class they know.</dt><dd>The Mirror already shows a Class Score during a workout. The prototype compares each member’s best score for the same class over the last 28 days. I’d confirm with MAGIC how scoring works across repeat attempts, then test whether seeing nearby members gives Linda a reason to return.</dd>
     </dl></section>
 </article>
 <article class="story" data-story="next" hidden>
@@ -1675,7 +1736,9 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
     }
     return true;
   }
-  window.MagicExplore={mount,isSaved,toggleSaved,favouritesChanged,photo};
+  window.MagicExplore={mount,isSaved,toggleSaved,favouritesChanged,photo,
+    classInfo(id){const entry=record(id);return entry?{...entry}:null;}
+  };
 })();
 
 </script><script>
@@ -2084,6 +2147,34 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
 </script><script>
 (() => {
   'use strict';
+  // These are example Mirror results for the interactive preview. They do not model MAGIC's scoring algorithm.
+  const classes = [
+    {id:'fusion', name:'Fusion', exampleScore:500},
+    {id:'upper-body', name:'Arms & Shoulders', exampleScore:455},
+    {id:'new-strength', name:'Total Body Strength', exampleScore:525}
+  ];
+  const canonicalId = id => id === 'arms-shoulders' ? 'upper-body' : id;
+  const valid = score => Number.isFinite(score) && score >= 0;
+  function best(entries, id, now=Date.now()) {
+    const since = new Date(now);
+    since.setHours(0,0,0,0);
+    since.setDate(since.getDate()-27);
+    let result = null;
+    for (const entry of entries || []) {
+      const at = Date.parse(entry.at);
+      if (canonicalId(entry.id) === id && valid(entry.classScore) && at >= since && at <= now) {
+        result = result === null ? entry.classScore : Math.max(result,entry.classScore);
+      }
+    }
+    return result;
+  }
+  const example = id => classes.find(item=>item.id === canonicalId(id))?.exampleScore;
+  window.MagicClassScores = {classes, best, example, valid};
+})();
+
+</script><script>
+(() => {
+  'use strict';
 
   const boards = [
     {id:'all', title:'All members', summary:'Across the MAGIC community.', icon:'members'},
@@ -2109,9 +2200,9 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
     };
   }
 
-  function goalProgress(completed,goal){
-    return goal>0?Math.min(1,Math.max(0,Number(completed)||0)/goal):0;
-  }
+  const classScores=window.MagicClassScores;
+  const defaultClass=classScores.classes.find(item=>item.id==='fusion');
+  const compareClass=record=>classScores.classes.find(item=>item.id===record?.classId)||defaultClass;
 
   function sampleMembers() {
     const members = [];
@@ -2125,9 +2216,21 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
     const womenOptIns=new Set(['Grace','Maya','Isha','Tess','Toni','Zoe','Lara','Beth','Nina','Gia','Luz']);
     const over50OptIns=new Set(['Grace','Ollie','Isha','Pip','Zoe','Dev','Beth','Jules','Bo','Sim']);
     const workouts=random(716203);
-    const sampleProgress=goal=>goalProgress(Math.floor(workouts()*(goal+1)),goal);
+    // Each sample entry represents a recorded Class Score. The demo does not calculate points from exercise.
+    const now=Date.now();
+    function sampleScores(){
+      const entries=[];
+      for(const item of classScores.classes){
+        if(workouts()<.27)continue;
+        const range=2*Math.round(item.exampleScore*.32/5)+1;
+        const points=item.exampleScore+(Math.floor(workouts()*range)-Math.floor(range/2))*5;
+        const daysAgo=Math.floor(workouts()*35);
+        entries.push({id:item.id,classScore:points,at:new Date(now-daysAgo*86400000).toISOString()});
+      }
+      return Object.fromEntries(classScores.classes.map(item=>[item.id,classScores.best(entries,item.id,now)]));
+    }
     familiar.forEach(([name,goal,newMember=false])=>members.push({
-      name,score:sampleProgress(goal),photo:name.toLowerCase(),all:true,new:newMember,
+      name,scores:sampleScores(),photo:name.toLowerCase(),all:true,new:newMember,
       women:womenOptIns.has(name),over50:over50OptIns.has(name),twice:goal===2
     }));
     const draw=random(794153);
@@ -2143,7 +2246,7 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
       const goal=goalChoice<.18?1:goalChoice<.56?2:goalChoice<.83?3:4;
       const all=draw()<.70, twice=draw()<.76&&goal===2, newBoard=draw()<.73&&newMember;
       const over50=draw()<.30, women=identity.womenBoardEligible&&cohortDraw()<.68;
-      members.push({name:identity.name+' '+last,score:sampleProgress(goal),all,new:newBoard,women,over50,twice});
+      members.push({name:identity.name+' '+last,scores:sampleScores(),all,new:newBoard,women,over50,twice});
     }
     return members;
   }
@@ -2152,17 +2255,23 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
   const compareNames=new Intl.Collator('en-GB',{sensitivity:'base'}).compare;
   const byScore=(left,right)=>right.score-left.score||compareNames(left.name,right.name);
   const cohorts=Object.fromEntries(boards.map(board=>[
-    board.id,members.filter(person=>person[board.id]).sort(byScore)
+    board.id,members.filter(person=>person[board.id])
   ]));
   // Keep each portrait attached to the same sample member across boards and devices.
   let nextPhoto=1;
   function assignPhoto(person){
     if(person&&!person.photo&&nextPhoto<=64)person.photo='community-'+String(nextPhoto++).padStart(2,'0');
   }
-  for(const score of [0,.5,1,.25,1/3,2/3,.75]){
-    for(const list of Object.values(cohorts)){
-      const next=list.findIndex(person=>byScore(person,{name:'Linda',score})>=0);
-      if(next>=0){assignPhoto(list[next-1]);assignPhoto(list[next]);}
+  const rankedCohorts={};
+  for(const board of boards){
+    rankedCohorts[board.id]={};
+    for(const item of classScores.classes){
+      const ranked=cohorts[board.id].filter(person=>person.scores[item.id]!==null)
+        .map(person=>({person,name:person.name,score:person.scores[item.id]})).sort(byScore);
+      rankedCohorts[board.id][item.id]=ranked;
+      const anchor=ranked.findIndex(person=>byScore(person,{name:'Linda',score:item.exampleScore})>=0);
+      if(anchor>=0){assignPhoto(ranked[anchor-1]?.person);assignPhoto(ranked[anchor]?.person);}
+      if(ranked.length)assignPhoto(ranked[0].person);
     }
   }
   for(const list of Object.values(cohorts)){
@@ -2182,6 +2291,7 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
   let currentPage = 0;
   let browsingAll = false;
   let previewOwnPlace = true;
+  let previewClass = defaultClass.id;
 
   function membership(data,id){
     return data.leaderboardMemberships?.[id];
@@ -2204,7 +2314,7 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
     if(data.boardsHidden)return '<p class="mt-copy">Leaderboards are hidden in Community.</p>'+action('Show leaderboards','lb:show');
     const joined=joinedSummaries(data,progress);
     const available=cards(data,progress,{availableOnly:true});
-    const intro=joined?'':'<p class="mt-copy">See how members are doing against their own workout goals this week.</p>';
+    const intro=joined?'':'<p class="mt-copy">Compare your best Class Score with members who took the same Mirror class in the last 28 days.</p>';
     return intro+joined+(available?'<h2 class="mb-label">Explore leaderboards</h2><div class="mb-group">'+available+'</div>':'')+
       '<button type="button" class="mb-text-action" data-action="board">Leaderboard settings '+chevron+'</button>';
   }
@@ -2214,14 +2324,23 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
   function switchButton(title,description,id,enabled){
     return '<button type="button" class="mb-switch" role="switch" aria-checked="'+!!enabled+'" aria-label="'+title+'" data-action="'+id+'"><span><strong>'+title+'</strong><small>'+description+'</small></span><i aria-hidden="true"></i></button>';
   }
+  function positionSwitch(board,record){
+    return '<button type="button" class="mb-switch mb-position-switch" role="switch" aria-checked="'+!!record.own+'" aria-label="Show my position on '+board.title+'" data-action="lb:own:'+board.id+'"><span>Show my position</span><i aria-hidden="true"></i></button>';
+  }
+  function classSelector(board,item){
+    const options=classScores.classes.map(option=>'<option value="'+option.id+'"'+(option.id===item.id?' selected':'')+'>'+escape(option.name)+'</option>').join('');
+    return '<label class="mb-class-control"><span>Compare class</span><select data-board-class="'+board.id+'" aria-label="Compare class on '+board.title+'">'+options+'</select></label>';
+  }
   function preferences(data){
     return '<div class="mb-group">'+switchButton('Show leaderboards in Community','Choose whether the leaderboard directory appears in Community.','lb:display',!data.boardsHidden)+'</div>'+
       (boards.some(b=>membership(data,b.id)) ? '<h2 class="mb-label">My leaderboards</h2><div class="mb-group">'+boards.filter(b=>membership(data,b.id)).map(b=>'<button type="button" class="mb-row" data-action="lb:open:'+b.id+'"><span class="mb-icon">'+icon(b.icon)+'</span><span class="mb-row-copy"><strong>'+b.title+'</strong><small>Manage my place and visibility</small></span>'+chevron+'</button>').join('')+'</div>' : '');
   }
-  function positions(board,record,data,progress){
-    const ordered=cohorts[board.id].slice();
-    if(record.own||record.listed){
-      const person={name:data.name||'You',score:goalProgress(progress.current,data.goal),me:true,photo:'you'};
+  function positions(board,record,data){
+    const item=compareClass(record);
+    const ordered=rankedCohorts[board.id][item.id].map(row=>({name:row.name,photo:row.person.photo,score:row.score}));
+    const ownScore=record.own?classScores.best(data.workoutHistory||[],item.id):null;
+    if(ownScore!==null){
+      const person={name:data.name||'You',score:ownScore,me:true,photo:'you'};
       const next=ordered.findIndex(other=>byScore(other,person)>0);
       ordered.splice(next<0?ordered.length:next,0,person);
     }
@@ -2229,15 +2348,15 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
     const rows=[];
     ordered.forEach((person,i)=>{
       if(i===0||ordered[i-1].score!==person.score)place=i+1;
-      if(!person.me||record.own)rows.push({person,place});
+      rows.push({person,place});
     });
     return rows;
   }
   function rankRow({person,place}){
     const initials=person.name.split(/\s+/).slice(0,2).map(part=>part.charAt(0)).join('').toUpperCase();
     const photo=person.photo&&window.MagicPortrait?.image(person.photo);
-    const score=Math.round(person.score*100)+'%';
-    return '<div class="mb-rank'+(person.me?' mb-mine':'')+'"'+(person.me?' tabindex="-1" aria-current="true"':'')+'><span class="mb-num" aria-label="Place '+number.format(place)+'">'+number.format(place)+'</span><span class="mb-rank-avatar" aria-hidden="true">'+(photo||escape(initials))+'</span><b>'+escape(person.name)+(person.me?' (you)':'')+'</b><small aria-label="'+score+' of weekly goal">'+score+'</small></div>';
+    const score=number.format(person.score);
+    return '<div class="mb-rank'+(person.me?' mb-mine':'')+'"'+(person.me?' tabindex="-1" aria-current="true"':'')+'><span class="mb-num" aria-label="Place '+number.format(place)+'">'+number.format(place)+'</span><span class="mb-rank-avatar" aria-hidden="true">'+(photo||escape(initials))+'</span><b>'+escape(person.name)+(person.me?' (you)':'')+'</b><small aria-label="'+score+' Class Score">'+score+'</small></div>';
   }
   function nearby(rows,limit){
     const ownIndex=rows.findIndex(row=>row.person.me);
@@ -2245,13 +2364,15 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
     const start=Math.max(0,Math.min(rows.length-limit,ownIndex-Math.floor(limit/2)));
     return rows.slice(start,start+limit);
   }
-  function aroundYou(rows,board,limit){
+  function aroundYou(rows,record,limit){
+    if(!record.own)return '<p class="mb-summary-metric">Your position is hidden from your view.</p>';
     const neighbours=nearby(rows,limit);
-    if(!neighbours.length)return '<p class="mb-summary-metric">Your position is hidden.</p><button type="button" class="mb-inline" data-action="lb:show-own:'+board.id+'">Show my position</button>';
-    return '<p class="mb-summary-metric">Your position this week</p><div class="mb-rank-head"><span>Place</span><span>Weekly goal</span></div><div class="mb-summary-rows">'+neighbours.map(rankRow).join('')+'</div>';
+    if(!neighbours.length)return '<p class="mb-summary-metric">Complete '+escape(compareClass(record).name)+' on the Mirror to record a Class Score and see your position. Scores count for 28 days.</p>';
+    return '<p class="mb-summary-metric">Around you · Last 28 days</p><div class="mb-rank-head"><span>Place</span><span>Class Score</span></div><div class="mb-summary-rows">'+neighbours.map(rankRow).join('')+'</div>';
   }
   function joinedBoard(board,data,progress){
     const reason=restriction(board,data,progress);
+    const record=membership(data,board.id);
     const linkLabel=reason?'Manage membership':'View full standings';
     const link='<button type="button" class="mb-summary-link" data-action="lb:open:'+board.id+'" aria-label="'+linkLabel+' for '+board.title+'">'+linkLabel+chevron+'</button>';
     const header='<header class="mb-summary-head"><span class="mb-icon">'+icon(board.icon)+'</span><div><h3>'+board.title+'</h3><p>'+memberCount(board,data,progress)+'</p></div></header>';
@@ -2259,10 +2380,10 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
     if(reason){
       content='<p class="mb-summary-paused">'+reason+'. Your place is paused.</p>';
     }else{
-      const rows=positions(board,membership(data,board.id),data,progress);
-      content=aroundYou(rows,board,3);
+      const rows=positions(board,record,data);
+      content=classSelector(board,compareClass(record))+aroundYou(rows,record,3);
     }
-    return '<article class="mb-summary" aria-label="'+board.title+' standings">'+header+content+link+'</article>';
+    return '<article class="mb-summary" aria-label="'+board.title+' standings">'+header+positionSwitch(board,record)+content+link+'</article>';
   }
   function joinedSummaries(data,progress){
     if(data.boardsHidden)return '';
@@ -2283,14 +2404,14 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
       '<label class="mb-range"><select aria-label="Jump to a range of members" data-board-pages>'+options+'</select><span>of '+number.format(total)+' ranked</span></label>'+
       pageButton('next',page+1,page===pageCount-1)+'</nav>';
   }
-  function standings(board,record,data,progress){
-    const rows=positions(board,record,data,progress);
+  function standings(board,record,data){
+    const rows=positions(board,record,data);
     currentPage=Math.min(currentPage,Math.max(0,Math.ceil(rows.length/pageSize)-1));
-    if(!browsingAll)return '<div class="mb-nearby">'+aroundYou(rows,board,5)+'</div><button type="button" class="mb-inline" data-action="lb:browse">Browse all standings</button>';
+    if(!browsingAll)return '<div class="mb-nearby">'+aroundYou(rows,record,5)+'</div><button type="button" class="mb-inline" data-action="lb:browse">Browse all standings</button>';
     const offset=currentPage*pageSize;
-    const mine=record.own?'<button type="button" class="mb-inline" data-action="lb:mine">Around me</button>':'';
-    return '<div class="mb-table-title"><h2 class="mb-label">All standings</h2>'+mine+'</div>'+
-      pagination(currentPage,rows.length)+'<div class="mb-rank-head"><span>Place</span><span>Weekly goal</span></div><div class="mb-ranks" tabindex="-1">'+rows.slice(offset,offset+pageSize).map(rankRow).join('')+'</div>'+pagination(currentPage,rows.length,true);
+    const mine=rows.some(row=>row.person.me)?'<button type="button" class="mb-inline" data-action="lb:mine">Around me</button>':'';
+    return '<div class="mb-table-title"><h2 class="mb-label">All standings · Last 28 days</h2>'+mine+'</div>'+
+      pagination(currentPage,rows.length)+'<div class="mb-rank-head"><span>Place</span><span>Class Score</span></div><div class="mb-ranks" tabindex="-1">'+rows.slice(offset,offset+pageSize).map(rankRow).join('')+'</div>'+pagination(currentPage,rows.length,true);
   }
   function bringIntoView(selector,block='start',root){
     const target=typeof document==='undefined'?null:(root||document.querySelector('#team-content'))?.querySelector(selector);
@@ -2302,12 +2423,11 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
     const record=membership(data,board.id);
     const reason=restriction(board,data,progress);
     const heading='<div class="mb-heading"><span class="mb-icon">'+icon(board.icon)+'</span><div><h2>'+board.title+'</h2><p>'+memberCount(board,data,progress)+'</p></div></div>';
-    if(reason)return heading+'<p class="mt-copy">'+reason+'.</p>'+action(record?'Leave this leaderboard':'Back to leaderboards',record?'lb:leave':'back',false);
-    if(!record)return heading+'<p class="mb-about">'+board.summary+'</p><div class="mb-info"><h3>How places work</h3><p>Places reflect the percentage of your own weekly workout goal you’ve completed since Monday. Progress tops out at 100%. Members on the same percentage share a place.</p></div><div class="mb-group mb-join-privacy">'+switchButton('Show my position to me','Your position is private unless you choose to share it.','lb:preview-own',previewOwnPlace)+'</div>'+action('Join leaderboard','lb:join');
-    return heading+'<div class="mb-context"><p>Places reflect progress towards your own weekly goal. Equal percentages share a place.</p><button type="button" class="mb-inline" data-action="lb:visibility">My visibility</button></div>'+standings(board,record,data,progress)+
-      '<h2 class="mb-label mb-visibility-heading" tabindex="-1">My visibility</h2><div class="mb-group">'+
-      switchButton('Show my place to me','See my position on this leaderboard.','lb:own',record.own)+
-      switchButton('Show my place to others','Show my photo, display name and position to members of this board.','lb:listed',record.listed)+'</div>'+
+    if(reason)return heading+(record?positionSwitch(board,record):'')+'<p class="mt-copy">'+reason+'.</p>'+action(record?'Leave this leaderboard':'Back to leaderboards',record?'lb:leave':'back',false);
+    if(!record)return heading+'<p class="mb-about">'+board.summary+'</p>'+classSelector(board,compareClass({classId:previewClass}))+'<div class="mb-info"><h3>How places work</h3><p>Your highest Class Score for the selected Mirror class in the last 28 days sets your place. Equal scores share a place.</p></div><div class="mb-group mb-join-privacy">'+switchButton('Show my position to me','Your position is private unless you choose to share it.','lb:preview-own',previewOwnPlace)+'</div>'+action('Join leaderboard','lb:join');
+    return heading+positionSwitch(board,record)+classSelector(board,compareClass(record))+'<div class="mb-context"><p>Your best Class Score in the last 28 days sets your place. Equal scores share a place.</p><button type="button" class="mb-inline" data-action="lb:visibility">Sharing settings</button></div>'+standings(board,record,data)+
+      '<h2 class="mb-label mb-visibility-heading" tabindex="-1">Sharing settings</h2><div class="mb-group">'+
+      switchButton('Share my position with others','Let members of this board see my photo, display name and position.','lb:listed',record.listed)+'</div>'+
       action('Leave leaderboard','lb:leave',false);
   }
 
@@ -2319,9 +2439,9 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
   }
   function handle(actionName,data,ui){
     if(!actionName.startsWith('lb:'))return false;
-    const [,action,id]=actionName.split(':');
+    const [,action,id,classId]=actionName.split(':');
     if(action==='open'){
-      if(boards.some(board=>board.id===id)){selected=id;currentPage=0;browsingAll=false;previewOwnPlace=true;ui.move('board-detail');}
+      if(boards.some(board=>board.id===id)){selected=id;currentPage=0;browsingAll=false;previewOwnPlace=true;previewClass=defaultClass.id;ui.move('board-detail');}
       return true;
     }
     if(action==='display'||action==='show'){
@@ -2345,7 +2465,7 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
     if(action==='page'){
       const record=membership(data,selected);
       if(!record)return true;
-      const rows=positions(boards.find(board=>board.id===selected),record,data,ui.phase());
+      const rows=positions(boards.find(board=>board.id===selected),record,data);
       const next=Number(id);
       if(!Number.isInteger(next)||next<0||next>=Math.ceil(rows.length/pageSize))return true;
       browsingAll=true;currentPage=next;
@@ -2353,23 +2473,40 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
       return true;
     }
     const records={...data.leaderboardMemberships};
+    const restoreControl=action==='own'||action==='class';
+    const mirrorScroll=restoreControl?ui.root?.querySelector('.mir-body')?.scrollTop:undefined;
     if(action==='join'){
       currentPage=0;
       const board=boards.find(b=>b.id===selected);
       if(restriction(board,data,ui.phase()))return true;
-      records[selected]=records[selected]||{own:previewOwnPlace,listed:false};
+      records[selected]=records[selected]||{own:previewOwnPlace,listed:false,classId:previewClass};
       browsingAll=false;
-    }else if(action==='show-own'&&records[id]){
-      records[id]={...records[id],own:true};browsingAll=false;
+    }else if(action==='class'){
+      if(!boards.some(board=>board.id===id)||!classScores.classes.some(item=>item.id===classId))return true;
+      if(records[id])records[id]={...records[id],classId};
+      else if(selected===id)previewClass=classId;
+      else return true;
+      browsingAll=false;currentPage=0;
+    }else if(action==='own'&&records[id]){
+      records[id]={...records[id],own:!records[id].own};
+      browsingAll=false;
     }else if(action==='leave'){
       delete records[selected];
-    }else if((action==='own'||action==='listed')&&records[selected]){
-      records[selected]={...records[selected],[action]:!records[selected][action]};
-      if(action==='own')browsingAll=false;
+    }else if(action==='listed'&&records[selected]){
+      records[selected]={...records[selected],listed:!records[selected].listed};
     }else return true;
     data.leaderboardMemberships=records;
     ui.save();
     if(action==='leave')ui.back();else ui.render(false);
+    if(mirrorScroll!==undefined){
+      const scroller=ui.root.querySelector('.mir-body');
+      if(scroller)scroller.scrollTop=mirrorScroll;
+    }
+    if(restoreControl&&typeof document!=='undefined'){
+      const root=ui.root||document.querySelector('#team-content');
+      const selector=action==='own'?'[data-action="lb:own:'+id+'"]':'[data-board-class="'+id+'"]';
+      root?.querySelector(selector)?.focus({preventScroll:true});
+    }
     return true;
   }
   function cards(data,progress,{availableOnly=false}={}){
@@ -2627,15 +2764,27 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
   'use strict';
   const storeKey = 'magic-community-feed-v1' + (window.MagicDemo?.suffix || '');
   const examples = [
-    {id:'morning', name:'Beth', avatar:'beth', time:'Today', text:'I tried Reset Your Energy before the school run. What helps you fit a class into a busy morning?', cheers:8,
+    {id:'morning', name:'Beth', avatar:'beth', time:'Today', workout:'reset-your-energy', recommended:true,
+      text:'Emma’s Reset Your Energy is my pick for a busy morning. I fitted it in before the school run and still had time for a coffee. How do you make mornings work?', cheers:8,
       replies:[{name:'Jo', avatar:'jo', text:'I roll my mat out the night before. One less thing to do in the morning.'}]},
-    {id:'steady', name:'Sam', avatar:'sam', time:'Yesterday', text:'After a stop-start month, it feels good to find my rhythm again.', weeks:3, cheers:12, replies:[]}
+    {id:'after-work-stretch', name:'Nina', avatar:'nina', time:'Today', workout:'stretch-flow',
+      text:'Did this while dinner was in the oven. Those seated stretches felt lovely after a day at my desk.', cheers:6,
+      replies:[{name:'Eli', avatar:'eli', text:'That’s a good window for a class. I always forget about the time while dinner cooks.'}]},
+    {id:'steady', name:'Sam', avatar:'sam', time:'Yesterday',
+      text:'After a stop-start month, it feels good to find my rhythm again.', weeks:3, cheers:12, replies:[]},
+    {id:'evening-class', name:'Isha', avatar:'isha', time:'Yesterday',
+      text:'Evening people, when do you get on the Mirror? If I sit on the sofa after work, that’s usually me done.', cheers:4,
+      replies:[{name:'Finn', avatar:'finn', text:'I get changed as soon as I get home. If my kit’s already on, I’m halfway there.'}]},
+    {id:'fusion-first', name:'Vic', avatar:'vic', time:'Yesterday', workout:'fusion', score:480,
+      text:'First class back after a week away. I remembered Andrew’s side planks being easier than that!', cheers:9,
+      replies:[{name:'Tess', avatar:'tess', text:'That last side always gets me too. Good to see you back, Vic.'}]}
   ];
   const paths = {
     write:'<path d="m5 15-.7 4.7 4.6-.8L20 7.7 16.2 4Z"/><path d="m14.3 5.9 3.8 3.8"/>',
     heart:'<path d="M20.1 5.9a4.8 4.8 0 0 0-6.8 0L12 7.2l-1.3-1.3a4.8 4.8 0 1 0-6.8 6.8l7.1 7a1.4 1.4 0 0 0 2 0l7.1-7a4.8 4.8 0 0 0 0-6.8Z"/>',
     reply:'<path d="M21 11a8 8 0 0 1-8.5 8 11 11 0 0 1-3.7-.7L4 20l1.4-4.1A7.8 7.8 0 0 1 4 11a8 8 0 0 1 8.5-8A8 8 0 0 1 21 11Z"/>',
     add:'<path d="M12 5v14M5 12h14"/>',
+    next:'<path d="m9 5 7 7-7 7"/>',
     done:'<path d="m5 12 4 4L19 6"/>'
   };
   const icon = key => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths[key]+'</svg>';
@@ -2673,12 +2822,30 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
   function replyCard(reply){
     return '<div class="nf-reply">'+portrait(reply.avatar,reply.name)+'<div><b>'+escape(reply.name)+'</b><p>'+escape(reply.text)+'</p></div></div>';
   }
+  function workoutCard(post){
+    if(!post.workout) return '';
+    const info=window.MagicExplore.classInfo(post.workout);
+    if(!info) return '';
+    const {id,name,trainer,category,minutes}=info;
+    const kind=post.recommended?'Recommended class':'Workout complete';
+    const artwork=window.MagicExplore.photo(id);
+    const metric=minutes ? minutes+' min' : '';
+    const meta=[category,metric].filter(Boolean).join(' · ');
+    return '<button class="nf-workout '+(post.recommended?'nf-pick':'nf-result')+'" type="button" data-nf-action="workout" data-nf-workout="'+escape(id)+'" aria-label="View '+escape(name)+' with '+escape(trainer)+'">'+
+      '<span class="nf-workout-summary">'+(artwork?'<img alt="" loading="lazy" src="'+escape(artwork)+'">':'')+'<span class="nf-workout-copy">'+
+      '<small class="nf-workout-kind">'+(post.recommended?'':icon('done'))+kind+'</small>'+
+      '<strong>'+escape(name)+'</strong><span class="nf-trainer">with '+escape(trainer)+'</span></span>'+icon('next')+'</span>'+
+      (post.recommended?'<span class="nf-workout-meta">'+escape(meta)+'</span>':'<span class="nf-workout-stats">'+
+        (metric?'<span><small>Duration</small><b>'+escape(metric)+'</b></span>':'')+
+        '<span><small>Workout type</small><b>'+escape(category)+'</b></span>'+
+        (post.score!=null?'<span><small>Class Score</small><b>'+escape(post.score)+'</b></span>':'')+'</span>')+'</button>';
+  }
   function postCard(post,data){
     const id = escape(post.id), comments = replies(post,data);
     const cheered = !!data.cheered[post.id], tally = (post.cheers || 0) + Number(cheered);
     return '<article class="nf-post" aria-label="Post from '+escape(post.name)+'" data-nf-post="'+id+'" tabindex="-1">'+
       '<header class="nf-author">'+portrait(post.avatar,post.name)+'<div><strong>'+escape(post.name)+'</strong><small>'+escape(time(post))+'</small></div></header>'+
-      (post.weeks ? streak(post.weeks) : '')+(post.text ? '<p class="nf-copy">'+escape(post.text)+'</p>' : '')+
+      (post.weeks ? streak(post.weeks) : '')+(post.text ? '<p class="nf-copy">'+escape(post.text)+'</p>' : '')+workoutCard(post)+
       (comments.length ? replyCard(comments.at(-1)) : '')+
       '<div class="nf-post-actions"><button type="button" data-nf-action="cheer" data-nf-id="'+id+'" aria-pressed="'+cheered+'">'+icon('heart')+(cheered?'Cheered':'Cheer')+(tally?' · '+tally:'')+'</button>'+
       '<button type="button" data-nf-action="reply" data-nf-id="'+id+'">'+icon('reply')+(comments.length ? comments.length+' '+(comments.length===1?'reply':'replies') : 'Reply')+'</button></div></article>';
@@ -2722,6 +2889,7 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
     if(!host) return;
     const data=read(), post=mode==='reply'?posts(data).find(item=>item.id===id):null;
     if(mode==='reply'&&!post) return;
+    const linkedWorkout=post?.workout ? window.MagicExplore.classInfo(post.workout) : null;
     const weeks=mode==='reply'?0:ownStreak();
     if(mode==='streak'&&!weeks) return;
     const layer=document.createElement('div');
@@ -2733,7 +2901,7 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
     editor=state;
     layer.innerHTML='<section role="dialog" aria-modal="true" aria-labelledby="nf-dialog-title" class="nf-sheet">'+
       '<div class="nf-sheet-scroll"><h2 id="nf-dialog-title">'+escape(title)+'</h2><p class="nf-audience">Visible to all MAGIC members.</p>'+
-      (post?'<div class="nf-thread">'+replyCard(post)+(post.weeks?streak(post.weeks):'')+replies(post,data).map(replyCard).join('')+'</div>':'')+
+      (post?'<div class="nf-thread">'+replyCard(post)+(linkedWorkout?'<p class="nf-thread-class">'+escape(linkedWorkout.name)+' · '+escape(linkedWorkout.minutes)+' min with '+escape(linkedWorkout.trainer)+'</p>':'')+(post.weeks?streak(post.weeks):'')+replies(post,data).map(replyCard).join('')+'</div>':'')+
       '<div class="nf-author nf-editor-author">'+portrait('you',ownName())+'<strong>'+escape(ownName())+'</strong></div>'+
       '<div class="nf-attachments">'+(mode==='streak'?attachChip(state):'')+'</div>'+
       '<label class="nf-label" for="nf-message">'+label+'</label>'+
@@ -2779,6 +2947,13 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
     const action=target.dataset.nfAction;
     if(!action) return;
     const device=target.closest('[data-nf-device]')?.dataset.nfDevice, id=target.dataset.nfId;
+    if(action==='workout'){
+      const info=window.MagicExplore.classInfo(target.dataset.nfWorkout);
+      if(!info) return;
+      if(device==='mirror') window.MagicMirror.openFeedWorkout(info.id);
+      else window.MagicNavigate({type:'workout',id:info.id,name:info.name,trainer:info.trainer});
+      return;
+    }
     if(action==='compose'||action==='reply'){open(target,device,action,id);return;}
     if(action==='cheer'){
       const data=read();data.cheered[id]=!data.cheered[id];save(data);refresh();
@@ -2898,7 +3073,7 @@ const avatar = n=>'<span class="mt-avatar" aria-hidden="true">'+esc(n[0]||'M')+'
 const teamLanding = ()=>data.joined?'dashboard':data.awaitingMatch?'waiting':data.declined?'off':'intro';
 const landing = ()=>receivedInvite&&(!data.joined||data.inviteId!==receivedInvite.inviteId)?'received-invite':communityTab==='team'?teamLanding():communityTab==='boards'&&!data.boardsHidden?'ranking':'feed';
 const hero = ()=>ui.bannerSrc?'<img class="mt-hero" src="'+esc(ui.bannerSrc)+'" alt="Join the MAGIC community">':'';
-const titles = {feed:'Community','received-invite':'Team invitation','team-level':'Find me a team','invite-friends':'Invite friends',waiting:'Team matching','preview-team':'Team preview','solo-goal':'Weekly goal',intro:'Community',off:'Community',dashboard:'Community','team-compose':'New message','team-thread':'Team conversation','board-detail':'Leaderboard',setup:'Team setup',privacy:'Sharing preferences',review:'Join team',members:'Team members',settings:'Community settings',goal:'Weekly goal',ranking:'Leaderboards',milestones:'Weekly milestones',leave:'Leave team',board:'Leaderboard settings',member:'Member profile',host:'Team host','preview-progress':'Weekly streaks','preview-guide':'Team hosts',volunteer:'Hosting',nominate:'Recommend a class',fallback:'Save a return class','return-class':'Your return class',scenarios:'Prototype scenarios'};
+const titles = {feed:'Community','received-invite':'Team invitation','team-level':'Find me a team','invite-friends':'Invite friends',waiting:'Team matching','preview-team':'What are teams?','solo-goal':'Weekly goal',intro:'Community',off:'Community',dashboard:'Community','team-compose':'New message','team-thread':'Team conversation','board-detail':'Leaderboard',setup:'Team setup',privacy:'Sharing preferences',review:'Join team',members:'Team members',settings:'Community settings',goal:'Weekly goal',ranking:'Leaderboards',milestones:'Weekly milestones',leave:'Leave team',board:'Leaderboard settings',member:'Member profile',host:'Team host','preview-progress':'Weekly streaks','preview-guide':'Team hosts',volunteer:'Hosting',nominate:'Recommend a class',fallback:'Save a return class','return-class':'Your return class',scenarios:'Prototype scenarios'};
 const summary = pairs=>card('<dl class="mt-data">'+pairs.map(([k,v])=>'<dt>'+k+'</dt><dd>'+v+'</dd>').join('')+'</dl>');
 const trials = {
   fresh: {title:'Just joined', info:'The first workout is still ahead.', streak:0, best:0, weeks:0, complete:false},
@@ -3033,7 +3208,9 @@ function addStartingHistory(profile){
    const [name,workout]=classes[(ago+i)%classes.length];
    const day=new Date((monday+1+Math.floor(i*5/profile.goal))*86400000);
    const at=new Date(day.getUTCFullYear(),day.getUTCMonth(),day.getUTCDate(),12).toISOString();
-   entries.push({id:name.toLowerCase().replaceAll(' ','-'),name,at,category:workout.type,trainer:workout.guide,minutes:workout.duration});
+   const entry={id:name.toLowerCase().replaceAll(' ','-'),name,at,category:workout.type,trainer:workout.guide,minutes:workout.duration};
+   if(entry.id==='fusion')entry.classScore=ago===1?465:440;
+   entries.push(entry);
   }
  }
  week.priorActiveWeeks+=Math.max(0,priorNeeded-week.priorStreak);
@@ -3085,32 +3262,34 @@ function communityHeader(active){
   '<button type="button" data-action="community:'+id+'"'+(active===id?' aria-current="page"':'')+'>'+name+'</button>').join('')+'</nav>';
 }
 function feedScreen(){
- const teamTitle=data.joined?'My team':data.awaitingMatch?'Your team match':'Find a team';
- const teamDetail=data.joined?'Open your team message board':data.awaitingMatch?'Check your match request':'Meet other members or invite friends';
- const teamPeople=data.joined&&data.teamKind==='friends'?'<i>'+icon('group')+'</i>':teamStack();
- const teamLink='<button class="mc-shortcut" data-action="community:team" type="button">'+teamPeople+'<span><strong>'+teamTitle+'</strong><small>'+teamDetail+'</small></span>'+chevron+'</button>';
- const boards=data.boardsHidden?'':'<button class="mc-shortcut" data-action="community:boards" type="button"><i>'+icon('target')+'</i><span><strong>Leaderboards</strong><small>See how your week is going</small></span>'+chevron+'</button>';
- return communityHeader('feed')+window.MagicNewsFeed.render('app','<div class="mc-discovery">'+teamLink+boards+'</div>')+window.MagicBoards.joinedSummaries(data,phase());
+ return communityHeader('feed')+window.MagicNewsFeed.render('app');
 }
+const aboutTeamsLink=()=>'<button type="button" class="mc-learn" data-action="preview-team"><span>What are teams?</span>'+chevron+'</button>';
 function introScreen(){
  const off=screen==='off';
- const intro=off?'You’re training solo. A team is here whenever you want one.':'Get to know a small group of members. Swap class tips, ask questions or just read along.';
- const preview='<button type="button" class="mi-team-preview" data-action="preview-team">'+teamStack()+'<span><strong>Preview a team</strong><small>Read the group’s message board</small></span>'+chevron+'</button>';
- return communityHeader('team')+'<section class="mc-find"><div class="mt-campaign mc-team-invite"><img src="'+esc(getArtwork('join'))+'" alt=""><div><h2>Find a<br>team</h2></div></div><div class="mc-find-body"><p>'+intro+'</p>'+
-  btn('Find me a team','find-team')+preview+'</div></section>'+
-  '<button type="button" class="mc-shortcut mc-create" data-action="create-team"><i>'+icon('group')+'</i><span><strong>Start my own team</strong><small>Invite friends with a link</small></span>'+chevron+'</button>'+
+ const matchedArt='<span class="mc-option-art mc-match-art" aria-hidden="true"><img src="'+esc(getArtwork('join'))+'" alt=""></span>';
+ const inviteArt='<span class="mc-option-art mc-invite-art" aria-hidden="true"><span class="mc-founder">'+memberPortrait('you',data.name)+'</span><span class="mc-plus">+</span></span>';
+ const option=(action,title,description,art)=>'<button type="button" class="mc-team-option" data-action="'+action+'">'+art+'<span class="mc-option-copy"><strong>'+title+'</strong><small>'+description+'</small></span>'+chevron+'</button>';
+ return communityHeader('team')+'<section class="mc-team-choices" aria-labelledby="mc-team-title"><h2 id="mc-team-title">'+(off?'You’re training solo':'Choose your team')+'</h2>'+
+  '<p>'+(off?'You can join whenever you’re ready.':'Share class tips and encouragement in a small group.')+'</p>'+
+  option('find-team','Find a team','Meet members at a similar stage or choose a mix.',matchedArt)+
+  option('create-team','Start my own team','Invite friends to your own group with a link.',inviteArt)+'</section>'+
+  aboutTeamsLink()+
   (off?'':'<button type="button" class="mc-solo" data-action="skip">Keep training solo</button>');
 }
 function teamPreview(){
- const later=data.communityVisit>=2;
  const board=window.MagicTeamBoard;
+ const later=data.communityVisit>=2;
  const className=board.conversation.className;
  const classLink=teamPick(className,'workout:'+className);
  const nextVisit='<button type="button" class="tb-preview-next" data-action="next-team-visit">Read Sam’s follow-up'+chevron+'</button>';
- return '<section class="tb-preview"><header class="tb-preview-intro"><h2>Team message board</h2><p>Take a look inside a small team. Members can post a question, share a class or reply when it suits them.</p></header>'+
-  '<div class="mc-thread-topic">'+icon('group')+'<h3>'+(later?'Sam’s follow-up':'A class for a busy week')+'</h3></div>'+
+ return '<section class="mc-about"><div class="mc-about-intro">'+teamStack()+'<h2>A private board for your team</h2><p>Only your teammates can read and reply. Share a class, ask a question or just read along.</p></div>'+
+  '<dl><div><dt>Find a team</dt><dd>Meet a volunteer host and two other members. Choose people at a similar stage or a mix of experience levels.</dd></div>'+
+  '<div><dt>Start my own team</dt><dd>Name your team and invite friends with a link. They choose whether to join.</dd></div>'+
+  '<div><dt>Train on your terms</dt><dd>Keep your own workout goal, choose what you share and leave whenever you like.</dd></div></dl></section>'+
+  '<section class="tb-preview mc-team-example"><h2>Inside a team board</h2><div class="mc-thread-topic"><h3>'+(later?'Sam’s follow-up':'A class for a busy week')+'</h3></div>'+
   board.preview({later,classLink})+(later?'':nextVisit)+'</section>'+
-  actions(btn('Find me a team','find-team'),btn('Start my own team','create-team','quiet'));
+  (data.joined||data.awaitingMatch?actions(btn('Back to My team','back')):actions(btn('Find a team','find-team'),btn('Start my own team','create-team','')));
 }
 function levelScreen(){
  const options=Object.entries(levelNames).map(([id,title])=>choice('match-level',id,title,id==='similar'?'Meet people at a similar stage to you.':'Meet people who are getting started and people with an established routine.',draft.matchLevel)).join('');
@@ -3194,7 +3373,7 @@ function dashboardScreen(){
   (progress.best>=8?section('Your return class','fallback','Change')+teamPick(data.returnClass,'workout:'+data.returnClass):'')+
   (progress.best>=4?list(row(data.nomination?'Your team pick':'Recommend a class','nominate',data.nomination?esc(data.nomination):'')):'')+
   (progress.weeks>12?list(row(data.volunteer?'Your host preferences':'Become a team host','volunteer')):'')+
-  '<button type="button" class="mt-demo-link" data-action="scenarios">Prototype scenarios</button>';
+  aboutTeamsLink()+'<button type="button" class="mt-demo-link" data-action="scenarios">Prototype scenarios</button>';
 }
 function compactMilestone(){const next=awards.find(a=>a.week>phase().best)||awards.at(-1);return '<button class="mt-award-summary" data-action="milestones"><span class="mt-medal">'+icon(next.week>=12?'crown':'spark')+'</span><span><small>'+ (phase().best>=12?'Earned':'Coming up')+' • Week '+next.week+'</small><b>'+next.title+'</b></span>'+icon('arrow')+'</button>';}
 function milestonesScreen(){
@@ -3246,7 +3425,7 @@ function communitySettings(){
 const pages = {
  feed:feedScreen,
  'received-invite':receivedScreen,'team-level':levelScreen,'invite-friends':inviteScreen,
- waiting:()=>communityHeader('team')+sub('Finding your team')+p('We’re looking for a volunteer host and teammates based on your experience preference. You can train while you wait.')+section('While you wait')+teamPick('Reset Your Energy','workout:Reset Your Energy')+actions(btn('Back to my plan','training-plan'),btn('Cancel team request','cancel-match','quiet')),
+ waiting:()=>communityHeader('team')+sub('Finding your team')+p('We’re looking for a volunteer host and teammates based on your experience preference. You can train while you wait.')+section('While you wait')+teamPick('Reset Your Energy','workout:Reset Your Energy')+aboutTeamsLink()+actions(btn('Back to my plan','training-plan'),btn('Cancel team request','cancel-match','quiet')),
  intro:introScreen, off:introScreen,'preview-team':teamPreview,'solo-goal':soloGoal,
  'preview-progress':previewProgress,'preview-guide':previewGuide,volunteer:volunteerScreen,nominate:()=>nominationScreen(false),fallback:()=>nominationScreen(true),scenarios:scenariosScreen,
  'return-class':()=>p('Ease back in with a familiar class. Your past milestones stay with you.')+section('A class to return to')+teamPick(data.returnClass,'workout:'+data.returnClass)+section('More from your team')+Object.keys(classData).filter(n=>n!==data.returnClass).map(n=>teamPick(n,'workout:'+n)).join(''),
@@ -3404,6 +3583,10 @@ window.MagicTeam={
  app.onclick=click;app.oninput=e=>{window.MagicTeamBoard.input(e,data);if(e.target.id==='mt-name')draft.name=e.target.value;if(e.target.id==='mt-team-name')draft.teamName=e.target.value;};
  app.onchange=e=>{
   const control=e.target;
+  if(control.matches('select[data-board-class]')){
+   window.MagicBoards.handle('lb:class:'+control.dataset.boardClass+':'+control.value,data,{save,move,back,render,phase});
+   return;
+  }
   if(control.matches('select[data-board-pages]')){
    window.MagicBoards.handle('lb:page:'+control.value,data,{save,move,back,render,phase});
    return;
@@ -3469,7 +3652,9 @@ window.MagicTeam={
   const owner=teamSession?data:live;
   if(workout.sessionId&&owner.workoutHistory?.some(entry=>entry.sessionId===workout.sessionId))return;
   logWorkout(owner);
-  owner.workoutHistory=[{sessionId:workout.sessionId,id:workout.id||'',name:workout.name||'Workout',category:workout.category||'',minutes:workout.minutes||null,trainer:workout.trainer||'',at:new Date().toISOString()},...(owner.workoutHistory||[])];
+  const entry={sessionId:workout.sessionId,id:workout.id||'',name:workout.name||'Workout',category:workout.category||'',minutes:workout.minutes||null,trainer:workout.trainer||'',at:new Date().toISOString()};
+  if(window.MagicClassScores.valid(workout.classScore))entry.classScore=workout.classScore;
+  owner.workoutHistory=[entry,...(owner.workoutHistory||[])];
   if(owner===live)save();
   if(app&&screen)render(false);
  },
@@ -3620,7 +3805,8 @@ window.MagicTeam={
       return progress.entries.map((entry,index)=>{
         const date=new Date(entry.at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:new Date(entry.at).getFullYear()===new Date().getFullYear()?undefined:'numeric'});
         const image=window.MagicExplore.photo(entry.name,entry.trainer);
-        const metadata=[entry.category,entry.minutes?entry.minutes+' min':'',entry.trainer].filter(Boolean).join(' · ');
+        const score=window.MagicClassScores.valid(entry.classScore)?'Class Score '+entry.classScore:'';
+        const metadata=[entry.category,entry.minutes?entry.minutes+' min':'',entry.trainer,score].filter(Boolean).join(' · ');
         const content=(image?'<img alt="" src="'+escape(image)+'">':'')+'<span><b>'+escape(entry.name)+'</b><small>'+escape(metadata)+'</small></span><time datetime="'+escape(entry.at)+'">'+escape(date)+'</time>';
         return entry.id?'<button type="button" class="mp-history-row" data-log="'+index+'">'+content+'</button>':'<div class="mp-history-row">'+content+'</div>';
       }).join('');
@@ -5397,7 +5583,7 @@ QRCode.createBytes = function(buffer, rsBlocks) {
   const byId=id=>classes.find(c=>c.id===id)||classes[0];
   let view=state.session?(state.session.done?'complete':'workout'):'home';
   const remote=document.getElementById('mirror-remote');
-  let selected=byId(state.session?.id),device='app',timing,backTo='home',audioCtx;
+  let selected=byId(state.session?.id),device='app',timing,backTo='home',audioCtx,feedReturnScroll=0;
   const images=window.MAGIC_FILES;
   const art=id=>images['mirror-assets/'+id+'.webp'];
   const photo=c=>art(c.id)||((c.id==='dumbbell-lunges'||c.id==='my-workout')?art('practice'):window.MagicExplore.photo(c.id));
@@ -5466,19 +5652,31 @@ QRCode.createBytes = function(buffer, rsBlocks) {
     if(!walkThrough()||laterVisit()||!state.sawConversation||member().declined||isFriends(member()))return '';
     return btn('next-visit','Walkthrough · Open Linda’s next visit '+icon('next'),'mir-visit-control');
   }
-  function conversationPage(){
-    const m=member(),copy=window.MagicTeamBoard.conversation,later=laterVisit();
-    const heading=m.joined?'My team':'Team preview';
+  function exampleThread(){
+    const copy=window.MagicTeamBoard.conversation,later=laterVisit();
     const classLink=btn('class-'+classes[0].id,'<img src="'+photo(classes[0])+'" alt=""><span><b>'+esc(copy.className)+'</b><small>Qigong · 15 min with Emma</small></span>'+icon('next'),'mir-thread-class');
     const firstPost=previewPerson('alex','Team host',copy.tip)+classLink;
     const firstReply='<div class="mir-thread-reply">'+previewPerson('sam','Replying to Alex',copy.reply)+'</div>';
-    const thread='<article class="mir-thread-post">'+firstPost+firstReply+
+    return '<article class="mir-thread-post">'+firstPost+firstReply+
       (later?'<div class="mir-thread-reply"><small class="mir-unread-reply">Since your last visit</small>'+previewPerson('sam','Following up',copy.followUp)+'</div>':'')+'</article>';
-    return teamHeader(heading)+teamBody('<h1>Team message board</h1><p>'+(m.joined?'A conversation from your team.':'A look inside a small team. Members share class tips, ask questions and reply to each other here.')+'</p>'+thread+advanceVisit())+
-      footer(btn('start-pick','Try the class','mir-secondary'),btn(m.joined?'updates':'mirror-join',m.joined?'Open my board':'Find me a team','mir-primary'));
+  }
+  function conversationPage(){
+    return teamHeader('My team')+teamBody('<h1>Team message board</h1><p>A conversation from your team.</p>'+exampleThread()+advanceVisit())+
+      footer(btn('start-pick','Try the class','mir-secondary'),btn('updates','Open my board','mir-primary'));
+  }
+  function aboutTeamsPage(){
+    const m=member();
+    const explainer='<h1>A private board for your team</h1><p>Get to know the same few people. Share a class tip, ask a question or simply read along. Only teammates see what you post here.</p>'+
+      '<div class="mir-team-explanation"><section><h2>Find a team</h2><p>Ask to meet people at a similar stage or choose a mix of experience levels.</p></section>'+
+      '<section><h2>Start my own team</h2><p>Name your team and invite friends with a private link. They choose whether to join.</p></section>'+
+      '<section><h2>Keep your own goal</h2><p>Everyone trains at their own pace. You stay with the same team when your weekly goal changes.</p></section></div>'+
+      '<h2 class="mir-example-title">An example from a team board</h2>'+exampleThread()+advanceVisit();
+    const actions=m.joined||m.awaitingMatch?footer(btn('my-team','Back to My team','mir-primary')):
+      footer(btn('mirror-create','Start my own team','mir-secondary'),btn('mirror-join','Find a team','mir-primary'));
+    return teamHeader('What are teams?')+teamBody(explainer)+actions;
   }
   function openConversation(){
-    previewOrigin=view;state.sawConversation=true;persist();view='conversation';
+    previewOrigin=view;state.sawConversation=true;persist();view=member().joined?'conversation':'about-teams';
   }
   function classPick(){
     const m=member(),copy=window.MagicTeamBoard.conversation;
@@ -5508,17 +5706,18 @@ QRCode.createBytes = function(buffer, rsBlocks) {
       '<button type="button" data-m="'+id+'"'+(id===active?' class="selected" aria-current="page"':'')+'>'+label+'</button>').join('')+'</nav>';
   }
   function communityFeed(){
-    const m=member(),progress=team.personalProgress();
-    const teamTitle=m.joined?'My team':m.awaitingMatch?'Your team match':'Find a team';
-    const teamDetail=m.joined?'Open your team message board':m.awaitingMatch?'Check your match request':'Meet other members or invite friends';
-    const teamArt=m.joined?'<span class="mir-shortcut-symbol">'+icon('people')+'</span>':portraits();
-    const teamLink=btn('my-team',teamArt+'<span><b>'+teamTitle+'</b><small>'+teamDetail+'</small></span>'+icon('next'),'mir-community-shortcut');
-    const boardsLink=m.boardsHidden?'':btn('ranking','<span class="mir-shortcut-symbol">'+icon('stats')+'</span><span><b>Leaderboards</b><small>See how your week is going</small></span>'+icon('next'),'mir-community-shortcut');
-    const joinedBoards=window.MagicBoards.joinedSummaries(m,progress);
-    const discovery='<div class="mir-community-shortcuts">'+teamLink+boardsLink+'</div>';
-    return teamHeader('Community')+teamBody(communityNav('community')+window.MagicNewsFeed.render('mirror',discovery)+
-      (joinedBoards?'<div class="mir-boards mir-board-summaries mt-page">'+joinedBoards+'</div>':''));
+    return teamHeader('Community')+teamBody(communityNav('community')+window.MagicNewsFeed.render('mirror'));
   }
+  function teamChoices(){
+    const matchArt='<span class="mir-option-art mir-option-match"><img src="'+images['ref-assets/team-join.webp']+'" alt=""></span>';
+    const friendsArt='<span class="mir-option-art mir-option-friends" aria-hidden="true">'+['jo','beth','sam'].map(id=>window.MagicPortrait.image(id)).join('')+'</span>';
+    function option(action,title,description,artwork){
+      return btn(action,'<span class="mir-option-body"><strong>'+title+'</strong><small>'+description+'</small><i>'+icon('next')+'</i></span>'+artwork,'mir-team-option');
+    }
+    return '<div class="mir-team-options">'+option('mirror-join','Find a team','Meet members at your stage or try a mix of experience levels.',matchArt)+
+      option('mirror-create','Start my own team','Invite friends to a private message board with a link.',friendsArt)+'</div>';
+  }
+  const aboutTeamsButton=()=>btn('about-teams',icon('info')+'<span>What are teams?</span>'+icon('next'),'mir-about-teams');
   function teamCommunity(){
     const m=member(),progress=team.personalProgress();
     let feature,actions;
@@ -5526,11 +5725,9 @@ QRCode.createBytes = function(buffer, rsBlocks) {
       feature=m.matchAvailable?'<h1>Your team is ready</h1><p>Review the team and your sharing choices before joining.</p>':'<h1>Finding your team</h1><p>We’re looking for a team that fits your matching preference. Your training plan is ready while you wait.</p>';
       actions=m.matchAvailable?footer(btn('mirror-solo','Keep training solo','mir-secondary'),btn('mirror-match-review','Review team','mir-primary')):footer(btn('mirror-solo','Cancel team request','mir-secondary'),btn('home','Back to my plan','mir-primary'));
     }else if(!m.joined){
-      feature='<section class="mir-team-discovery"><div class="mir-team-discovery-art"><img alt="" src="'+images['ref-assets/team-join.webp']+'"><h1>Find a team</h1></div>'+
-        '<p>'+(m.declined?'Training solo? You can join whenever you’re ready. ':'')+'Get to know a few familiar faces. Swap class tips, post a question or just read along.</p></section>'+
-        btn('mirror-preview','<span class="mir-preview-heading">'+portraits()+'<strong>Preview a team</strong>'+icon('next')+'</span><span class="mir-preview-copy">Read Alex’s class tip and Sam’s reply on their group message board.</span>','mir-preview-door');
-      if(!m.declined)feature+=btn('mirror-solo','Keep training solo','mir-quiet-choice');
-      actions=footer(btn('mirror-create','Start my own team','mir-secondary'),btn('mirror-join','Find me a team','mir-primary'));
+      feature=(m.declined?'<p class="mir-solo-status">You’re training solo. You can choose a team whenever you like.</p>':'')+
+        teamChoices()+aboutTeamsButton();
+      actions=m.declined?'':footer(btn('mirror-solo','Keep training solo','mir-solo-action'));
     }else{
       const run=window.MagicTeamBoard.sharedRun(m,progress),friends=isFriends(m);
       const teamTitle=friends?m.teamName:'My team';
@@ -5542,8 +5739,8 @@ QRCode.createBytes = function(buffer, rsBlocks) {
       actions=footer(btn('home','Back to my plan','mir-secondary'));
     }
     const more=m.joined?(!isFriends(m)&&state.canThank?btn('mirror-thank','Thank your host','mir-secondary'):!isFriends(m)&&m.thanked?'<p role="status">Thanks sent to your host.</p>':'')+
-      btn('mirror-edit-sharing','Sharing preferences','mir-setting')+btn('mirror-leave','Leave team','mir-setting'):
-      m.awaitingMatch?classPick():'';
+      aboutTeamsButton()+btn('mirror-edit-sharing','Sharing preferences','mir-setting')+btn('mirror-leave','Leave team','mir-setting'):
+      m.awaitingMatch?aboutTeamsButton()+classPick():'';
     return teamHeader('Community')+teamBody(communityNav('my-team')+feature+more)+actions;
   }
   function teamGoal(){
@@ -5732,7 +5929,8 @@ QRCode.createBytes = function(buffer, rsBlocks) {
     const s=state.session;
     if(!s||s.done)return;
     clearInterval(timing);
-    window.MagicTeam.recordWorkout({...selected,sessionId:s.sessionId});
+    s.classScore=window.MagicClassScores.example(selected.id);
+    window.MagicTeam.recordWorkout({...selected,sessionId:s.sessionId,classScore:s.classScore});
     s.done=true;s.paused=true;if(selected===classes[0])state.pick=false;if(s.teamPick)state.canThank=true;persist();chime();view='complete';render();
   }
   function next(){if(state.session.step===selected.steps.length-1){finish();return;}state.session.step++;state.session.left=8;persist();render();}
@@ -5749,8 +5947,9 @@ QRCode.createBytes = function(buffer, rsBlocks) {
   function complete(){
     const p=window.MagicTeam.personalProgress(),s=state.session;
     const offerTeam=s.suggested&&!p.joined&&!member().declined&&!member().awaitingMatch;
+    const score=window.MagicClassScores.valid(s.classScore)?'<div class="mir-receipt"><b>'+s.classScore+'</b><span>Class Score · example result</span></div>':'';
     return '<div class="mir-complete"><div class="mir-flame">'+window.MagicProgress.flame+'</div><small>WORKOUT COMPLETE</small><h1>'+ (s.returning?'Welcome back, '+esc(member().name)+'.':p.complete?'Weekly goal reached.':'You showed up.')+'</h1><p>'+ (s.returning?'You made time for yourself again. Your past milestones are still yours.':esc(selected.name)+' is in your workout history.')+'</p>'+(s.teamPick&&state.showTeam&&p.joined?'<aside class="mir-cheer">'+window.MagicPortrait.image('alex')+'<div><small>ALEX · TEAM HOST</small><p>“Glad you found time for this one.”</p></div></aside>':'')+'<div class="mir-receipt"><b>'+p.current+' of '+p.goal+'</b><span>workouts this week</span></div>'+
-      (offerTeam?'<section class="mir-after-class"><h2>Would you like more picks like this?</h2><p>Find members at a similar stage or across experience levels. You can also start a team with friends.</p></section>':'')+'</div>'+
+      score+(offerTeam?'<section class="mir-after-class"><h2>Would you like more picks like this?</h2><p>Find members at a similar stage or across experience levels. You can also start a team with friends.</p></section>':'')+'</div>'+
       (offerTeam?footer(btn('mirror-finish-solo','Keep training solo','mir-secondary'),btn('mirror-after-join','Explore teams','mir-primary')):footer(btn('mirror-receipt','My Progress','mir-secondary'),btn('done','Done','mir-primary')));
   }
   function render(){
@@ -5766,7 +5965,7 @@ QRCode.createBytes = function(buffer, rsBlocks) {
     }
     controls.querySelectorAll('[data-device]').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.device===device));});
     if(device!=='mirror')return;
-    const pages={conversation:conversationPage,'team-match':teamMatch,'team-name':teamName,invite:invitePage,compose:()=>messageForm(false),thread:()=>messageForm(true),milestones:milestonesPage,updates:teamUpdates,ranking:leaderboardPage,board:leaderboardPage,'board-detail':leaderboardPage,home,classes:browse,heart:browse,detail,setup,workout,complete,stats:progressPage,collection:collectionPage,challenge:challengePage,builder,
+    const pages={conversation:conversationPage,'about-teams':aboutTeamsPage,'team-match':teamMatch,'team-name':teamName,invite:invitePage,compose:()=>messageForm(false),thread:()=>messageForm(true),milestones:milestonesPage,updates:teamUpdates,ranking:leaderboardPage,board:leaderboardPage,'board-detail':leaderboardPage,home,classes:browse,heart:browse,detail,setup,workout,complete,stats:progressPage,collection:collectionPage,challenge:challengePage,builder,
       day:()=>'<header class="mir-top">'+back()+'</header><div class="mir-detail"><img alt="" src="'+images['explore-assets/dec-'+day+'.webp']+'"><small>12 DAYS OF MAGIC</small><h1>Coming '+day+' December</h1><p>'+esc(challengeDays.find(d=>d[0]===day)[1])+' · '+challengeDays.find(d=>d[0]===day)[2]+' min</p></div>'+footer(btn('challenge','View challenge','mir-secondary')),
       community:communityFeed,'my-team':teamCommunity,'team-goal':teamGoal,'team-sharing':teamSharing,'team-review':teamReview,
       'team-leave':()=>teamHeader('My Team')+teamBody('<h1>Leave your team?</h1><p>Your personal streak, weekly goal and earned milestones stay with you. You can join again whenever you like.</p>')+footer(btn('my-team','Stay in team','mir-primary'),btn('mirror-solo','Leave team','mir-secondary')),
@@ -5812,6 +6011,7 @@ QRCode.createBytes = function(buffer, rsBlocks) {
     else switch(action){
       case 'classes':case 'stats':case 'community':case 'my-team':case 'home':case 'heart':case 'settings':case 'intro':case 'challenge':view=action;break;
       case 'mirror-after-join':state.session=null;persist();view='my-team';break;
+      case 'about-teams':previewOrigin=view;state.sawConversation=true;persist();view='about-teams';break;
       case 'mirror-preview':openConversation();break;
       case 'next-visit':team.nextCommunityVisit();view='home';break;
       case 'mirror-create':openTeamSetup(false,'friends');break;
@@ -5866,7 +6066,7 @@ QRCode.createBytes = function(buffer, rsBlocks) {
         restoreCustom();selected=byId('my-workout');backTo='classes';view='detail';break;
       }
       case 'back':{
-        const parents={'my-team':'community',conversation:previewOrigin,invite:inviteOrigin,'team-match':setupOrigin,'team-name':teamDraft?.teamKind==='friends'?setupOrigin:'team-match',compose:'updates',thread:'updates',updates:updatesOrigin,milestones:'stats',ranking:'community',board:boardOrigin,'board-detail':boardParent,'team-goal':'stats','team-sharing':editingSharing?'my-team':'team-name','team-review':'team-sharing','team-leave':'my-team',setup:pickOrigin,detail:backTo,collection:['coach','releases'].includes(collection)?'home':'classes',builder:'classes',day:dayBack};
+        const parents={'my-team':'community','about-teams':previewOrigin,conversation:previewOrigin,invite:inviteOrigin,'team-match':setupOrigin,'team-name':teamDraft?.teamKind==='friends'?setupOrigin:'team-match',compose:'updates',thread:'updates',updates:updatesOrigin,milestones:'stats',ranking:'community',board:boardOrigin,'board-detail':boardParent,'team-goal':'stats','team-sharing':editingSharing?'my-team':'team-name','team-review':'team-sharing','team-leave':'my-team',setup:pickOrigin,detail:backTo,collection:['coach','releases'].includes(collection)?'home':'classes',builder:'classes',day:dayBack};
         view=parents[view]||'home';break;
       }
       case 'favourite':toggleFav(selected);break;
@@ -5884,13 +6084,27 @@ QRCode.createBytes = function(buffer, rsBlocks) {
     }
     render();
     if(view===oldView){const body=surface.querySelector('.mir-body');if(body)body.scrollTop=oldScroll;}
+    if(action==='back'&&oldView==='detail'&&view==='community'){
+      const feed=surface.querySelector('.mir-body');
+      if(feed)feed.scrollTop=feedReturnScroll;
+    }
   }
   surface.oninput=e=>{if(e.target.id==='mir-message'){draftText=e.target.value;surface.querySelector('[data-m="post-send"]').disabled=!draftText.trim();}if(e.target.id==='mirror-display-name'&&teamDraft)teamDraft.name=e.target.value; if(e.target.id==='mirror-team-name'&&teamDraft){teamDraft.teamName=e.target.value;surface.querySelector('[data-m="mirror-privacy"]').disabled=!teamDraft.teamName.trim();}};
-  surface.onchange=e=>{if(e.target.matches('select[data-board-pages]'))boardAction('lb:page:'+e.target.value);};
+  surface.onchange=e=>{
+    const control=e.target;
+    if(control.matches('select[data-board-class]'))boardAction('lb:class:'+control.dataset.boardClass+':'+control.value);
+    else if(control.matches('select[data-board-pages]'))boardAction('lb:page:'+control.value);
+  };
   surface.onclick=e=>{const boardButton=e.target.closest('.mir-boards button[data-action]');if(boardButton){boardAction(boardButton.dataset.action);return;}const b=e.target.closest('button[data-m]');if(b)onAction(b.dataset.m);};
   remote.onclick=e=>{const b=e.target.closest('button[data-m]');if(!b)return;if(b.dataset.m==='show')setDevice('mirror');else onAction(b.dataset.m);};
   window.MagicMirror={
     openNewsFeed(){view='community';setDevice('mirror');},
+    openFeedWorkout(id){
+      if(device!=='mirror'||view!=='community'||!classes.some(item=>item.id===id))return false;
+      feedReturnScroll=surface.querySelector('.mir-body')?.scrollTop||0;
+      onAction('class-'+id);
+      return true;
+    },
     savePick(){state.pick=true;persist();},
     hasPick(){return state.pick;},
     canThank(){return !!state.canThank;},
