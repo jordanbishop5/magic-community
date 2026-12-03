@@ -646,16 +646,36 @@ button.app-back-brand{left:16px;top:55px}
 .tb-input::placeholder{color:#aaa}
 .tb-reply{padding:10px 0;border-bottom:1px solid #2e2e2e}.tb-reply p{margin:5px 0 8px 41px}
 .tb-author-row{display:flex;align-items:center;justify-content:space-between;gap:8px}.tb-author-row time{color:#aaa;font-size:10px;text-align:right}
-.tb-conversation-preview{padding:16px;border-radius:18px;background:#1b1b1b;color:#fff;text-align:left}
-.tb-preview-line{display:flex;align-items:center;gap:10px}
-.tb-preview-line strong,.tb-preview-line small{display:block}
-.tb-preview-line strong{font:var(--app-body);color:#fff}
-.tb-preview-line small{font:var(--app-caption);color:#bbb}
-.tb-conversation-preview p,.tb-empty{margin:9px 0 0;font:var(--app-body);color:#e4e4e4;overflow-wrap:anywhere}
 .tb-preview-reply{margin:12px 0;padding-left:12px;border-left:2px solid #474747}
 .tb-preview-reply p{margin:5px 0 8px}
-.tb-conversation-preview .tb-preview-reply{margin-bottom:0}
-.tb-empty{padding:18px;border-radius:18px;background:#1b1b1b;color:#bbb}
+.tb-empty{margin:9px 0 0;padding:18px;border-radius:18px;background:#1b1b1b;color:#bbb;font:var(--app-body);overflow-wrap:anywhere}
+
+.tb-preview-intro{margin:0 0 20px}
+.tb-preview-intro h2{margin:0;color:#fff;font:var(--app-title)}
+.tb-preview-intro p{margin:6px 0 0;color:#bcbcbc;font:400 14px/21px var(--app-font)}
+.tb-preview-post{padding:16px;border-radius:18px;background:var(--mt-panel)}
+.tb-preview-person{display:flex;align-items:center;gap:10px}
+.tb-preview-person .tb-avatar{width:36px;height:36px;flex:none}
+.tb-preview-person strong,.tb-preview-person small{display:block}
+.tb-preview-person strong{color:#fff;font:500 16px/21px var(--app-font)}
+.tb-preview-person small{color:#bcbcbc;font:var(--app-caption)}
+.tb-preview-post p{margin:10px 0 0;color:#efefef;font:var(--app-body)}
+.mt-page .tb-preview-post .mt-pick-row{gap:12px;margin:14px 0 0;padding:8px 12px 8px 8px;border-radius:12px;background:#2a2a2a}
+.tb-preview-post .mt-pick-row img{width:54px;height:54px;border-radius:8px}
+.tb-preview-post .mt-pick-row div{display:flex;flex-direction:column;gap:3px}
+.tb-preview-post .mt-pick-row small{order:-1;margin:0}
+.tb-preview-answer{position:relative;margin-top:18px;padding-top:16px;border-top:1px solid #373737}
+.tb-preview-answer .tb-avatar{width:28px;height:28px}
+.tb-preview-answer .tb-preview-person>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px}
+.tb-preview-answer .tb-preview-person strong{font-size:14px}
+.tb-preview-answer p{margin:5px 0 0 38px;color:#d4d4d4;font:400 14px/21px var(--app-font)}
+.tb-preview-answer::before{content:"";position:absolute;left:13px;top:49px;bottom:3px;width:2px;border-radius:2px;background:#414141}
+.tb-preview-next,.tb-preview-history summary{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;margin:8px 0 0;padding:0;background:none;border:0;color:#ddd;text-align:left;font:400 14px/20px var(--app-font);cursor:pointer}
+.tb-preview-history summary{list-style:none}
+.tb-preview-history summary::-webkit-details-marker{display:none}
+.tb-preview-history summary:focus-visible{outline:2px solid var(--mt-green);outline-offset:2px}
+.mt-page .tb-preview-next svg,.mt-page .tb-preview-history summary svg{width:13px;height:13px}
+.tb-preview-history[open] summary svg{transform:rotate(90deg)}
 
 </style>
 <style>
@@ -858,6 +878,8 @@ button.app-back-brand{left:16px;top:55px}
 .mir-board-shelf{margin:4cqw 0}.mir-frame .mir-board-shelf .mir-heading{margin:0}.mir-board-shelf>p{margin:.5cqw 0 2cqw}
 .mir-board-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.7cqw}
 .mir-frame .mir-board-grid .mb-row{display:grid;position:relative;align-content:start;gap:1cqw;min-height:20cqw;border:0;border-radius:2.4cqw;padding:2.6cqw;background:#1c1c1c}
+.mir-frame .mir-board-grid .mb-row:first-child{grid-column:1/-1;display:flex;align-items:center;min-height:12cqw;gap:2.4cqw}
+.mir-board-grid .mb-row:first-child .mb-chevron{position:static;margin-left:auto}
 .mir-board-grid .mb-row:nth-child(2) .mb-icon{color:#86deef}.mir-board-grid .mb-row:nth-child(3) .mb-icon{color:#d5a6ff}.mir-board-grid .mb-row:nth-child(4) .mb-icon{color:#ffab82}
 .mir-board-grid .mb-row strong{font-size:3.25cqw}.mir-board-grid .mb-row small{font-size:2.65cqw;letter-spacing:0}.mir-board-grid .mb-icon{width:5.6cqw;height:5.6cqw;border-radius:1cqw;background:transparent}.mir-board-grid .mb-symbol{width:5cqw;height:5cqw}.mir-board-grid .mb-chevron{position:absolute;top:3.3cqw;right:2.4cqw;width:2.7cqw}
 .mir-team-run,.mir-frame .mir-board-door{display:flex;align-items:center;gap:2.4cqw;margin:2.4cqw 0;padding:2.8cqw;width:100%;border-radius:2.4cqw;text-align:left;background:#201a17}.mir-team-run>svg{width:7cqw;height:7cqw;stroke:none}
@@ -1747,12 +1769,17 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
   const boards = [
     {id:'all', title:'All members', summary:'Across the MAGIC community.', icon:'members'},
     {id:'new', title:'New members', summary:'Members in their first 12 active weeks.', icon:'spark'},
-    {id:'goal', title:'My weekly goal', summary:'Members with the same weekly workout target.', icon:'goal'},
-    {id:'restart', title:'Back in a routine', summary:'Members returning to regular training.', icon:'return'}
+    {id:'women', title:'Women only', summary:'A leaderboard for women in the MAGIC community.', icon:'women'},
+    {id:'over50', title:'Over 50s', summary:'For MAGIC members over the age of 50.', icon:'calendar'},
+    {id:'twice', title:'2 sessions a week', summary:'For members whose weekly goal is two workouts.', icon:'goal'}
   ];
   const pageSize = 15;
   const number = new Intl.NumberFormat('en-GB');
-  const firstNames = 'Abby Adam Adele Adrian Aisha Alan Amelia Anil Anita Anton Arlo Ayla Ben Benji Cara Carmen Chloe Clara Cleo Conor Dan Dani Dara Darcy Eddie Eira Ellis Emma Esme Farah Felix Flo Fran Freya Gabe Hana Harry Hugo Ida Imani Ines Iris Ivan Jamie Joel Jonah Joseph Kai Kemi Kira Leah Leo Lewis Lily Luca Lucy Mari Max Mia Milo Morgan Nadia Naomi Nessa Noah Nora Orla Oscar Otis Owen Paige Priya Raf Ravi Remi Ruby Saira Sian Simone Sofia Theo Toby Tom Zara'.split(' ');
+  // Fictional roster entries include their own opt-in choices for the membership examples.
+  const sampleIdentities = [
+    ...'Abby Adele Aisha Amelia Anita Ayla Cara Carmen Chloe Clara Cleo Dani Darcy Eira Emma Esme Farah Flo Fran Freya Hana Ida Imani Ines Iris Jamie Kemi Kira Leah Lily Lucy Mari Mia Morgan Nadia Naomi Nessa Nora Orla Paige Priya Remi Ruby Saira Sian Simone Sofia Zara'.split(' ').map(name=>({name,womenBoardEligible:true})),
+    ...'Adam Adrian Alan Anil Anton Arlo Ben Benji Conor Dan Dara Eddie Ellis Felix Gabe Harry Hugo Ivan Joel Jonah Joseph Kai Leo Lewis Luca Max Milo Noah Oscar Otis Owen Raf Ravi Theo Toby Tom'.split(' ').map(name=>({name,womenBoardEligible:false}))
+  ];
   const lastNames = 'Ahmed Aitken Allen Archer Asante Baker Ball Banks Bell Bennett Blake Boyd Bright Brooks Brown Burton Byrne Carter Chan Chang Clarke Cole Collins Cooper Costa Davies Dean Diaz Dixon Evans Fenton Fernandes Fletcher Flynn Ford Fraser García George Grant Green Hall Harper Hayes Hill Hughes James Jenkins Jones Kaur Kelly Kennedy Khan King Kirk Knight Lane Lee Lewis Malik Martin Mason Miller Moore Morgan Morris Murphy Murray Nair Nelson Ng Owen Palmer Park Patel Price Reid Reyes Ross Shah Singh Smith Stone Taylor Thomas Turner Walker Walsh Ward Watts Wells West White Wilson Wong Wood Young'.split(' ');
 
   function random(seed) {
@@ -1765,48 +1792,46 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
 
   function sampleMembers() {
     const members = [];
-    function featured(name, score, goal, group) {
-      members.push({name, score, goal, photo:name.toLowerCase(), all:true, goalBoard:true,
-        newBoard:group==='new', restartBoard:group==='restart'});
-    }
     const familiar = [
       ['Grace',76,2],['Ollie',71,3],['Maya',68,1],['Isha',63,4],
       ['Ari',12,3,'new'],['Tess',12,2,'new'],['Finn',11,4,'new'],['Pip',10,1,'new'],
-      ['Toni',54,1,'restart'],['Zoe',49,3,'restart'],['Dev',46,4,'restart'],['Lou',43,2,'restart'],
+      ['Toni',54,1],['Zoe',49,3],['Dev',46,4],['Lou',43,2],
       ['Ren',66,1],['Lara',58,1],['Vic',38,1],['Beth',2,1],
       ['Jules',65,2],['Kit',56,2],['Nina',34,2],['Eli',2,2],
       ['Gia',67,3],['Jai',59,3],['Shea',36,3],['Bo',2,3],
       ['Jay',64,4],['Sim',57,4],['Nat',35,4],['Luz',2,4]
     ];
-    familiar.forEach(person=>featured(...person));
+    const womenOptIns=new Set(['Grace','Maya','Isha','Tess','Toni','Zoe','Lara','Beth','Nina','Gia','Luz']);
+    const over50OptIns=new Set(['Grace','Ollie','Isha','Pip','Zoe','Dev','Beth','Jules','Bo','Sim']);
+    familiar.forEach(([name,score,goal,group])=>members.push({
+      name,score,photo:name.toLowerCase(),all:true,new:group==='new',
+      women:womenOptIns.has(name),over50:over50OptIns.has(name),twice:goal===2
+    }));
     const draw=random(794153);
-    const capacity=firstNames.length*lastNames.length;
+    const cohortDraw=random(314827);
+    const capacity=sampleIdentities.length*lastNames.length;
     for(let i=0;i<3800;i++) {
-      // 211 is coprime to both name-list lengths, so the same full name never repeats.
+      // The coprime stride distributes unique full names across the sample roster.
       const slot=(i*211)%capacity;
-      const first=firstNames[slot%firstNames.length];
-      const last=lastNames[Math.floor(slot/firstNames.length)];
+      const identity=sampleIdentities[slot%sampleIdentities.length];
+      const last=lastNames[Math.floor(slot/sampleIdentities.length)];
       const newMember=draw()<.25;
       const tenure=newMember?1+Math.floor(draw()*12):13+Math.floor(draw()*98);
       const score=1+Math.floor(Math.pow(draw(),2.6)*Math.min(tenure,70));
       const goalChoice=draw();
       const goal=goalChoice<.18?1:goalChoice<.56?2:goalChoice<.83?3:4;
-      const all=draw()<.70, goalBoard=draw()<.76, newBoard=draw()<.73&&newMember, restartBoard=draw()<.22&&!newMember;
-      members.push({name:first+' '+last,score,goal,all,goalBoard,newBoard,restartBoard});
+      const all=draw()<.70, twice=draw()<.76&&goal===2, newBoard=draw()<.73&&newMember;
+      const over50=draw()<.30, women=identity.womenBoardEligible&&cohortDraw()<.68;
+      members.push({name:identity.name+' '+last,score,all,new:newBoard,women,over50,twice});
     }
     return members;
   }
 
   const members=sampleMembers();
   const byScore=(left,right)=>right.score-left.score;
-  const cohorts={
-    all:members.filter(person=>person.all).sort(byScore),
-    new:members.filter(person=>person.newBoard).sort(byScore),
-    restart:members.filter(person=>person.restartBoard).sort(byScore)
-  };
-  for(const goal of [1,2,3,4]){
-    cohorts['goal'+goal]=members.filter(person=>person.goalBoard&&person.goal===goal).sort(byScore);
-  }
+  const cohorts=Object.fromEntries(boards.map(board=>[
+    board.id,members.filter(person=>person[board.id]).sort(byScore)
+  ]));
   // A portrait belongs to one member even when they also appear on another board.
   function assignPhotos(){
     let next=1;
@@ -1826,14 +1851,12 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
     }
   }
   assignPhotos();
-  function boardMembers(board,goal){
-    return cohorts[board.id==='goal'?'goal'+goal:board.id]||[];
-  }
   const icons = {
     members:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m0-15a3 3 0 0 1 0 6m2 3a5 5 0 0 1 4 5"/>',
     spark:'<path d="m12 2 2.5 7.4 7.5 2.6-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.6Z"/>',
     goal:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/>',
-    return:'<path d="M4 10a8 8 0 1 1 .5 6M4 4v6h6"/>'
+    women:'<circle cx="12" cy="8" r="5"/><path d="M12 13v8m-4-4h8"/>',
+    calendar:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 2 2 5-5"/>'
   };
   const icon = name => '<svg class="mb-symbol" aria-hidden="true" viewBox="0 0 24 24">'+icons[name]+'</svg>';
   const chevron = '<svg class="mb-chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m8 4 8 8-8 8"/></svg>';
@@ -1844,18 +1867,19 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
   function membership(data,id){
     return data.leaderboardMemberships?.[id];
   }
-  function eligible(board,progress){
-    return board.id!=='new'||progress.weeks<=12;
+  function restriction(board,data,progress){
+    if(board.id==='new'&&progress.weeks>12)return 'For members in their first 12 active weeks';
+    if(board.id==='twice'&&data.goal!==2)return 'Requires a goal of two workouts a week';
+    return '';
   }
-  function summary(board,data){
-    return board.id==='goal' ? 'Members aiming for '+data.goal+' workout'+(data.goal===1?'':'s')+' a week.' : board.summary;
-  }
-  function memberCount(board,data){
-    return number.format(boardMembers(board,data.goal).length+(membership(data,board.id)?1:0))+' members';
+  function memberCount(board,data,progress){
+    const active=membership(data,board.id)&&!restriction(board,data,progress);
+    return number.format(cohorts[board.id].length+(active?1:0))+' members';
   }
   function row(board,data,progress){
-    const status=eligible(board,progress)?'':'<small class="mb-eligibility">For newer members</small>';
-    return '<button type="button" class="mb-row" data-action="lb:open:'+board.id+'"><span class="mb-icon">'+icon(board.icon)+'</span><span class="mb-row-copy"><strong>'+board.title+'</strong><small>'+memberCount(board,data)+'</small>'+status+'</span>'+chevron+'</button>';
+    const reason=restriction(board,data,progress);
+    const status=reason?'<small class="mb-eligibility">'+reason+'</small>':'';
+    return '<button type="button" class="mb-row" data-action="lb:open:'+board.id+'"><span class="mb-icon">'+icon(board.icon)+'</span><span class="mb-row-copy"><strong>'+board.title+'</strong><small>'+memberCount(board,data,progress)+'</small>'+status+'</span>'+chevron+'</button>';
   }
   function directory(data,progress){
     if(data.boardsHidden)return '<p class="mt-copy">Leaderboards are hidden in Community.</p>'+action('Show leaderboards','lb:show');
@@ -1877,7 +1901,7 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
       (boards.some(b=>membership(data,b.id)) ? '<h2 class="mb-label">My leaderboards</h2><div class="mb-group">'+boards.filter(b=>membership(data,b.id)).map(b=>'<button type="button" class="mb-row" data-action="lb:open:'+b.id+'"><span class="mb-icon">'+icon(b.icon)+'</span><span class="mb-row-copy"><strong>'+b.title+'</strong><small>Manage my place and visibility</small></span>'+chevron+'</button>').join('')+'</div>' : '');
   }
   function positions(board,record,data,progress){
-    const ordered=boardMembers(board,data.goal).slice();
+    const ordered=cohorts[board.id].slice();
     if((record.own||record.listed)&&progress.best>0){
       const firstTie=ordered.findIndex(person=>person.score<=progress.best);
       ordered.splice(firstTie<0?ordered.length:firstTie,0,{name:data.name||'You',score:progress.best,me:true,photo:'you'});
@@ -1925,11 +1949,11 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
   function detail(data,progress){
     const board=boards.find(b=>b.id===selected);
     const record=membership(data,board.id);
-    const canJoin=eligible(board,progress);
-    const heading='<div class="mb-heading"><span class="mb-icon">'+icon(board.icon)+'</span><div><h2>'+board.title+'</h2><p>'+memberCount(board,data)+'</p></div></div>';
-    if(!canJoin)return heading+'<p class="mt-copy">This board is open during your first 12 active weeks with MAGIC.</p>'+action(record?'Leave this leaderboard':'Back to leaderboards',record?'lb:leave':'back',false);
-    if(!record)return heading+'<p class="mb-about">'+summary(board,data)+'</p><div class="mb-info"><h3>How places work</h3><p>Members are ranked by their longest weekly streak. Equal streaks share a place.</p><p>Your place starts private. After joining, you can choose to see it yourself or share it with other members.</p>'+(board.id==='goal'?'<p>If your weekly target changes, this board follows your new goal.</p>':'')+'</div>'+action('Join leaderboard','lb:join');
-    return heading+'<div class="mb-context"><p>'+summary(board,data)+'</p><button type="button" class="mb-inline" data-action="lb:visibility">My visibility</button></div>'+standings(board,record,data,progress)+
+    const reason=restriction(board,data,progress);
+    const heading='<div class="mb-heading"><span class="mb-icon">'+icon(board.icon)+'</span><div><h2>'+board.title+'</h2><p>'+memberCount(board,data,progress)+'</p></div></div>';
+    if(reason)return heading+'<p class="mt-copy">'+reason+'.</p>'+action(record?'Leave this leaderboard':'Back to leaderboards',record?'lb:leave':'back',false);
+    if(!record)return heading+'<p class="mb-about">'+board.summary+'</p><div class="mb-info"><h3>How places work</h3><p>Members are ranked by their longest weekly streak. Equal streaks share a place.</p><p>Your place starts private. After joining, you can choose to see it yourself or share it with other members.</p></div>'+action('Join leaderboard','lb:join');
+    return heading+'<div class="mb-context"><p>'+board.summary+'</p><button type="button" class="mb-inline" data-action="lb:visibility">My visibility</button></div>'+standings(board,record,data,progress)+
       '<h2 class="mb-label mb-visibility-heading" tabindex="-1">My visibility</h2><div class="mb-group">'+
       switchButton('Show my place to me','See my position on this leaderboard.','lb:own',record.own)+
       switchButton('Show my place to others','Show my photo, display name and position to members of this board.','lb:listed',record.listed)+'</div>'+
@@ -1975,7 +1999,7 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
     if(action==='join'){
       currentPage=0;
       const board=boards.find(b=>b.id===selected);
-      if(!eligible(board,ui.phase()))return true;
+      if(restriction(board,data,ui.phase()))return true;
       records[selected]=records[selected]||{own:false,listed:false};
     }else if(action==='leave'){
       delete records[selected];
@@ -2019,10 +2043,22 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
   const icon = name => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths[name]+'</svg>';
   const friendsTeam = data => data.teamKind==='friends';
   const laterVisit = data => data.communityVisit>=2;
-  function preview({later=false}={}){
-    const avatar = id => '<span class="tb-avatar tb-avatar-'+id+'" aria-hidden="true">'+(window.MagicPortrait?.image(id)||demo[id].name[0])+'</span>';
-    return '<article class="tb-conversation-preview" aria-label="Example team conversation"><div class="tb-preview-line">'+avatar('alex')+'<div><strong>Alex</strong><small>Team host</small></div></div><p>'+esc(conversation.tip)+'</p>'+
-      '<div class="tb-preview-reply"><div class="tb-preview-line">'+avatar('sam')+'<div><strong>Sam</strong><small>'+(later?'Follow-up':'Reply to Alex')+'</small></div></div><p>'+esc(later?conversation.followUp:conversation.reply)+'</p></div></article>';
+  function preview({later=false,classLink=''}={}){
+    function message(id,role,text){
+      const name=demo[id].name;
+      const portrait=window.MagicPortrait?.image(id)||name[0];
+      return '<div class="tb-preview-person"><span class="tb-avatar tb-avatar-'+id+'" aria-hidden="true">'+portrait+
+        '</span><div><strong>'+name+'</strong><small>'+role+'</small></div></div><p>'+esc(text)+'</p>';
+    }
+    const original=message('alex','Team host',conversation.tip);
+    const reply='<div class="tb-preview-answer">'+message('sam','Replied to Alex',conversation.reply)+'</div>';
+    if(later){
+      return '<article class="tb-preview-post" aria-label="Sam’s follow-up">'+
+        message('sam','Teammate',conversation.followUp)+classLink+'</article>'+
+        '<details class="tb-preview-history"><summary>Earlier conversation'+icon('arrow')+'</summary>'+
+        '<div class="tb-preview-post">'+original+reply+'</div></details>';
+    }
+    return '<article class="tb-preview-post" aria-label="Example team conversation">'+original+classLink+reply+'</article>';
   }
   const streakFlame=()=>'<span class="tb-flame" aria-hidden="true">'+window.MagicProgress.flame+'</span>';
   const uiState = new WeakMap();
@@ -2494,10 +2530,16 @@ function introScreen(){
   preview+leaderboardsLink()+actions(btn('Find me a team','find-team'),btn('Start my own team','create-team',''),...(off?[]:[btn('Keep training solo','skip','quiet')]));
 }
 function teamPreview(){
- return h(data.communityVisit>=2?'Back with the team':'A week with a team')+p('An example of what members share. Read along or try the class whenever it suits you.')+
-  window.MagicTeamBoard.preview({later:data.communityVisit>=2})+teamPick('Reset Your Energy','workout:Reset Your Energy')+
-  (data.communityVisit>=2?'':row('See the next visit','next-team-visit','Come back to this conversation next week'))+note('When you join, teammates see your display name. You choose which personal updates to share.')+
-  actions(btn('Find me a team','find-team'),btn('Start my own team','create-team',''));
+ const later=data.communityVisit>=2;
+ const board=window.MagicTeamBoard;
+ const className=board.conversation.className;
+ const classLink=teamPick(className,'workout:'+className);
+ const nextVisit='<button type="button" class="tb-preview-next" data-action="next-team-visit">Read Sam’s follow-up'+chevron+'</button>';
+ return '<section class="tb-preview"><header class="tb-preview-intro"><h2>'+
+  (later?'Back on the mat':'A class for a busy week')+'</h2><p>'+
+  (later?'A week later, Sam came back to tell Alex how it went.':'Read along or try Alex’s class before you join.')+'</p></header>'+
+  board.preview({later,classLink})+(later?'':nextVisit)+'</section>'+
+  actions(btn('Find me a team','find-team'),btn('Start my own team','create-team','quiet'));
 }
 function levelScreen(){
  const options=Object.entries(levelNames).map(([id,title])=>choice('match-level',id,title,id==='similar'?'Meet people at a similar stage to you.':'Meet people who are getting started and people with an established routine.',draft.matchLevel)).join('');
