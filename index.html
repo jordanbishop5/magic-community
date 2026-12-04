@@ -527,7 +527,8 @@ button.app-back-brand{left:16px;top:55px}
 #team-shell.main .mt-body>.mt-heading:first-child,#team-shell.main .mt-team-title>div:first-child{padding-left:6px}
 
 </style><style>
-.home-source-header{height:36.533333cqw;overflow:hidden}
+/* Exclude the first row of the original campaign banner when the Home artwork scales. */
+.home-source-header{height:36.533333cqw;overflow:hidden;clip-path:inset(0 0 .8cqw)}
 .home-source-plan{display:flow-root;overflow:hidden}
 .home-source-plan img{margin-top:-84.8cqw}
 .mp-badge,#top .mp-badge{position:absolute;left:15px;right:auto;top:53px;height:44px;min-width:44px;width:auto;display:inline-grid;grid-auto-flow:column;align-items:center;justify-content:center;gap:3px;border:0;background:transparent;color:#fff;padding:0 6px;font-family:inherit;cursor:pointer}
