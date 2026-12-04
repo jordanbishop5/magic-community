@@ -220,7 +220,6 @@
 .mt-data dt{color:var(--mt-grey)}.mt-data dd{margin:0;text-align:right}
 .mt-notice{margin:3cqw 0;color:#dedede;font-size:3.7cqw}
 .mt-ring{display:grid;place-items:center;width:10.5cqw;height:10.5cqw;border:1px solid #474747;border-radius:50%;color:var(--mt-grey);flex:none}.mt-ring.earned{background:var(--mt-green);color:#080808;border-color:transparent}
-.mt-ranking{display:flex;align-items:center;gap:3.4cqw;padding:3cqw 0}.mt-ranking strong{min-width:4cqw;font-weight:500;color:var(--mt-green)}
 @media(prefers-reduced-motion:reduce){.mt-toggle:before{transition:none}}
 .mt-campaign,.mt-streak-card{position:relative;isolation:isolate;overflow:hidden;display:block;width:100%;border:0;border-radius:4.3cqw;text-align:left}
 .mt-campaign{aspect-ratio:1.98;background:#a9cd33;color:#161b09}
@@ -408,15 +407,13 @@
 .mi-example-result li .mi-met{background:var(--mt-green);color:#10110c}.mi-example-result .mi-met svg{width:3.8cqw;height:3.8cqw}
 
 .mc-facebook{margin:0 0 18px;background:#1b1b1b;border-radius:14px;color:#fff}
-.mt-body>.mb-joined{margin-bottom:var(--app-section)}
 .mc-facebook .mp-facebook{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 12px 6px 7px;color:inherit;text-decoration:none;font-size:12px;line-height:1.35;font-weight:500}
 .mp-facebook img{display:block;flex:none;width:74px;height:auto;object-fit:contain}
-.mp-facebook span{flex:1}.mc-facebook .mt-chevron,.mc-boards-link .mt-chevron{width:11px;height:14px;flex:none;margin:0;color:#ddd}
+.mp-facebook span{flex:1}.mc-facebook .mt-chevron{width:11px;height:14px;flex:none;margin:0;color:#ddd}
 .mt-page .mc-team-invite{aspect-ratio:2.18;margin:0 0 12px}.mt-page .mc-team-invite>div{justify-content:flex-end;align-items:flex-start;padding:16px;background:linear-gradient(90deg,#c1d74b 0%,#c1d74ba6 28%,transparent 57%)}
 .mt-page .mc-team-invite h2{font-size:33px;line-height:.98;font-weight:500;letter-spacing:-1.5px;text-align:left;color:#111}
 .mc-team-invite~.mt-copy{font-size:14px;line-height:1.47;color:#dbdbdb}
 .mc-top-heading,.mc-team-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}.mc-top-heading{margin:0 0 17px;padding-left:6px}.mc-top-heading .mt-heading{margin:0}
-.mt-page .mc-boards-link{padding:0;min-height:40px;border:0;color:#ccc;background:transparent;display:inline-flex;align-items:center;gap:5px;font-size:12px}
 .mc-team-heading{margin:0 0 13px}.mc-team-heading h2{font:500 23px/1.25 Poppins,Arial,sans-serif;margin:0}.mc-team-heading p{margin:3px 0 0;color:#bbb;font-size:12px}
 .mt-page .mc-team-heading button{border:0;background:none;padding:2px;min-height:44px}
 .mi-preview-host{margin-top:8px}.mt-page .mi-preview-host .mt-chevron{width:12px;height:12px}
@@ -610,93 +607,6 @@ button.app-back-brand{left:16px;top:55px}
 @media(prefers-reduced-motion:no-preference){.mp-collector-art{animation:mp-badge-in 300ms ease-out}@keyframes mp-badge-in{from{transform:translateY(4px) scale(.94)}to{transform:none}}}
 .mp-choices{display:flex;gap:6px}.mp-choices button{flex:1;background:#222;border:2px solid transparent;border-radius:30px;height:44px}.mp-choices [aria-pressed=true]{border-color:#fff}.mp-page footer{flex:none;background:#000;padding:10px 24px max(18px,env(safe-area-inset-bottom))}.mp-page footer button{width:100%;border:0;border-radius:30px;background:#ceff00;color:#111;min-height:45px;font-weight:500}
 
-</style><style>
-.mb-label{margin:23px 2px 9px;color:#bcbcbc;font-size:12px;font-weight:500;line-height:1.4;letter-spacing:.06em;text-transform:uppercase}
-.mb-group,.mb-ranks,.mb-info{overflow:hidden;background:#1b1b1b;border-radius:17px}
-.mt-page .mb-row,.mt-page .mb-switch,.mt-page .mb-text-action{border:0;background:transparent;color:white;font:inherit;text-align:left;cursor:pointer}
-.mb-row,.mb-switch,.mb-rank,.mb-heading{display:flex;align-items:center;gap:12px;width:100%}
-.mb-row,.mb-switch,.mb-rank{min-height:56px;padding:12px 14px}
-.mb-row+.mb-row,.mb-switch+.mb-switch,.mb-rank+.mb-rank{border-top:1px solid #303030}
-.mb-row-copy,.mb-switch>span,.mb-heading>div{flex:1;min-width:0}
-.mb-row strong,.mb-switch strong,.mb-rank b{display:block;font-size:15px;font-weight:500;line-height:1.35}
-.mb-row small,.mb-switch small,.mb-heading p,.mb-info p,.mb-rank small{display:block;margin:2px 0 0;color:#bdbdbd;font-size:12px;line-height:1.45}
-.mb-row .mb-eligibility{color:#e4e4e4;font-size:11px}
-.mb-icon{width:34px;height:34px;display:grid;place-items:center;flex:none;border-radius:11px;background:#2b2d25;color:#d1ff00}
-.mt-page .mb-symbol,.mt-page .mb-chevron{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.mt-page .mb-symbol{width:20px;height:20px}.mt-page .mb-chevron{width:12px;height:12px;color:#ccc;stroke-width:2.6;margin-left:auto}
-.mb-heading{margin:0 0 22px}.mb-heading .mb-icon{width:46px;height:46px}.mb-heading .mb-symbol{width:25px;height:25px}
-.mb-heading h2{margin:0;font:500 23px/1.2 Poppins,Arial,sans-serif}
-.mb-info{padding:17px}.mb-info h3{margin:0 0 5px;font-size:16px;font-weight:500}.mb-info p{font-size:14px}.mb-info p+p{margin-top:10px}
-.mb-rank{min-height:47px;padding-block:8px;gap:9px}
-.mb-rank-avatar{display:grid;place-items:center;overflow:hidden;flex:none;width:30px;height:30px;border-radius:50%;background:#343434;color:#ddd;font-size:13px}
-.mb-rank-avatar img{display:block;width:100%;height:100%;object-fit:cover}
-.mb-rank b{min-width:0;overflow-wrap:anywhere}
-.mb-rank small{flex:none;margin-left:auto;white-space:nowrap}.mb-num{flex:none;width:22px;text-align:center;color:#bcbcbc;font-size:15px;font-variant-numeric:tabular-nums}.mb-rank.mb-mine b,.mb-rank.mb-mine .mb-num{color:#d1ff00}
-.mb-switch i{position:relative;width:36px;height:22px;flex:none;border-radius:20px;background:#4b4b4b}
-.mb-switch i::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#eee}
-.mb-switch[aria-checked=true] i{background:#d1ff00}.mb-switch[aria-checked=true] i::after{left:17px;background:#171717}
-.mt-page .mb-text-action{min-height:44px;display:flex;align-items:center;gap:7px;padding:0;margin:10px 0 0;font-size:13px}
-.mb-context,.mb-table-title,.mb-pager,.mb-range{display:flex;align-items:center}
-.mb-heading{margin-bottom:10px}
-.mb-context,.mb-table-title{justify-content:space-between;gap:8px}
-.mb-context p,.mb-about{margin:0;color:#bbb;font:var(--app-caption)}
-.mb-about{margin:0 0 16px}
-.mb-context p{max-width:64%}
-.mt-page .mb-inline{min-height:44px;padding:6px 0;background:transparent;border:0;color:#fff;font:var(--app-action-small);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
-.mb-table-title{margin-top:12px}.mb-table-title .mb-label{margin:8px 0}
-.mb-pager{justify-content:space-between;gap:6px;margin:3px 0 8px}
-.mt-page .mb-page-turn,.mb-range select{border:0;color:white;background:#202020;font:inherit;cursor:pointer}
-.mt-page .mb-page-turn{display:grid;place-content:center;width:44px;height:44px;padding:0;border-radius:50%}
-.mb-page-turn:disabled{opacity:.3;cursor:default}.mb-page-turn.previous svg{transform:rotate(180deg)}
-.mb-range{gap:6px;color:#bbb;font:var(--app-caption);white-space:nowrap}
-.mb-range select{min-height:44px;max-width:138px;padding:5px 8px;border-radius:12px;font:var(--app-action-small);font-variant-numeric:tabular-nums;color-scheme:dark}
-.mb-range select:focus-visible{outline:2px solid white;outline-offset:2px}
-.mb-ranks:focus,.mb-mine:focus,.mb-visibility-heading:focus{outline:none}
-.mb-num{width:36px;flex-shrink:0;font-variant-numeric:tabular-nums}.mb-rank{gap:8px;padding-inline:10px}
-
-.mb-page-count{color:#bcbcbc;font:var(--app-caption)}
-
-.mb-summary-list{display:grid;gap:12px}
-.mb-summary{background:#1b1b1b;color:#fff;border-radius:17px;padding:16px 16px 0}
-.mb-summary-head{display:flex;align-items:center;gap:10px}
-.mb-summary-head h3{margin:0;font:500 18px/24px var(--app-font)}
-.mb-summary-head p,.mb-summary .mb-summary-metric,.mb-summary .mb-summary-paused{margin:0;color:#bbb;font:var(--app-caption)}
-.mb-summary .mb-summary-metric{margin:14px 0 2px}
-.mb-summary .mb-summary-paused{margin-top:12px}
-.mb-summary .mb-rank{padding:6px 0;min-height:40px;gap:8px}
-.mb-summary .mb-num{width:32px;text-align:left}
-.mb-summary .mb-rank-avatar{width:27px;height:27px}
-.mt-page .mb-rank b{font:400 13px/18px var(--app-font)}
-.mb-summary .mb-rank small{margin:0;color:#bbb;font:var(--app-caption);margin-left:auto;letter-spacing:normal}
-.mb-join-privacy{margin-top:12px}
-.mb-nearby{margin-top:18px;border-radius:17px;background:#1b1b1b;padding:14px 14px 6px}
-.mb-nearby .mb-summary-metric{margin:0;color:#fff;font:500 15px/20px var(--app-font)}
-.mb-rank-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:9px 0 2px;color:#aaa;font:var(--app-caption)}
-.mb-nearby .mb-rank-head{padding-inline:10px}
-.mb-nearby .mb-rank,.mb-summary .mb-rank{border-radius:0}
-.mb-nearby .mb-num,.mb-summary .mb-num{width:37px;text-align:left;font-size:13px}
-.mb-summary .mb-mine,.mb-nearby .mb-mine,.mb-ranks .mb-mine{background:#25281c}
-.mb-summary .mb-mine{margin-inline:-6px;padding-inline:6px;width:calc(100% + 12px)}
-.mb-rank.mb-mine small{color:#e6ff90}
-.mb-nearby .mb-summary-rows,.mb-summary .mb-summary-rows{padding-block:2px}
-.mt-page .mb-summary-link{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:44px;margin-top:6px;padding:8px 0;border:0;border-top:1px solid #383838;color:#fff;background:transparent;text-align:left;font:var(--app-action-small)}
-.mir-boards .mb-joined>.mb-label{margin:var(--mir-section) 0 var(--mir-gap);color:#bbb;font:500 2.7cqw/1.4 Poppins,sans-serif}
-.mir-boards .mb-summary{padding:2.8cqw 3cqw 0}
-.mir-boards .mb-summary-head h3{font-size:3.7cqw;line-height:1.3}
-.mir-boards .mb-summary-head p,.mir-boards .mb-summary .mb-summary-metric,.mir-boards .mb-summary .mb-summary-paused,.mir-boards .mb-summary .mb-rank small{font:400 2.6cqw/1.4 Poppins,sans-serif}
-.mir-boards .mb-summary .mb-rank{min-height:8cqw;padding:1.3cqw 0}
-.mir-boards.mt-page .mb-rank b,.mir-boards .mb-summary .mb-num,.mir-boards .mb-nearby .mb-num{font:400 2.9cqw/1.4 Poppins,sans-serif}
-.mir-boards .mb-rank-head{font:400 2.5cqw/1.4 Poppins,sans-serif}
-.mir-boards .mb-nearby{margin-top:3cqw;padding:2.8cqw 3cqw 1cqw;border-radius:2.8cqw}
-.mir-boards .mb-nearby .mb-summary-metric{font:500 3.1cqw/1.4 Poppins,sans-serif}
-.mir-boards .mb-summary .mb-rank.mb-mine{padding-inline:6px}
-.mir-boards .mb-summary .mb-summary-link{min-height:9.5cqw;font:400 2.8cqw/1.4 Poppins,sans-serif}
-.mt-page .mb-position-switch{margin-top:12px;min-height:44px;padding:8px 12px;border-radius:12px;background:#242424;color:#fff;font:400 13px/18px var(--app-font)}
-.mb-summary .mb-position-switch{padding-inline:0;border-radius:0;background:transparent;border-bottom:1px solid #383838}
-.mir-boards.mt-page .mb-position-switch{margin-top:2cqw;padding:1.3cqw 2cqw;min-height:max(44px,8cqw);font:400 3cqw/1.4 Poppins,sans-serif}
-.mir-boards.mt-page .mb-summary .mb-position-switch{padding-inline:0}
-.mb-position-switch:focus-visible{outline:2px solid #fff;outline-offset:2px}
-
 </style>
 <style>
 .tb-shared-streak{border-radius:18px;background:radial-gradient(ellipse at 0 50%,#36271f,transparent 58%),#1b1b1b;color:#fff}
@@ -784,7 +694,7 @@ button.app-back-brand{left:16px;top:55px}
 }
 
 /* Favourites and Discover use the same title scale. Settings supplies the detail header. */
-.mt-page .mt-heading, .mc-team-heading h2, .mb-heading h2,
+.mt-page .mt-heading, .mc-team-heading h2,
 .mp-scroll .mp-collection-title, .mp-scroll .mp-badge-label h2 {
   font: var(--app-title);
   letter-spacing: normal;
@@ -802,30 +712,28 @@ button.app-back-brand{left:16px;top:55px}
 .mt-page .mt-choice, .mt-cardtitle, .mt-row, .mt-page .mt-rowbtn,
 .mt-byline b, .mi-team-preview strong, .mi-matched strong, .mt-pick-row b,
 .tb-byline b, .tb-post p, .tb-reply p, .mt-page .tb-compose, .mt-page .tb-input,
-.tb-class b, .mb-row strong, .mb-switch strong, .mb-rank b, .mb-info p,
+.tb-class b,
 .mp-history-row b, .mp-page .mp-mile-copy p, .mp-scroll > p {
   font: var(--app-body);
   letter-spacing: normal;
 }
 .mp-week-goal strong { font: var(--app-body); letter-spacing: normal; }
-.mb-num { font: var(--app-body); font-variant-numeric: tabular-nums; }
 
 /* Secondary text follows the trainer credits on Favourites. */
 .mc-team-heading p, .mt-byline small, .mi-matched small, .mi-team-preview small,
-.tb-byline small, .tb-author-row time, .mb-row small, .mb-switch small,
-.mb-heading p, .mb-rank small, .ma-switch-row small, .mp-history-row small,
+.tb-byline small, .tb-author-row time,
+.ma-switch-row small, .mp-history-row small,
 .mp-history-row time, .mp-streak-stat > span, .mp-goal-count, .mp-unlock-progress,
 .mp-page .mp-collection-intro, .mp-page .mp-empty {
   font: var(--app-caption);
   letter-spacing: normal;
 }
-.mb-row .mb-eligibility { font-size: 12px; }
-.mt-page .mc-boards-link, .tb-quick button, .tb-post-actions button,
+.tb-quick button, .tb-post-actions button,
 .mc-facebook .mp-facebook, .mp-token-tray button, .mp-summary .mp-collection-link {
   font: var(--app-action-small);
   letter-spacing: normal;
 }
-.mt-label, .mb-label, .tb-field, .ma-field > span:first-child, .ma-gender legend {
+.mt-label, .tb-field, .ma-field > span:first-child, .ma-gender legend {
   font: var(--app-label);
   letter-spacing: .05em;
 }
@@ -961,22 +869,11 @@ button.app-back-brand{left:16px;top:55px}
 .mir-awards{display:flex;gap:1cqw;margin:4cqw 0}.mir-awards button{flex:1;min-width:0;padding:1.6cqw .4cqw;border:1px solid transparent;border-radius:2cqw;font-size:2.8cqw}.mir-awards [aria-pressed=true]{background:#23251c;border-color:#bdd76b}
 .mir-awards span{display:block}.mir-frame .mp-collectible{width:12cqw;height:12cqw;stroke:none}.mir-award-detail{overflow:hidden;background:#1b1b1b;border-radius:3cqw;text-align:left}.mir-award-detail .mp-collector-art svg{width:23cqw;height:23cqw}.mir-award-detail .mp-badge-label small{font-size:2.8cqw}.mir-award-detail h2{margin-block:1.5cqw}
 .mir-update{margin:2.7cqw 0;background:#191919;border-radius:3cqw;padding:3cqw}.mir-update .mir-host-id{margin:0}.mir-update p{margin:2cqw 0}.mir-update .mir-secondary{font-size:3cqw;min-height:7cqw}
-.mir-boards.mt-page{padding:0}
-.mir-board-summaries{margin-bottom:var(--mir-section)}
 .mir-fb{display:flex;align-items:center;gap:2cqw;padding:1.2cqw 2cqw;color:#eee;background:#1b1b1b;border-radius:2cqw;text-decoration:none;font-size:3cqw;font-weight:500}
 .mir-fb img{width:12cqw;aspect-ratio:2/1;object-fit:contain;border-radius:1cqw}.mir-fb svg,.mir-board-door svg{margin-left:auto}
 .mir-community-nav{display:flex;gap:1.3cqw;margin:2.8cqw 0}.mir-community-nav button{flex:1;min-height:8.4cqw;border-radius:99px;font-size:3.4cqw;background:#202020}.mir-community-nav .selected{box-shadow:inset 0 0 0 1.5px #eee}
 .mir-frame .mir-find-team{position:relative;display:flex;align-items:flex-end;text-align:left;width:100%;height:28cqw;isolation:isolate;overflow:hidden;border-radius:3cqw;padding:3.2cqw;margin-bottom:2cqw;background:#202020}
 .mir-find-team img{position:absolute;z-index:-2;inset:0;object-fit:cover;width:100%;height:100%}.mir-find-team:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#000b,transparent 75%)}.mir-find-team strong{font-size:6.5cqw;font-weight:500;line-height:1.12}
-.mir-board-shelf{margin:4cqw 0}.mir-frame .mir-board-shelf .mir-heading{margin:0}.mir-board-shelf>p{margin:.5cqw 0 2cqw}
-.mir-board-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.7cqw}
-.mir-frame .mir-board-grid .mb-row{display:grid;position:relative;align-content:start;gap:1cqw;min-height:20cqw;border:0;border-radius:2.4cqw;padding:2.6cqw;background:#1c1c1c}
-.mir-frame .mir-board-grid [data-action="lb:open:all"]{grid-column:1/-1;display:flex;align-items:center;min-height:12cqw;gap:2.4cqw}
-.mir-board-grid [data-action="lb:open:all"] .mb-chevron{position:static;margin-left:auto}
-.mir-board-grid [data-action="lb:open:new"] .mb-icon{color:#86deef}
-.mir-board-grid [data-action="lb:open:women"] .mb-icon{color:#d5a6ff}
-.mir-board-grid [data-action="lb:open:over50"] .mb-icon{color:#ffab82}
-.mir-board-grid .mb-row strong{font-size:3.25cqw}.mir-board-grid .mb-row small{font-size:2.65cqw;letter-spacing:0}.mir-board-grid .mb-icon{width:5.6cqw;height:5.6cqw;border-radius:1cqw;background:transparent}.mir-board-grid .mb-symbol{width:5cqw;height:5cqw}.mir-board-grid .mb-chevron{position:absolute;top:3.3cqw;right:2.4cqw;width:2.7cqw}
 .mir-team-run,.mir-frame .mir-board-door{display:flex;align-items:center;gap:2.4cqw;margin:2.4cqw 0;padding:2.8cqw;width:100%;border-radius:2.4cqw;text-align:left;background:#201a17}.mir-team-run>svg{width:7cqw;height:7cqw;stroke:none}
 .mir-frame .mir-board-door{background:#202020}.mir-board-door strong,.mir-board-door small{display:block}.mir-board-door strong{font-size:3.8cqw;font-weight:500}.mir-board-door small,.mir-frame .mir-privacy-caption{font-size:2.7cqw;letter-spacing:0;color:#bbb}
 .mir-team-prompts{display:flex;gap:1cqw;flex-wrap:wrap}.mir-frame .mir-team-prompts button,.mir-update button{font-size:3cqw}
@@ -1000,19 +897,6 @@ button.app-back-brand{left:16px;top:55px}
 .mir-frame .mir-setting{align-items:center;gap:var(--mir-gap);text-align:left}
 .mir-goal legend,.mir-name,.mir-message-label{padding:0;font-weight:500;font-size:2.8cqw;letter-spacing:.045em;text-transform:uppercase}
 .mir-name input,.mir-message-label textarea{letter-spacing:normal;text-transform:none;font-weight:400}
-.mir-board-grid .mb-row-copy small{color:#bbb;font-weight:400;letter-spacing:normal}
-.mir-board-page{--mt-green:#d1ff00;--mt-grey:#bbb;--mt-input:#202020}
-.mir-board-page .mb-heading{margin-block:0 var(--mir-gap)}
-.mir-board-page .mb-label{margin:var(--mir-section) 0 var(--mir-gap);color:#bbb;font:500 2.7cqw/1.4 Poppins,sans-serif}
-.mir-board-page .mb-group,.mir-board-page .mb-info,.mir-board-page .mb-ranks{border-radius:2.8cqw}
-.mir-board-page .mb-row,.mir-board-page .mb-switch,.mir-board-page .mb-rank{gap:2cqw;padding:2.3cqw 2.8cqw}
-.mir-board-page .mb-row,.mir-board-page .mb-switch{min-height:10cqw}
-.mir-board-page .mb-row small,.mir-board-page .mb-switch small,.mir-board-page .mb-rank small{font:400 2.6cqw/1.4 Poppins,sans-serif;color:#bbb;letter-spacing:normal}
-.mir-board-page .mb-rank{min-height:8.6cqw}
-.mir-board-page .mb-context,.mir-board-page .mb-pager{flex-wrap:wrap}
-.mir-board-footer .mt-actions{margin:0;width:100%}
-.mir-frame .mir-board-footer .mt-btn{width:100%;min-height:8.8cqw;border-radius:99px;padding:1.6cqw 4.8cqw;background:#252525;color:#fff;font:500 3.4cqw/1.35 Poppins,sans-serif}
-.mir-frame .mir-board-footer .primary{color:#111;background:#ceff00}
 .mir-actions{align-items:stretch;gap:var(--mir-gap)}.mir-actions button{min-width:0;line-height:1.35}
 .mir-awards button{display:grid;justify-items:center;align-content:center;gap:1cqw}
 .mir-award-detail .mp-badge-display{grid-template-columns:20cqw minmax(0,1fr);gap:3cqw;padding:3.2cqw;min-height:26cqw}
@@ -1024,10 +908,6 @@ button.app-back-brand{left:16px;top:55px}
 .mir-coach{padding:0}.mir-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .mir-frame .mir-featured-row .mir-tile small{font-size:1.95cqw;letter-spacing:.045em}
 .mir-featured-row .mir-cover{width:100%}.mir-body .mir-summary+.mir-heading{margin-top:var(--mir-section)}
-.mir-board-page .mb-about{margin:0 0 var(--mir-gap)}
-.mir-board-page .mb-info p+p{margin-top:var(--mir-gap)}
-.mir-frame .mir-board-page .mb-heading h2{font-size:4.6cqw}
-.mir-board-page .mb-heading p{margin-top:.65cqw}
 
 .mir-frame .mir-team-preview-link,.mir-frame .mir-pick-thread,.mir-frame .mir-visit-control{
   display:inline-flex;align-items:center;gap:1.4cqw;text-align:left;font-size:3.15cqw;min-height:8cqw;padding:1cqw 0
@@ -1371,7 +1251,6 @@ button.app-back-brand{left:16px;top:55px}
       <dt>A streak might help Linda notice progress.</dt><dd>Her personal streak lives in My Progress. A shared milestone starts when the team is together. I’d test whether celebrating together helps or makes a member feel responsible when life gets busy.</dd>
       <dt>Some members will want a phone companion.</dt><dd>The app is new. I’m assuming some members will save a recommendation there. I’d compare that route with trying a class and joining directly on the Mirror.</dd>
       <dt>Members understand who can see an update.</dt><dd>Linda can choose to share a streak with the whole Community, post to her team or keep her progress private. I’d ask who she expects to see each update, including family walking past the Mirror.</dd>
-      <dt>Monthly reps could give members a fresh reason to check in.</dt><dd>Each optional leaderboard adds up the reps recorded in completed workouts since the first of the month. I’d test whether seeing nearby members encourages Linda to come back, especially if she joins late in the month.</dd>
     </dl></section>
 </article>
 <article class="story" data-story="next" hidden>
@@ -2164,368 +2043,10 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
     {id:'new-strength', name:'Total Body Strength', exampleScore:525}
   ];
   const canonicalId = id => id === 'arms-shoulders' ? 'upper-body' : id;
-  const valid = score => Number.isFinite(score) && score >= 0;
-  const example = id => classes.find(item=>item.id === canonicalId(id))?.exampleScore;
-  window.MagicClassScores = {example, valid};
-})();
-
-</script><script>
-(() => {
-  'use strict';
-
-  const valid = reps => Number.isSafeInteger(reps) && reps >= 0;
-
-  function total(entries, now = Date.now()) {
-    const end = new Date(now);
-    const start = new Date(end.getFullYear(), end.getMonth(), 1);
-    const countedSessions = new Set();
-    let reps = null;
-
-    for (const entry of entries || []) {
-      if (!entry || !valid(entry.reps) || entry.at == null) continue;
-      const at = new Date(entry.at).getTime();
-      if (!(at >= start && at <= end)) continue;
-      if (entry.sessionId && countedSessions.has(entry.sessionId)) continue;
-      if (entry.sessionId) countedSessions.add(entry.sessionId);
-      reps = (reps ?? 0) + entry.reps;
-    }
-    return reps;
-  }
-
-  window.MagicMonthlyReps = { total, valid };
-})();
-
-</script><script>
-(() => {
-  'use strict';
-
-  const boards = [
-    {id:'all', title:'All members', summary:'Across the MAGIC community.', icon:'members'},
-    {id:'new', title:'New members', summary:'Members in their first 12 active weeks.', icon:'spark'},
-    {id:'women', title:'Women only', summary:'A leaderboard for women in the MAGIC community.', icon:'women'},
-    {id:'over50', title:'Over 50s', summary:'For MAGIC members over the age of 50.', icon:'age50Plus'},
-    {id:'twice', title:'2 sessions a week', summary:'For members whose weekly goal is two workouts.', icon:'goal'}
-  ];
-  const pageSize = 15;
-  const number = new Intl.NumberFormat('en-GB');
-  // Fictional roster entries include their own opt-in choices for the membership examples.
-  const sampleIdentities = [
-    ...'Abby Adele Aisha Amelia Anita Ayla Cara Carmen Chloe Clara Cleo Dani Darcy Eira Emma Esme Farah Flo Fran Freya Hana Ida Imani Ines Iris Jamie Kemi Kira Leah Lily Lucy Mari Mia Morgan Nadia Naomi Nessa Nora Orla Paige Priya Remi Ruby Saira Sian Simone Sofia Zara'.split(' ').map(name=>({name,womenBoardEligible:true})),
-    ...'Adam Adrian Alan Anil Anton Arlo Ben Benji Conor Dan Dara Eddie Ellis Felix Gabe Harry Hugo Ivan Joel Jonah Joseph Kai Leo Lewis Luca Max Milo Noah Oscar Otis Owen Raf Ravi Theo Toby Tom'.split(' ').map(name=>({name,womenBoardEligible:false}))
-  ];
-  const lastNames = 'Ahmed Aitken Allen Archer Asante Baker Ball Banks Bell Bennett Blake Boyd Bright Brooks Brown Burton Byrne Carter Chan Chang Clarke Cole Collins Cooper Costa Davies Dean Diaz Dixon Evans Fenton Fernandes Fletcher Flynn Ford Fraser García George Grant Green Hall Harper Hayes Hill Hughes James Jenkins Jones Kaur Kelly Kennedy Khan King Kirk Knight Lane Lee Lewis Malik Martin Mason Miller Moore Morgan Morris Murphy Murray Nair Nelson Ng Owen Palmer Park Patel Price Reid Reyes Ross Shah Singh Smith Stone Taylor Thomas Turner Walker Walsh Ward Watts Wells West White Wilson Wong Wood Young'.split(' ');
-
-  function random(seed) {
-    let state = seed;
-    return () => {
-      state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
-      return state / 4294967296;
-    };
-  }
-
-  const monthFormat=new Intl.DateTimeFormat('en-GB',{month:'long',year:'numeric'});
-  const monthLabel=()=>monthFormat.format(new Date());
-
-  function sampleMembers() {
-    const members = [];
-    const familiar = [
-      ['Grace',2],['Ollie',3],['Maya',1],['Isha',4],
-      ['Ari',3,true],['Tess',2,true],['Finn',4,true],['Pip',1,true],
-      ['Toni',1],['Zoe',3],['Dev',4],['Lou',2],['Ren',1],['Lara',1],
-      ['Vic',1],['Beth',1],['Jules',2],['Kit',2],['Nina',2],['Eli',2],
-      ['Gia',3],['Jai',3],['Shea',3],['Bo',3],['Jay',4],['Sim',4],['Nat',4],['Luz',4]
-    ];
-    const womenOptIns=new Set(['Grace','Maya','Isha','Tess','Toni','Zoe','Lara','Beth','Nina','Gia','Luz']);
-    const over50OptIns=new Set(['Grace','Ollie','Isha','Pip','Zoe','Dev','Beth','Jules','Bo','Sim']);
-    const workouts=random(716203);
-    // The fictional roster has dated workouts with rep totals, just like the member's history.
-    function sampleWorkouts(){
-      const sessions=[];
-      for(let day=1+Math.floor(workouts()*6);day<=31;day+=2+Math.floor(workouts()*5)){
-        sessions.push({day,reps:(2+Math.floor(workouts()*5))*(5+Math.floor(workouts()*12))});
-      }
-      return sessions;
-    }
-    familiar.forEach(([name,goal,newMember=false])=>members.push({
-      name,sessions:sampleWorkouts(),photo:name.toLowerCase(),all:true,new:newMember,
-      women:womenOptIns.has(name),over50:over50OptIns.has(name),twice:goal===2
-    }));
-    const draw=random(794153);
-    const cohortDraw=random(314827);
-    const capacity=sampleIdentities.length*lastNames.length;
-    for(let i=0;i<3800;i++) {
-      // The coprime stride distributes unique full names across the sample roster.
-      const slot=(i*211)%capacity;
-      const identity=sampleIdentities[slot%sampleIdentities.length];
-      const last=lastNames[Math.floor(slot/sampleIdentities.length)];
-      const newMember=draw()<.25;
-      const goalChoice=draw();
-      const goal=goalChoice<.18?1:goalChoice<.56?2:goalChoice<.83?3:4;
-      const all=draw()<.70, twice=draw()<.76&&goal===2, newBoard=draw()<.73&&newMember;
-      const over50=draw()<.30, women=identity.womenBoardEligible&&cohortDraw()<.68;
-      members.push({name:identity.name+' '+last,sessions:sampleWorkouts(),all,new:newBoard,women,over50,twice});
-    }
-    return members;
-  }
-
-  const members=sampleMembers();
-  const compareNames=new Intl.Collator('en-GB',{sensitivity:'base'}).compare;
-  const byReps=(left,right)=>right.reps-left.reps||compareNames(left.name,right.name);
-  const cohorts=Object.fromEntries(boards.map(board=>[
-    board.id,members.filter(person=>person[board.id])
-  ]));
-  // Preserve each sample member's portrait across boards and across months.
-  let nextPhoto=1;
-  for(const person of members){
-    if(!person.photo&&nextPhoto<=64)person.photo='community-'+String(nextPhoto++).padStart(2,'0');
-  }
-
-  let cachedDay='', rankedCohorts={};
-  function cohortStandings(id,now){
-    const date=new Date(now),year=date.getFullYear(),month=date.getMonth(),day=date.getDate();
-    const dayKey=[year,month,day].join('-');
-    if(cachedDay!==dayKey){
-      const ranked=[];
-      for(const person of members){
-        const entries=person.sessions.filter(session=>session.day<=day).map(session=>({
-          at:new Date(year,month,session.day).toISOString(),reps:session.reps
-        }));
-        const reps=window.MagicMonthlyReps.total(entries,now);
-        if(reps!==null)ranked.push({...person,reps});
-      }
-      ranked.sort(byReps);
-      rankedCohorts=Object.fromEntries(boards.map(board=>[board.id,ranked.filter(person=>person[board.id])]));
-      cachedDay=dayKey;
-    }
-    return rankedCohorts[id];
-  }
-  const icons = {
-    members:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m0-15a3 3 0 0 1 0 6m2 3a5 5 0 0 1 4 5"/>',
-    spark:'<path d="m12 2 2.5 7.4 7.5 2.6-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.6Z"/>',
-    goal:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/>',
-    women:'<circle cx="12" cy="8" r="5"/><path d="M12 13v8m-4-4h8"/>',
-    age50Plus:'<path d="M7.4 5.5H2.5L2 11.4c.7-.6 1.5-.9 2.5-.9 2.1 0 3.3 1.5 3.3 3.8 0 2.4-1.3 4.2-3.5 4.2-1.4 0-2.5-.6-3.1-1.7"/><rect x="10.5" y="5.5" width="6" height="13" rx="3"/><path d="M18.6 10.5h4.7m-2.35-2.35v4.7"/>'
-  };
-  const icon = name => '<svg class="mb-symbol" aria-hidden="true" viewBox="0 0 24 24">'+icons[name]+'</svg>';
-  const chevron = '<svg class="mb-chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m8 4 8 8-8 8"/></svg>';
-  const escape = value => String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  let selected = 'all';
-  let currentPage = 0;
-  let browsingAll = false;
-  let previewOwnPlace = true;
-
-  function membership(data,id){
-    return data.leaderboardMemberships?.[id];
-  }
-  function restriction(board,data,progress){
-    if(board.id==='new'&&progress.weeks>12)return 'For members in their first 12 active weeks';
-    if(board.id==='twice'&&data.goal!==2)return 'Requires a goal of two workouts a week';
-    return '';
-  }
-  function memberCount(board,data,progress){
-    const active=membership(data,board.id)&&!restriction(board,data,progress);
-    return number.format(cohorts[board.id].length+(active?1:0))+' members';
-  }
-  function row(board,data,progress){
-    const reason=restriction(board,data,progress);
-    const status=reason?'<small class="mb-eligibility">'+reason+'</small>':'';
-    return '<button type="button" class="mb-row" data-action="lb:open:'+board.id+'"><span class="mb-icon">'+icon(board.icon)+'</span><span class="mb-row-copy"><strong>'+board.title+'</strong><small>'+memberCount(board,data,progress)+'</small>'+status+'</span>'+chevron+'</button>';
-  }
-  function directory(data,progress){
-    if(data.boardsHidden)return '<p class="mt-copy">Leaderboards are hidden in Community.</p>'+action('Show leaderboards','lb:show');
-    const joined=joinedSummaries(data,progress);
-    const available=cards(data,progress,{availableOnly:true});
-    const intro=joined?'':'<p class="mt-copy">See how many reps members have recorded across their workouts this calendar month.</p>';
-    return intro+joined+(available?'<h2 class="mb-label">Explore leaderboards</h2><div class="mb-group">'+available+'</div>':'')+
-      '<button type="button" class="mb-text-action" data-action="board">Leaderboard settings '+chevron+'</button>';
-  }
-  function action(text,id,primary=true){
-    return '<div class="mt-actions"><button type="button" class="mt-btn'+(primary?' primary':'')+'" data-action="'+id+'">'+text+'</button></div>';
-  }
-  function switchButton(title,description,id,enabled){
-    return '<button type="button" class="mb-switch" role="switch" aria-checked="'+!!enabled+'" aria-label="'+title+'" data-action="'+id+'"><span><strong>'+title+'</strong><small>'+description+'</small></span><i aria-hidden="true"></i></button>';
-  }
-  function positionSwitch(board,record){
-    return '<button type="button" class="mb-switch mb-position-switch" role="switch" aria-checked="'+!!record.own+'" aria-label="Show my position on '+board.title+'" data-action="lb:own:'+board.id+'"><span>Show my position</span><i aria-hidden="true"></i></button>';
-  }
-  function preferences(data){
-    return '<div class="mb-group">'+switchButton('Show leaderboards in Community','Choose whether the leaderboard directory appears in Community.','lb:display',!data.boardsHidden)+'</div>'+
-      (boards.some(b=>membership(data,b.id)) ? '<h2 class="mb-label">My leaderboards</h2><div class="mb-group">'+boards.filter(b=>membership(data,b.id)).map(b=>'<button type="button" class="mb-row" data-action="lb:open:'+b.id+'"><span class="mb-icon">'+icon(b.icon)+'</span><span class="mb-row-copy"><strong>'+b.title+'</strong><small>Manage my place and visibility</small></span>'+chevron+'</button>').join('')+'</div>' : '');
-  }
-  function positions(board,record,data){
-    const now=Date.now();
-    const ordered=cohortStandings(board.id,now).slice();
-    const reps=record.own||record.listed?window.MagicMonthlyReps.total(data.workoutHistory||[],now):null;
-    if(reps!==null){
-      const person={name:data.name||'You',reps,me:true,photo:'you'};
-      const next=ordered.findIndex(other=>byReps(other,person)>0);
-      ordered.splice(next<0?ordered.length:next,0,person);
-    }
-    let place=0;
-    const rows=[];
-    ordered.forEach((person,i)=>{
-      if(i===0||ordered[i-1].reps!==person.reps)place=i+1;
-      // A member can stay publicly listed while hiding their own row on this device.
-      if(!person.me||record.own)rows.push({person,place});
-    });
-    return rows;
-  }
-  function rankRow({person,place}){
-    const portrait=window.MagicPortrait.image(person.photo,person.name);
-    const reps=number.format(person.reps);
-    return '<div class="mb-rank'+(person.me?' mb-mine':'')+'"'+(person.me?' tabindex="-1" aria-current="true"':'')+'><span class="mb-num" aria-label="Place '+number.format(place)+'">'+number.format(place)+'</span><span class="mb-rank-avatar" aria-hidden="true">'+portrait+'</span><b>'+escape(person.name)+(person.me?' (you)':'')+'</b><small aria-label="'+reps+' reps this month">'+reps+'</small></div>';
-  }
-  function nearby(rows,limit){
-    const ownIndex=rows.findIndex(row=>row.person.me);
-    if(ownIndex<0)return [];
-    const start=Math.max(0,Math.min(rows.length-limit,ownIndex-Math.floor(limit/2)));
-    return rows.slice(start,start+limit);
-  }
-  function aroundYou(rows,record,limit){
-    if(!record.own)return '<p class="mb-summary-metric">Your position is hidden from your view.</p>';
-    const neighbours=nearby(rows,limit);
-    if(!neighbours.length)return '<p class="mb-summary-metric">Record reps in a workout to see your position for '+monthLabel()+'.</p>';
-    return '<p class="mb-summary-metric">Around you · '+monthLabel()+'</p><div class="mb-rank-head"><span>Place</span><span>Reps this month</span></div><div class="mb-summary-rows">'+neighbours.map(rankRow).join('')+'</div>';
-  }
-  function joinedBoard(board,data,progress){
-    const reason=restriction(board,data,progress);
-    const record=membership(data,board.id);
-    const linkLabel=reason?'Manage membership':'View full standings';
-    const link='<button type="button" class="mb-summary-link" data-action="lb:open:'+board.id+'" aria-label="'+linkLabel+' for '+board.title+'">'+linkLabel+chevron+'</button>';
-    const header='<header class="mb-summary-head"><span class="mb-icon">'+icon(board.icon)+'</span><div><h3>'+board.title+'</h3><p>'+memberCount(board,data,progress)+'</p></div></header>';
-    let content;
-    if(reason){
-      content='<p class="mb-summary-paused">'+reason+'. Your place is paused.</p>';
-    }else{
-      const rows=positions(board,record,data);
-      content=aroundYou(rows,record,3);
-    }
-    return '<article class="mb-summary" aria-label="'+board.title+' standings">'+header+positionSwitch(board,record)+content+link+'</article>';
-  }
-  function joinedSummaries(data,progress){
-    if(data.boardsHidden)return '';
-    const joined=boards.filter(board=>membership(data,board.id));
-    if(!joined.length)return '';
-    return '<section class="mb-joined" aria-label="My leaderboards"><h2 class="mb-label">My leaderboards</h2><div class="mb-summary-list">'+joined.map(board=>joinedBoard(board,data,progress)).join('')+'</div></section>';
-  }
-  function pageButton(direction,page,disabled){
-    const label=direction==='previous'?'Previous page':'Next page';
-    return '<button type="button" class="mb-page-turn '+direction+'" data-action="lb:page:'+page+'" aria-label="'+label+'"'+(disabled?' disabled':'')+'>'+chevron+'</button>';
-  }
-  function pagination(page,total,compact=false){
-    const pageCount=Math.ceil(total/pageSize);
-    const range=p=>number.format(p*pageSize+1)+'–'+number.format(Math.min(total,(p+1)*pageSize));
-    if(compact)return '<nav class="mb-pager" aria-label="More standings">'+pageButton('previous',page-1,page===0)+'<span class="mb-page-count">Page '+(page+1)+' of '+pageCount+'</span>'+pageButton('next',page+1,page===pageCount-1)+'</nav>';
-    const options=Array.from({length:pageCount},(_,p)=>'<option value="'+p+'"'+(p===page?' selected':'')+'>'+range(p)+'</option>').join('');
-    return '<nav class="mb-pager" aria-label="Standings pages">'+pageButton('previous',page-1,page===0)+
-      '<label class="mb-range"><select aria-label="Jump to a range of members" data-board-pages>'+options+'</select><span>of '+number.format(total)+' ranked</span></label>'+
-      pageButton('next',page+1,page===pageCount-1)+'</nav>';
-  }
-  function standings(board,record,data){
-    const rows=positions(board,record,data);
-    currentPage=Math.min(currentPage,Math.max(0,Math.ceil(rows.length/pageSize)-1));
-    if(!browsingAll)return '<div class="mb-nearby">'+aroundYou(rows,record,5)+'</div><button type="button" class="mb-inline" data-action="lb:browse">Browse all standings</button>';
-    const offset=currentPage*pageSize;
-    const mine=rows.some(row=>row.person.me)?'<button type="button" class="mb-inline" data-action="lb:mine">Around me</button>':'';
-    return '<div class="mb-table-title"><h2 class="mb-label">All standings · '+monthLabel()+'</h2>'+mine+'</div>'+
-      pagination(currentPage,rows.length)+'<div class="mb-rank-head"><span>Place</span><span>Reps this month</span></div><div class="mb-ranks" tabindex="-1">'+rows.slice(offset,offset+pageSize).map(rankRow).join('')+'</div>'+pagination(currentPage,rows.length,true);
-  }
-  function bringIntoView(selector,block='start',root){
-    const target=typeof document==='undefined'?null:(root||document.querySelector('#team-content'))?.querySelector(selector);
-    target?.focus?.({preventScroll:true});
-    target?.scrollIntoView?.({block});
-  }
-  function detail(data,progress){
-    const board=boards.find(b=>b.id===selected);
-    const record=membership(data,board.id);
-    const reason=restriction(board,data,progress);
-    const heading='<div class="mb-heading"><span class="mb-icon">'+icon(board.icon)+'</span><div><h2>'+board.title+'</h2><p>'+memberCount(board,data,progress)+'</p></div></div>';
-    if(reason)return heading+(record?positionSwitch(board,record):'')+'<p class="mt-copy">'+reason+'.</p>'+action(record?'Leave this leaderboard':'Back to leaderboards',record?'lb:leave':'back',false);
-    if(!record)return heading+'<p class="mb-about">'+board.summary+'</p><div class="mb-info"><h3>How places work</h3><p>All reps recorded in your workouts this calendar month count towards your total. Equal totals share a place. Totals start fresh on the first of each month.</p></div><div class="mb-group mb-join-privacy">'+switchButton('Show my position to me','Your position is private unless you choose to share it.','lb:preview-own',previewOwnPlace)+'</div>'+action('Join leaderboard','lb:join');
-    return heading+positionSwitch(board,record)+'<div class="mb-context"><p>Your total recorded reps this calendar month set your place. Equal totals share a place.</p><button type="button" class="mb-inline" data-action="lb:visibility">Sharing settings</button></div>'+standings(board,record,data)+
-      '<h2 class="mb-label mb-visibility-heading" tabindex="-1">Sharing settings</h2><div class="mb-group">'+
-      switchButton('Share my position with others','Let members of this board see my photo, display name and position.','lb:listed',record.listed)+'</div>'+
-      action('Leave leaderboard','lb:leave',false);
-  }
-
-  // Team owns screen history and storage. Board membership and each visibility choice live on the member record.
-  function render(screen,data,progress){
-    if(screen==='board')return preferences(data);
-    if(screen==='board-detail')return detail(data,progress);
-    return directory(data,progress);
-  }
-  function handle(actionName,data,ui){
-    if(!actionName.startsWith('lb:'))return false;
-    const [,action,id]=actionName.split(':');
-    if(action==='open'){
-      if(boards.some(board=>board.id===id)){selected=id;currentPage=0;browsingAll=false;previewOwnPlace=true;ui.move('board-detail');}
-      return true;
-    }
-    if(action==='display'||action==='show'){
-      data.boardsHidden=action==='show'?false:!data.boardsHidden;
-      ui.save();ui.render(false);return true;
-    }
-    if(action==='visibility'){
-      bringIntoView('.mb-visibility-heading','start',ui.root);
-      return true;
-    }
-    if(action==='preview-own'){
-      previewOwnPlace=!previewOwnPlace;
-      ui.render(false);return true;
-    }
-    if(action==='browse'||action==='mine'){
-      browsingAll=action==='browse';currentPage=0;
-      ui.render(false);
-      bringIntoView(browsingAll?'.mb-ranks':'.mb-mine','center',ui.root);
-      return true;
-    }
-    if(action==='page'){
-      const record=membership(data,selected);
-      if(!record)return true;
-      const rows=positions(boards.find(board=>board.id===selected),record,data);
-      const next=Number(id);
-      if(!Number.isInteger(next)||next<0||next>=Math.ceil(rows.length/pageSize))return true;
-      browsingAll=true;currentPage=next;
-      ui.render(true);bringIntoView('.mb-ranks','start',ui.root);
-      return true;
-    }
-    const records={...data.leaderboardMemberships};
-    const restoreControl=action==='own';
-    const mirrorScroll=restoreControl?ui.root?.querySelector('.mir-body')?.scrollTop:undefined;
-    if(action==='join'){
-      currentPage=0;
-      const board=boards.find(b=>b.id===selected);
-      if(restriction(board,data,ui.phase()))return true;
-      records[selected]=records[selected]||{own:previewOwnPlace,listed:false};
-      browsingAll=false;
-    }else if(action==='own'&&records[id]){
-      records[id]={...records[id],own:!records[id].own};
-      browsingAll=false;
-    }else if(action==='leave'){
-      delete records[selected];
-    }else if(action==='listed'&&records[selected]){
-      records[selected]={...records[selected],listed:!records[selected].listed};
-    }else return true;
-    data.leaderboardMemberships=records;
-    ui.save();
-    if(action==='leave')ui.back();else ui.render(false);
-    if(mirrorScroll!==undefined){
-      const scroller=ui.root.querySelector('.mir-body');
-      if(scroller)scroller.scrollTop=mirrorScroll;
-    }
-    if(restoreControl&&typeof document!=='undefined'){
-      const root=ui.root||document.querySelector('#team-content');
-      const selector='[data-action="lb:own:'+id+'"]';
-      root?.querySelector(selector)?.focus({preventScroll:true});
-    }
-    return true;
-  }
-  function cards(data,progress,{availableOnly=false}={}){
-    if(data.boardsHidden)return '';
-    const visible=availableOnly?boards.filter(board=>!membership(data,board.id)):boards;
-    return visible.map(board=>row(board,data,progress)).join('');
-  }
-  window.MagicBoards={render,handle,cards,joinedSummaries};
+  const validScore = score => Number.isFinite(score) && score >= 0;
+  const validReps = reps => Number.isSafeInteger(reps) && reps >= 0;
+  const exampleScore = id => classes.find(item=>item.id === canonicalId(id))?.exampleScore;
+  window.MagicWorkoutStats = {exampleScore, validScore, validReps};
 })();
 
 </script><script>
@@ -3005,7 +2526,7 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
 (() => {
 'use strict';
 let app, ui, screen, history = [], draft = {}, member = 'Sam';
-const initial = {joined:false, declined:false, goal:2, name:'Linda', celebrate:false, shareStreak:false, notify:false, board:false, own:false, listed:false, cheered:false, team:0, scenario:'fresh', logged:0, presetGoal:0, rematched:false, historyBest:0, returnClass:'Reset Your Energy', nomination:'', volunteer:false, thanked:false, bestShared:false, cheersTo:{}};
+const initial = {joined:false, declined:false, goal:2, name:'Linda', celebrate:false, shareStreak:false, notify:false, cheered:false, team:0, scenario:'fresh', logged:0, presetGoal:0, rematched:false, historyBest:0, returnClass:'Reset Your Energy', nomination:'', volunteer:false, thanked:false, bestShared:false, cheersTo:{}};
 const teamKey='magic-team-v3'+(window.MagicDemo?.suffix||'');
 let data = {...initial};
 if(['return','mirror'].includes(window.MagicDemo?.mode)){
@@ -3082,9 +2603,9 @@ const goals = ()=>'<div class="mt-options" aria-label="Workouts per week">'+[1,2
 const freq = n=>n+' workout'+(n===1?'':'s')+' a week';
 const avatar = n=>'<span class="mt-avatar" aria-hidden="true">'+esc(n[0]||'M')+'</span>';
 const teamLanding = ()=>data.joined?'dashboard':data.awaitingMatch?'waiting':data.declined?'off':'intro';
-const landing = ()=>receivedInvite&&(!data.joined||data.inviteId!==receivedInvite.inviteId)?'received-invite':communityTab==='team'?teamLanding():communityTab==='boards'&&!data.boardsHidden?'ranking':'feed';
+const landing = ()=>receivedInvite&&(!data.joined||data.inviteId!==receivedInvite.inviteId)?'received-invite':communityTab==='team'?teamLanding():'feed';
 const hero = ()=>ui.bannerSrc?'<img class="mt-hero" src="'+esc(ui.bannerSrc)+'" alt="Join the MAGIC community">':'';
-const titles = {feed:'Community','received-invite':'Team invitation','team-level':'Find me a team','invite-friends':'Invite friends',waiting:'Team matching','preview-team':'What are teams?','solo-goal':'Weekly goal',intro:'Community',off:'Community',dashboard:'Community','team-compose':'New message','team-thread':'Team conversation','board-detail':'Leaderboard',setup:'Team setup',privacy:'Sharing preferences',review:'Join team',members:'Team members',settings:'Community settings',goal:'Weekly goal',ranking:'Leaderboards',milestones:'Weekly milestones',leave:'Leave team',board:'Leaderboard settings',member:'Member profile',host:'Team host','preview-progress':'Weekly streaks','preview-guide':'Team hosts',volunteer:'Hosting',nominate:'Recommend a class',fallback:'Save a return class','return-class':'Your return class',scenarios:'Prototype scenarios'};
+const titles = {feed:'Community','received-invite':'Team invitation','team-level':'Find me a team','invite-friends':'Invite friends',waiting:'Team matching','preview-team':'What are teams?','solo-goal':'Weekly goal',intro:'Community',off:'Community',dashboard:'Community','team-compose':'New message','team-thread':'Team conversation',setup:'Team setup',privacy:'Sharing preferences',review:'Join team',members:'Team members',settings:'Community settings',goal:'Weekly goal',milestones:'Weekly milestones',leave:'Leave team',member:'Member profile',host:'Team host','preview-progress':'Weekly streaks','preview-guide':'Team hosts',volunteer:'Hosting',nominate:'Recommend a class',fallback:'Save a return class','return-class':'Your return class',scenarios:'Prototype scenarios'};
 const summary = pairs=>card('<dl class="mt-data">'+pairs.map(([k,v])=>'<dt>'+k+'</dt><dd>'+v+'</dd>').join('')+'</dl>');
 const trials = {
   fresh: {title:'Just joined', info:'The first workout is still ahead.', streak:0, best:0, weeks:0, complete:false},
@@ -3192,8 +2713,8 @@ function chooseScenario(id){
   return;
  }
  // Each scenario has a separate, temporary member record, including its own workout log.
- data={...JSON.parse(JSON.stringify(live)),goal:data.goal,celebrate:data.celebrate,bestShared:data.bestShared,board:data.board,
-  own:data.own,listed:data.listed,notify:data.notify,scenario:id,calendar:null,
+ data={...JSON.parse(JSON.stringify(live)),goal:data.goal,celebrate:data.celebrate,bestShared:data.bestShared,
+  notify:data.notify,scenario:id,calendar:null,
   logged:0,presetGoal:data.goal,rematched:false,historyBest:0,cheered:false,thanked:false,
   cheersTo:{},nomination:'',returnClass:'Reset Your Energy',volunteer:false};
  synchronizeWeek(data);
@@ -3271,8 +2792,8 @@ function facebookGroup(){
   '<img alt="" width="981" height="491" src="'+esc(image)+'"><span>Join Magic&#39;s Facebook group</span>'+chevron+'</a></div>';
 }
 function communityHeader(active){
- const items=[['feed','News feed'],['team','My team'],['boards','Leaderboards']];
- return h('Community')+'<nav class="mc-nav" aria-label="Community sections">'+items.filter(([id])=>id!=='boards'||!data.boardsHidden).map(([id,name])=>
+ const items=[['feed','News feed'],['team','My team']];
+ return h('Community')+'<nav class="mc-nav" aria-label="Community sections">'+items.map(([id,name])=>
   '<button type="button" data-action="community:'+id+'"'+(active===id?' aria-current="page"':'')+'>'+name+'</button>').join('')+'</nav>';
 }
 function feedScreen(){
@@ -3433,7 +2954,7 @@ function scenariosScreen(){return p('Try the Team experience at different points
 
 function communitySettings(){
  const team=data.joined?label('My Team')+list(row('Weekly goal','goal',freq(data.goal))+row('Team members','members')+(data.teamKind==='friends'?row('Invite a friend','invite-friends'):''))+label('Sharing & notifications')+teamPrefs(data):'';
- return team+label('Community preferences')+list(row('Leaderboard settings','board')+row(live.facebookDismissed?'Show Facebook group on Home':'Hide Facebook group on Home',live.facebookDismissed?'restore-facebook':'dismiss-facebook'))+
+ return team+label('Community preferences')+list(row(live.facebookDismissed?'Show Facebook group on Home':'Hide Facebook group on Home',live.facebookDismissed?'restore-facebook':'dismiss-facebook'))+
   (data.joined?actions(btn('Leave team','leave','')):'');
 }
 const pages = {
@@ -3451,16 +2972,12 @@ const pages = {
  member:()=>{const own=member==='you',person=teamRoster(data).find(m=>m.id===member)||{name:'Team member',role:'Teammate'},shared=own?data.bestShared:member==='sam',best=own?phase().best:3,streak=window.MagicTeamBoard.streakFor(data,phase(),member);return miniPerson(member,person.name,person.role,true)+(own?label('My weekly goal')+card('<h3 class="mt-cardtitle">'+freq(data.goal)+'</h3>'):'')+(streak?label('Weekly streak')+card(weekCount(streak)):'')+(shared&&best?label('Longest streak')+card('<h3 class="mt-cardtitle">'+weekCount(best)+'</h3>'):'')+(own?actions(btn('Manage sharing','settings','')):actions(btn(data.cheersTo[member]?'Encouragement sent ✓':'Send encouragement','memberCheer',data.cheersTo[member]?'':'primary')));},
  host:hostScreen,
  settings:communitySettings,
- board:()=>window.MagicBoards.render('board',data,phase()),
- 'board-detail':()=>window.MagicBoards.render('board-detail',data,phase()),
  goal:()=>h('Your weekly goal')+p('Choose a goal that fits your week. You’ll stay with your team when your goal changes.')+label('Workouts per week')+goals()+actions(btn('Save weekly goal','save-goal'),btn('Cancel','back','quiet')),
- ranking:()=>communityHeader('boards')+window.MagicBoards.render('ranking',data,phase()),
  milestones:milestonesScreen,
  leave:()=>h('Leave your team?')+p('Your weekly goal and personal milestones stay with you. You can find another team whenever you like.')+actions(btn('Stay in team','back'),btn('Leave team','skip',''))
 };
 function render(scroll) {
- if(screen==='ranking'&&data.boardsHidden){communityTab='feed';screen='feed';}
- const detail=!['feed','intro','off','waiting','dashboard','ranking'].includes(screen);
+ const detail=!['feed','intro','off','waiting','dashboard'].includes(screen);
  if(ui.onScreenChange)ui.onScreenChange({title:titles[screen],detail,back});
  const fallbackBack=detail&&!ui.onScreenChange?'<header class="app-header"><button type="button" class="app-back" data-action="back" aria-label="Back"></button><h1>'+esc(titles[screen])+'</h1></header>':'';
  const oldScroll=app.querySelector('.mt-scrollport');
@@ -3500,13 +3017,12 @@ function click(e) {
  const a=b.dataset.action;
  if(a.startsWith('community:')){
   const next=a.slice(10);
-  if(['feed','team','boards'].includes(next)){communityTab=next;start();}
+  if(['feed','team'].includes(next)){communityTab=next;start();}
   return;
  }
  if(a==='dismiss-facebook'||a==='restore-facebook'){
   live.facebookDismissed=a==='dismiss-facebook';save();return render(false);
  }
- if(window.MagicBoards.handle(a,data,{save,move,back,render,phase}))return;
  if(window.MagicTeamBoard.handle(a,data,{app,save,render,move,back}))return;
  if(a==='next-team-visit'){window.MagicTeam.nextCommunityVisit();return;}
  if(a==='find-team'||a==='create-team'){
@@ -3597,19 +3113,12 @@ window.MagicTeam={
  app.onclick=click;app.oninput=e=>{window.MagicTeamBoard.input(e,data);if(e.target.id==='mt-name')draft.name=e.target.value;if(e.target.id==='mt-team-name')draft.teamName=e.target.value;};
  app.onchange=e=>{
   const control=e.target;
-  if(control.matches('select[data-board-pages]')){
-   window.MagicBoards.handle('lb:page:'+control.value,data,{save,move,back,render,phase});
-   return;
-  }
   const preference=control.dataset.pref;
   if(!['notify','celebrate','shareStreak','bestShared'].includes(preference))return;
   (screen==='privacy'?draft:data)[preference]=control.checked;
   if(screen!=='privacy')save();
  };render(true);},
  makeMatchAvailable(){if(live.awaitingMatch){live.matchAvailable=true;save();}},
- mirrorBoardAction(action,ui){
-  return window.MagicBoards.handle(action,live,{...ui,save,phase:()=>this.personalProgress()});
- },
  cheerUpdate(id){
   if(!live.joined||!window.MagicTeamBoard.activity(live,this.personalProgress()).some(item=>item.id===id))return;
   window.MagicTeamBoard.handle('tb-cheer:'+id,live,{save,render:()=>{}});
@@ -3663,8 +3172,8 @@ window.MagicTeam={
   if(workout.sessionId&&owner.workoutHistory?.some(entry=>entry.sessionId===workout.sessionId))return;
   logWorkout(owner);
   const entry={sessionId:workout.sessionId,id:workout.id||'',name:workout.name||'Workout',category:workout.category||'',minutes:workout.minutes||null,trainer:workout.trainer||'',at:new Date().toISOString()};
-  if(window.MagicMonthlyReps.valid(workout.reps))entry.reps=workout.reps;
-  if(window.MagicClassScores.valid(workout.classScore))entry.classScore=workout.classScore;
+  if(window.MagicWorkoutStats.validReps(workout.reps))entry.reps=workout.reps;
+  if(window.MagicWorkoutStats.validScore(workout.classScore))entry.classScore=workout.classScore;
   owner.workoutHistory=[entry,...(owner.workoutHistory||[])];
   if(owner===live)save();
   if(app&&screen)render(false);
@@ -3816,8 +3325,8 @@ window.MagicTeam={
       return progress.entries.map((entry,index)=>{
         const date=new Date(entry.at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:new Date(entry.at).getFullYear()===new Date().getFullYear()?undefined:'numeric'});
         const image=window.MagicExplore.photo(entry.name,entry.trainer);
-        const score=window.MagicClassScores.valid(entry.classScore)?'Class Score '+entry.classScore:'';
-        const reps=window.MagicMonthlyReps.valid(entry.reps)?entry.reps+' '+(entry.reps===1?'rep':'reps'):'';
+        const score=window.MagicWorkoutStats.validScore(entry.classScore)?'Class Score '+entry.classScore:'';
+        const reps=window.MagicWorkoutStats.validReps(entry.reps)?entry.reps+' '+(entry.reps===1?'rep':'reps'):'';
         const metadata=[entry.category,entry.minutes?entry.minutes+' min':'',entry.trainer,reps,score].filter(Boolean).join(' · ');
         const content=(image?'<img alt="" src="'+escape(image)+'">':'')+'<span><b>'+escape(entry.name)+'</b><small>'+escape(metadata)+'</small></span><time datetime="'+escape(entry.at)+'">'+escape(date)+'</time>';
         return entry.id?'<button type="button" class="mp-history-row" data-log="'+index+'">'+content+'</button>':'<div class="mp-history-row">'+content+'</div>';
@@ -5713,7 +5222,6 @@ QRCode.createBytes = function(buffer, rsBlocks) {
   }
   function communityNav(active){
     const tabs=[['community','News feed'],['my-team','My team']];
-    if(!member().boardsHidden)tabs.push(['ranking','Leaderboards']);
     return '<nav class="mir-community-nav" aria-label="Community sections">'+tabs.map(([id,label])=>
       '<button type="button" data-m="'+id+'"'+(id===active?' class="selected" aria-current="page"':'')+'>'+label+'</button>').join('')+'</nav>';
   }
@@ -5872,7 +5380,7 @@ QRCode.createBytes = function(buffer, rsBlocks) {
   function challengePage(){
     return '<header class="mir-top">'+back()+'</header><div class="mir-body"><img class="mir-banner" src="'+images['explore-assets/challenge.webp']+'" alt="12 Days of MAGIC"><h1>12 Days of MAGIC</h1><p>Follow the December series with Sarah. Start with the opening class and explore the upcoming sessions.</p>'+titleRow('Your classes')+row([tile(byId('christmas-kick-off')),tile(byId('christmas-party'))])+titleRow('Coming up')+row(challengeDays.map(([d,cat,min])=>imageCard('day-'+d,images['explore-assets/dec-'+d+'.webp'],cat+' • '+min+' MIN','Coming soon',d+' Dec')))+'</div>'+footer(btn('join-challenge',state.challenge?'Leave challenge':'Join challenge',state.challenge?'mir-secondary':'mir-primary'));
   }
-  let milestoneWeek=0, boardOrigin='community', boardParent='ranking';
+  let milestoneWeek=0;
   const milestones=()=>window.MagicProgress.milestones;
   function milestonesPage(){
     const p=team.personalProgress();
@@ -5910,15 +5418,6 @@ QRCode.createBytes = function(buffer, rsBlocks) {
     return teamHeader('My Team')+teamBody('<h1>'+(reply?'Team conversation':'Share with My Team')+'</h1>'+message+'<label class="mir-message-label">'+(reply?'Your reply':'Your message')+'<textarea id="mir-message" maxlength="280" rows="3">'+esc(draftText)+'</textarea></label>'+
       (reply?btn('fill-cheer','Cheering you on!','mir-secondary'):'')+'<p>Your team can read this when you post it.</p>')+footer(btn('back','Cancel','mir-secondary'),'<button class="mir-primary" data-m="post-send" '+(draftText.trim()?'':'disabled')+'>'+(reply?'Post reply':'Post to My Team')+'</button>');
   }
-  function leaderboardPage(){
-    const title=view==='board'?'Leaderboard settings':'Leaderboards';
-    return teamHeader(view==='ranking'?'Community':title)+teamBody((view==='ranking'?communityNav('ranking'):'')+'<div class="mir-boards mir-board-page mt-page">'+window.MagicBoards.render(view,member(),team.personalProgress())+'</div>');
-  }
-  function boardAction(action){
-    if(action==='board'){boardOrigin='ranking';view='board';render();return;}
-    if(action==='back'){onAction('back');return;}
-    team.mirrorBoardAction(action,{root:surface,render,back:()=>onAction('back'),move(next){boardParent=view;view=next;render();}});
-  }
   function progressPage(){
     const p=window.MagicTeam.personalProgress();
     return header()+'<div class="mir-body"><h1>My Progress</h1><div class="mir-progress-hero"><div class="mir-flame">'+window.MagicProgress.flame+'</div><strong>'+p.streak+' '+(p.streak===1?'week':'weeks')+'</strong><span>Current streak</span>'+(p.streak>0?'<button type="button" class="mir-share-streak" data-feed-share="mirror">Share streak to Community</button>':'')+'</div>'+titleRow('This week')+'<div class="mir-summary"><strong>'+p.current+' of '+p.goal+' workouts</strong><span>Weekly goal · '+p.goal+'</span><progress max="'+p.goal+'" value="'+p.current+'"></progress></div>'+titleRow('Personal best')+'<p>Longest streak · '+p.best+' weeks</p>'+btn('milestones','Weekly milestones','mir-setting')+titleRow('Workout history')+(p.entries.length?p.entries.map(e=>'<p class="mir-log">'+esc(e.name)+'<span>'+esc(new Date(e.at).toLocaleDateString('en-GB',{day:'numeric',month:'short'}))+'</span></p>').join(''):'<p>Complete a preview to see it here.</p>')+'</div>'+footer(btn('mirror-goal-change','Change weekly goal','mir-primary'));
@@ -5941,7 +5440,7 @@ QRCode.createBytes = function(buffer, rsBlocks) {
     const s=state.session;
     if(!s||s.done)return;
     clearInterval(timing);
-    s.classScore=window.MagicClassScores.example(selected.id);
+    s.classScore=window.MagicWorkoutStats.exampleScore(selected.id);
     window.MagicTeam.recordWorkout({...selected,sessionId:s.sessionId,reps:s.reps,classScore:s.classScore});
     s.done=true;s.paused=true;if(selected===classes[0])state.pick=false;if(s.teamPick)state.canThank=true;persist();chime();view='complete';render();
   }
@@ -5967,8 +5466,8 @@ QRCode.createBytes = function(buffer, rsBlocks) {
   function complete(){
     const p=window.MagicTeam.personalProgress(),s=state.session;
     const offerTeam=s.suggested&&!p.joined&&!member().declined&&!member().awaitingMatch;
-    const reps=window.MagicMonthlyReps.valid(s.reps)?'<div class="mir-receipt"><b>'+s.reps+'</b><span>'+(s.reps===1?'rep':'reps')+' tracked in this workout</span></div>':'';
-    const score=window.MagicClassScores.valid(s.classScore)?'<div class="mir-receipt"><b>'+s.classScore+'</b><span>Class Score · example result</span></div>':'';
+    const reps=window.MagicWorkoutStats.validReps(s.reps)?'<div class="mir-receipt"><b>'+s.reps+'</b><span>'+(s.reps===1?'rep':'reps')+' tracked in this workout</span></div>':'';
+    const score=window.MagicWorkoutStats.validScore(s.classScore)?'<div class="mir-receipt"><b>'+s.classScore+'</b><span>Class Score · example result</span></div>':'';
     return '<div class="mir-complete"><div class="mir-flame">'+window.MagicProgress.flame+'</div><small>WORKOUT COMPLETE</small><h1>'+ (s.returning?'Welcome back, '+esc(member().name)+'.':p.complete?'Weekly goal reached.':'You showed up.')+'</h1><p>'+ (s.returning?'You made time for yourself again. Your past milestones are still yours.':esc(selected.name)+' is in your workout history.')+'</p>'+(s.teamPick&&state.showTeam&&p.joined?'<aside class="mir-cheer">'+window.MagicPortrait.image('alex')+'<div><small>ALEX · TEAM HOST</small><p>“Glad you found time for this one.”</p></div></aside>':'')+'<div class="mir-receipt"><b>'+p.current+' of '+p.goal+'</b><span>workouts this week</span></div>'+
       reps+score+(offerTeam?'<section class="mir-after-class"><h2>Would you like more picks like this?</h2><p>Find members at a similar stage or across experience levels. You can also start a team with friends.</p></section>':'')+'</div>'+
       (offerTeam?footer(btn('mirror-finish-solo','Keep training solo','mir-secondary'),btn('mirror-after-join','Explore teams','mir-primary')):footer(btn('mirror-receipt','My Progress','mir-secondary'),btn('done','Done','mir-primary')));
@@ -5986,24 +5485,15 @@ QRCode.createBytes = function(buffer, rsBlocks) {
     }
     controls.querySelectorAll('[data-device]').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.device===device));});
     if(device!=='mirror')return;
-    const pages={conversation:conversationPage,'about-teams':aboutTeamsPage,'team-match':teamMatch,'team-name':teamName,invite:invitePage,compose:()=>messageForm(false),thread:()=>messageForm(true),milestones:milestonesPage,updates:teamUpdates,ranking:leaderboardPage,board:leaderboardPage,'board-detail':leaderboardPage,home,classes:browse,heart:browse,detail,setup,workout,complete,stats:progressPage,collection:collectionPage,challenge:challengePage,builder,
+    const pages={conversation:conversationPage,'about-teams':aboutTeamsPage,'team-match':teamMatch,'team-name':teamName,invite:invitePage,compose:()=>messageForm(false),thread:()=>messageForm(true),milestones:milestonesPage,updates:teamUpdates,home,classes:browse,heart:browse,detail,setup,workout,complete,stats:progressPage,collection:collectionPage,challenge:challengePage,builder,
       day:()=>'<header class="mir-top">'+back()+'</header><div class="mir-detail"><img alt="" src="'+images['explore-assets/dec-'+day+'.webp']+'"><small>12 DAYS OF MAGIC</small><h1>Coming '+day+' December</h1><p>'+esc(challengeDays.find(d=>d[0]===day)[1])+' · '+challengeDays.find(d=>d[0]===day)[2]+' min</p></div>'+footer(btn('challenge','View challenge','mir-secondary')),
       community:communityFeed,'my-team':teamCommunity,'team-goal':teamGoal,'team-sharing':teamSharing,'team-review':teamReview,
       'team-leave':()=>teamHeader('My Team')+teamBody('<h1>Leave your team?</h1><p>Your personal streak, weekly goal and earned milestones stay with you. You can join again whenever you like.</p>')+footer(btn('my-team','Stay in team','mir-primary'),btn('mirror-solo','Leave team','mir-secondary')),
-      settings:()=>header()+'<div class="mir-body"><h1>Mirror settings</h1>'+btn('sound','Completion sound <b>'+(state.sound?'On':'Off')+'</b>','mir-setting')+(window.MagicTeam.personalProgress().joined&&!isFriends(member())?btn('team-display','Show teammate names with class tips <b>'+(state.showTeam?'On':'Off')+'</b>','mir-setting')+'<p>People in the room can see names when this is on. Approved class tips can appear as ‘From your team’ when it’s off.</p>':'')+btn('board-settings','Leaderboard settings','mir-setting')+'<h2>Camera privacy</h2><p>The team sees only the updates you choose to share. Your camera view is private.</p></div>',
+      settings:()=>header()+'<div class="mir-body"><h1>Mirror settings</h1>'+btn('sound','Completion sound <b>'+(state.sound?'On':'Off')+'</b>','mir-setting')+(window.MagicTeam.personalProgress().joined&&!isFriends(member())?btn('team-display','Show teammate names with class tips <b>'+(state.showTeam?'On':'Off')+'</b>','mir-setting')+'<p>People in the room can see names when this is on. Approved class tips can appear as ‘From your team’ when it’s off.</p>':'')+'<h2>Camera privacy</h2><p>The team sees only the updates you choose to share. Your camera view is private.</p></div>',
       intro:()=>'<header class="mir-top">'+back()+'</header><div class="mir-detail"><img alt="" src="'+art('intro')+'"><h1>Intro to MAGIC</h1><p>Find a class, make some space, then follow the instructor on screen. You can see your weekly streak and workout history in My Progress.</p></div>'+footer(btn('classes','Browse classes','mir-primary')),
       exit:()=>'<div class="mir-complete"><h1>Leave this workout?</h1><p>You can resume the preview or leave without logging it.</p></div>'+footer(btn('discard','Leave workout','mir-secondary'),btn('resume','Resume class','mir-primary'))
     };
     surface.innerHTML='<div class="mir-frame">'+pages[view]()+'</div>';
-    const boardPage=surface.querySelector('.mir-board-page');
-    const actions=boardPage?.querySelector('.mt-actions');
-    if(actions){
-      const dock=document.createElement('footer');
-      dock.className='mir-actions mir-board-footer mir-boards';
-      dock.setAttribute('aria-label','Page actions');
-      dock.append(actions);
-      surface.querySelector('.mir-frame').append(dock);
-    }
   }
   function setDevice(nextDevice){
 
@@ -6055,8 +5545,6 @@ QRCode.createBytes = function(buffer, rsBlocks) {
       case 'fill-cheer':draftText='Cheering you on!';break;
       case 'post-send':
         if(team.postFromMirror(draftText,view==='thread'?threadId:null)){draftText='';if(view==='compose')view='updates';}break;
-      case 'ranking':boardOrigin='community';view='ranking';break;
-      case 'board-settings':boardOrigin='settings';view='board';break;
       case 'mirror-join':openTeamSetup();break;
       case 'mirror-goal-change':openTeamSetup();goalChange=true;view='team-goal';break;
       case 'mirror-save-goal':team.setPersonalGoal(teamDraft.goal);view='stats';break;
@@ -6087,7 +5575,7 @@ QRCode.createBytes = function(buffer, rsBlocks) {
         restoreCustom();selected=byId('my-workout');backTo='classes';view='detail';break;
       }
       case 'back':{
-        const parents={'my-team':'community','about-teams':previewOrigin,conversation:previewOrigin,invite:inviteOrigin,'team-match':setupOrigin,'team-name':teamDraft?.teamKind==='friends'?setupOrigin:'team-match',compose:'updates',thread:'updates',updates:updatesOrigin,milestones:'stats',ranking:'community',board:boardOrigin,'board-detail':boardParent,'team-goal':'stats','team-sharing':editingSharing?'my-team':'team-name','team-review':'team-sharing','team-leave':'my-team',setup:pickOrigin,detail:backTo,collection:['coach','releases'].includes(collection)?'home':'classes',builder:'classes',day:dayBack};
+        const parents={'my-team':'community','about-teams':previewOrigin,conversation:previewOrigin,invite:inviteOrigin,'team-match':setupOrigin,'team-name':teamDraft?.teamKind==='friends'?setupOrigin:'team-match',compose:'updates',thread:'updates',updates:updatesOrigin,milestones:'stats','team-goal':'stats','team-sharing':editingSharing?'my-team':'team-name','team-review':'team-sharing','team-leave':'my-team',setup:pickOrigin,detail:backTo,collection:['coach','releases'].includes(collection)?'home':'classes',builder:'classes',day:dayBack};
         view=parents[view]||'home';break;
       }
       case 'favourite':toggleFav(selected);break;
@@ -6111,11 +5599,7 @@ QRCode.createBytes = function(buffer, rsBlocks) {
     }
   }
   surface.oninput=e=>{if(e.target.id==='mir-message'){draftText=e.target.value;surface.querySelector('[data-m="post-send"]').disabled=!draftText.trim();}if(e.target.id==='mirror-display-name'&&teamDraft)teamDraft.name=e.target.value; if(e.target.id==='mirror-team-name'&&teamDraft){teamDraft.teamName=e.target.value;surface.querySelector('[data-m="mirror-privacy"]').disabled=!teamDraft.teamName.trim();}};
-  surface.onchange=e=>{
-    const control=e.target;
-    if(control.matches('select[data-board-pages]'))boardAction('lb:page:'+control.value);
-  };
-  surface.onclick=e=>{const boardButton=e.target.closest('.mir-boards button[data-action]');if(boardButton){boardAction(boardButton.dataset.action);return;}const b=e.target.closest('button[data-m]');if(b)onAction(b.dataset.m);};
+  surface.onclick=e=>{const b=e.target.closest('button[data-m]');if(b)onAction(b.dataset.m);};
   remote.onclick=e=>{const b=e.target.closest('button[data-m]');if(!b)return;if(b.dataset.m==='show')setDevice('mirror');else onAction(b.dataset.m);};
   window.MagicMirror={
     openNewsFeed(){view='community';setDevice('mirror');},
