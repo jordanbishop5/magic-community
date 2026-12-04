@@ -647,18 +647,14 @@ button.app-back-brand{left:16px;top:55px}
 <style>
 .tb-board{margin-top:12px}
 .tb-compose-bar{margin-bottom:18px}
-.tb-compose{display:flex;width:100%;align-items:center;gap:10px;min-height:46px;padding:8px 16px;border:0;border-radius:26px;background:#222;color:#f7f7f7;text-align:left;font-size:14px}
-.tb-compose svg{width:20px;height:20px;color:#ceff02}
+.tb-compose-bar .tb-quick{margin-top:0}
 .tb-quick{display:flex;flex-wrap:wrap;gap:7px;margin-top:7px}
 .tb-quick button{min-height:40px;padding:7px 12px;background:#121212;color:#dfdfdf;border:1px solid #343434;border-radius:30px;font-size:12px}
 .tb-feed{display:grid;gap:10px}
 .tb-post{background:#1b1b1b;border-radius:18px;padding:15px 16px 3px;min-width:0}
-.tb-byline{display:inline-flex;align-items:center;gap:9px;border:0;background:none;padding:0;min-height:44px;color:#fff;text-align:left}
-.tb-byline b,.tb-byline small{display:block;font-weight:500}.tb-byline b{font-size:14px}.tb-byline small{font-size:10px;color:#bababa;font-weight:400}
+.tb-byline{border:0;background:none;padding:0;min-height:44px;color:#fff;text-align:left}
 .tb-avatar{width:32px;height:32px;display:grid;place-items:center;background:#d0ff00;color:#131313;border-radius:50%;font-size:14px;font-weight:500}.tb-avatar-sam{background:#d7bcfb}.tb-avatar-jo{background:#b8e1eb}.tb-avatar-you{background:#fff}
-.tb-post p,.tb-reply p{margin:8px 0 9px;color:#e4e4e4;font-size:14px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
-.tb-celebration{display:flex;align-items:center;gap:6px;margin:10px 0 0}.tb-celebration strong{font-size:20px;font-weight:500;line-height:1.2;letter-spacing:-.4px}
-.tb-flame{display:inline-flex;align-items:center}.mt-page .tb-flame svg{width:21px;height:23px}
+.tb-reply p{color:#e4e4e4;white-space:pre-wrap;overflow-wrap:anywhere}
 .tb-post-actions{display:flex;gap:16px;border-top:1px solid #333;margin-top:11px}
 .tb-post-actions button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 3px;border:0;background:transparent;color:#ddd;font-size:12px}
 .mt-page .tb-post-actions svg{width:16px;height:16px}.tb-post-actions button[aria-pressed=true]{color:#d1ff00}.tb-post-actions button[aria-pressed=true] svg{fill:currentColor}
@@ -670,7 +666,7 @@ button.app-back-brand{left:16px;top:55px}
 .mt-page .tb-input{display:block;width:100%;min-height:94px;background:#202020;border:1px solid #3c3c3c;border-radius:15px;color:#fff;padding:13px;font:400 15px/1.5 Poppins,Arial,sans-serif;resize:vertical}
 .tb-input::placeholder{color:#aaa}
 .tb-reply{padding:10px 0;border-bottom:1px solid #2e2e2e}.tb-reply p{margin:5px 0 8px 41px}
-.tb-author-row{display:flex;align-items:center;justify-content:space-between;gap:8px}.tb-author-row time{color:#aaa;font-size:10px;text-align:right}
+.tb-author-row{display:flex;align-items:center;justify-content:space-between;gap:8px}.tb-author-row time{color:#b9b9b9;font:400 var(--nf-note)/1.4 var(--app-font);text-align:right}
 .tb-empty{margin:9px 0 0;padding:18px;border-radius:18px;background:#1b1b1b;color:#bbb;font:var(--app-body);overflow-wrap:anywhere}
 
 .tb-preview-intro{margin:0 0 20px}
@@ -720,7 +716,7 @@ button.app-back-brand{left:16px;top:55px}
   font: var(--app-title);
   letter-spacing: normal;
 }
-.app-header > h1, .mt-subheading, .mt-section-head h2, .tb-celebration strong,
+.app-header > h1, .mt-subheading, .mt-section-head h2,
 .tb-thread h2, .ma-panel h2, .mp-scroll > h2, .mp-scroll .mp-streak-stat h2,
 .mp-scroll .mp-history-title {
   font: var(--app-heading);
@@ -732,7 +728,7 @@ button.app-back-brand{left:16px;top:55px}
 .ma-body, .ma-panel p, .mt-copy, .mc-team-invite ~ .mt-copy, .mt-page .mt-field,
 .mt-page .mt-choice, .mt-cardtitle, .mt-row, .mt-page .mt-rowbtn,
 .mt-byline b, .mi-team-preview strong, .mi-matched strong, .mt-pick-row b,
-.tb-byline b, .tb-post p, .tb-reply p, .mt-page .tb-compose, .mt-page .tb-input,
+.tb-reply p, .mt-page .tb-input,
 .tb-class b,
 .mp-history-row b, .mp-page .mp-mile-copy p, .mp-scroll > p {
   font: var(--app-body);
@@ -742,7 +738,6 @@ button.app-back-brand{left:16px;top:55px}
 
 /* Secondary text follows the trainer credits on Favourites. */
 .mc-team-heading p, .mt-byline small, .mi-matched small, .mi-team-preview small,
-.tb-byline small, .tb-author-row time,
 .ma-switch-row small, .mp-history-row small,
 .mp-history-row time, .mp-streak-stat > span, .mp-goal-count, .mp-unlock-progress,
 .mp-page .mp-collection-intro, .mp-page .mp-empty {
@@ -852,7 +847,10 @@ button.app-back-brand{left:16px;top:55px}
 .mir-builder-link>b{color:#d6f950;border:1px solid;border-radius:50%;width:6cqw;height:6cqw;display:grid;place-items:center}.mir-builder-link span{font-size:3.45cqw}.mir-builder-link small{display:block;color:#cacaca;font-size:2.1cqw}
 .mir-frame .mir-summary{display:grid;background:#191919;gap:.6cqw;font-size:3cqw}.mir-summary strong{font-size:4cqw}.mir-summary span{color:#bbb}.mir-summary progress,.mir-hud progress{accent-color:#d1ff00;width:100%;height:1cqw}
 .mir-progress-hero{display:grid;justify-items:center;padding:4cqw 0;background:radial-gradient(ellipse at 50% 46%,#312110,transparent 65%)}.mir-progress-hero .mir-flame svg{height:13cqw}.mir-progress-hero strong{font-size:8cqw}.mir-progress-hero span{color:#ccc;font-size:3cqw}
-.mir-log{display:flex;justify-content:space-between;border-bottom:1px solid #292929;padding:2cqw 0}.mir-log span{color:#888}
+.mir-history{list-style:none;margin:0;padding:0}
+.mir-log{display:flex;align-items:baseline;justify-content:space-between;gap:var(--mir-gap);border-bottom:1px solid #292929;padding:2cqw 0}
+.mir-log strong,.mir-log small{display:block}.mir-log strong{font-size:3.1cqw;font-weight:500}
+.mir-log small,.mir-log time{font-size:2.6cqw;line-height:1.5;font-weight:400;letter-spacing:normal;color:#b9b9b9}.mir-log time{flex:none}
 .mir-setup h1{max-width:62cqw;margin:1cqw auto 3cqw;font-size:4.3cqw}.mir-setup figure{width:65cqw}.mir-setup figure img{width:100%;max-height:97cqw;object-fit:contain}.mir-setup figcaption{font-size:2cqw}
 .mir-outline{text-align:left;background:#1b1b1b;padding:3cqw;border-radius:2cqw;margin:4cqw 0}.mir-outline h2{font-size:3.4cqw}.mir-outline ol{font-size:2.8cqw;color:#ccc;padding-left:4cqw}
 .mir-hud{display:grid;grid-template-columns:1fr auto 1fr;gap:2cqw;align-items:start;padding:3cqw}.mir-hud>div:first-child{display:flex;align-items:center;gap:.5cqw;font-size:2.2cqw;color:#ccc}.mir-hud section{display:grid;grid-template-columns:1fr auto;gap:.5cqw;align-items:center;font-size:2.7cqw}.mir-hud section progress{grid-column:span 2}.mir-hud section small{color:#bbb;font-size:1.8cqw}
@@ -907,7 +905,6 @@ button.app-back-brand{left:16px;top:55px}
 .mir-heading .mir-link{padding-inline:0;flex:none}
 .mir-frame .mir-library>.mir-heading:first-child{margin-top:0}
 .mir-frame .mir-heading+.mir-summary{margin-top:0}
-.mir-log{align-items:baseline;gap:var(--mir-gap)}.mir-log span{flex:none;text-align:right}
 .mir-progress-hero .mir-flame,.mir-progress-hero .mir-flame svg{display:block}
 .mir-progress-hero{gap:1cqw}.mir-progress-hero strong{line-height:1.1}
 .mir-frame .mir-progress-hero .mir-flame svg{width:11cqw;height:11cqw}
@@ -1394,6 +1391,16 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
       classes.find(c=>(normal(c.name)===normal(name)||normal(c.name+' with '+c.trainer)===normal(name))&&(!who||normal(who)===normal(c.trainer)))||
       classes.find(c=>c.id.indexOf('strength-with-')===0&&who&&normal(c.trainer)===normal(who))||null;
   }
+  function mentionedClasses(text){
+    // Keep word boundaries so “confusion” cannot match “Fusion”.
+    const words=value=>' '+String(value).toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim()+' ';
+    const message=words(text);
+    const matches=classes.filter(c=>message.includes(words(c.name)));
+    return matches.filter(c=>
+      !matches.some(other=>other.id!==c.id && other.name===c.name) ||
+      message.includes(words(c.trainer.split(' ')[0]))
+    ).sort((a,b)=>message.indexOf(words(a.name))-message.indexOf(words(b.name))).map(c=>c.id);
+  }
   const asset=p=>window.MAGIC_FILES?.[p]||p;
   const pic=id=>asset('explore-assets/'+id+'.webp');
   const unavailablePhotos=new Set(['agility-fit','iron-abs']);
@@ -1661,7 +1668,7 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
     }
     return true;
   }
-  window.MagicExplore={mount,isSaved,toggleSaved,favouritesChanged,photo,
+  window.MagicExplore={mount,isSaved,toggleSaved,favouritesChanged,photo,mentionedClasses,
     classInfo(id){const entry=record(id);return entry?{...entry}:null;}
   };
 })();
@@ -2162,7 +2169,7 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
     }
     return '<article class="tb-preview-post" aria-label="Example team conversation">'+original+classLink+reply+'</article>';
   }
-  const streakFlame=()=>'<span class="tb-flame" aria-hidden="true">'+window.MagicProgress.flame+'</span>';
+  const streakFlame=()=>'<span class="nf-flame" aria-hidden="true">'+window.MagicProgress.flame+'</span>';
   const uiState = new WeakMap();
   const teamKey = data => String(data.team||0)+'_'+(data.scenario||'fresh');
   const empty = () => ({posts:[],replies:{},reactions:{},next:1});
@@ -2194,7 +2201,7 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
   function byline(data,id){
     const {name,detail,avatar}=person(data,id);
     const portrait=window.MagicPortrait.image(avatar,name);
-    return '<button type="button" class="tb-byline" data-action="'+(id==='alex'?'host':'member:'+id)+'" aria-label="View '+esc(name)+'’s profile"><span class="tb-avatar tb-avatar-'+id+'" aria-hidden="true">'+portrait+'</span><span><b>'+esc(name)+'</b><small>'+detail+'</small></span></button>';
+    return '<button type="button" class="nf-author tb-byline" data-action="'+(id==='alex'?'host':'member:'+id)+'" aria-label="View '+esc(name)+'’s profile"><span class="nf-avatar" aria-hidden="true">'+portrait+'</span><span><strong>'+esc(name)+'</strong><small>'+detail+'</small></span></button>';
   }
   function activity(data,progress){
     const week=(data.calendar?.monday||0)-(progress.complete?0:7);
@@ -2227,25 +2234,32 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
     }
     return [...examples,...(board(data).replies[id]||[])];
   }
-  function borrowedClass(){
+  function workoutMentions(item){
+    if(!item.text)return '';
+    return window.MagicExplore.mentionedClasses(item.text).map(id=>
+      window.MagicNewsFeed.workoutCard({workout:id},item.pick?'recommended':'mentioned')
+    ).join('');
+  }
+  function mirrorPickAction(){
     const saved=window.MagicMirror?.hasPick();
-    return '<div class="tb-class-actions"><button type="button" data-action="workout:Reset Your Energy">View Reset Your Energy</button>'+
-      '<button type="button" data-action="'+(saved?'open-mirror':'save-host-pick')+'">'+(saved?'Open on Mirror':'Save for my Mirror')+'</button></div>';
+    return '<div class="tb-class-actions"><button type="button" data-action="'+(saved?'open-mirror':'save-host-pick')+'">'+(saved?'Open on Mirror':'Save for my Mirror')+'</button></div>';
   }
   function post(data,item,inThread=false){
     const reacted=Boolean(board(data).reactions[item.id]), total=replies(data,item.id).length;
     const name=person(data,item.author).name;
     const streakText=item.author==='you'?'Your weekly goal is becoming a habit. Nice work!':item.author==='sam'?'Another week of showing up. Nice work, '+name+'!':item.author==='jo'?(item.weeks===1?'A first weekly goal in the books. Well done, '+name+'!':'Finding your rhythm, '+name+'. Well done!'):'A little consistency every week. Keep going, '+name+'!';
-    const body=item.weeks?'<div class="tb-celebration">'+streakFlame()+'<strong>'+item.weeks+'-week streak</strong></div><p>'+esc(streakText)+'</p>':
-      '<p>'+esc(item.text)+'</p>';
-    return '<article class="tb-post"><div class="tb-author-row">'+byline(data,item.author)+time(item.at)+'</div>'+body+(item.pick?borrowedClass():'')+
+    const body=item.weeks?'<div class="nf-streak">'+streakFlame()+'<strong>'+item.weeks+'-week streak</strong></div><p class="nf-copy">'+esc(streakText)+'</p>':
+      '<p class="nf-copy">'+esc(item.text)+'</p>';
+    return '<article class="tb-post'+(inThread?' nf-surface':'')+'"><div class="tb-author-row">'+byline(data,item.author)+time(item.at)+'</div>'+body+workoutMentions(item)+(item.pick?mirrorPickAction():'')+
       '<div class="tb-post-actions"><button type="button" data-action="tb-cheer:'+item.id+'" aria-pressed="'+reacted+'">'+icon('heart')+(reacted?'Cheered':'Cheer')+'</button>'+
       (inThread?'':'<button type="button" data-action="tb-thread:'+item.id+'">'+icon('reply')+'Reply'+(total?' · '+total:'')+'</button>')+'</div></article>';
   }
   function render(data,progress){
     const items=activity(data,progress);
     const emptyMessage='<p class="tb-empty">Class tips and replies from your team will appear here.</p>';
-    return '<section class="tb-board" aria-label="Team message board"><div class="tb-compose-bar"><button data-action="tb-compose" class="tb-compose" type="button">'+icon('write')+'Share with your team</button><div class="tb-quick"><button type="button" data-action="tb-prompt:hello">Say hello</button><button type="button" data-action="tb-prompt:nudge">Ask for a cheer</button></div></div>'+
+    const portrait=window.MagicPortrait.image('you',person(data,'you').name);
+    return '<section class="tb-board nf-surface" aria-label="Team message board"><div class="tb-compose-bar"><div class="nf-composer"><span class="nf-avatar" aria-hidden="true">'+portrait+'</span><button data-action="tb-compose" class="nf-compose-button" type="button">Share with your team'+icon('write')+'</button></div>'+
+      '<div class="tb-quick"><button type="button" data-action="tb-prompt:hello">Say hello</button><button type="button" data-action="tb-prompt:nudge">Ask for a cheer</button></div></div>'+
       '<div class="tb-feed" aria-label="Team updates">'+(items.length?items.map(item=>post(data,item)).join(''):emptyMessage)+'</div></section>';
   }
   function field(kind,value){
@@ -2255,13 +2269,13 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
   const send=(kind,label,value)=>'<div class="mt-actions"><button type="button" class="mt-btn primary" data-action="tb-send-'+kind+'"'+(value.trim()?'':' disabled')+'>'+label+'</button></div>';
   function compose(data){
     const value=ui(data).message;
-    return '<div class="tb-editor">'+byline(data,'you')+field('message',value)+'</div>'+send('message','Post to My Team',value);
+    return '<div class="tb-editor nf-surface">'+byline(data,'you')+field('message',value)+'</div>'+send('message','Post to My Team',value);
   }
   function thread(data,progress){
     const state=ui(data),item=activity(data,progress).find(i=>i.id===state.thread);
     if(!item)return '<p class="mt-copy">This update is no longer available.</p><div class="mt-actions"><button class="mt-btn primary" data-action="back">Back to My Team</button></div>';
     const comments=replies(data,item.id),draft=state.replies[item.id]||'';
-    return post(data,item,true)+'<section class="tb-thread"><h2>Replies</h2>'+comments.map(r=>'<div class="tb-reply"><div class="tb-author-row">'+byline(data,r.author)+time(r.at)+'</div><p>'+esc(r.text)+'</p></div>').join('')+
+    return post(data,item,true)+'<section class="tb-thread nf-surface"><h2>Replies</h2>'+comments.map(r=>'<div class="tb-reply"><div class="tb-author-row">'+byline(data,r.author)+time(r.at)+'</div><p>'+esc(r.text)+'</p>'+workoutMentions(r)+'</div>').join('')+
       field('reply',draft)+'<div class="tb-quick">'+Object.entries(replyPrompts).map(([key,text])=>'<button type="button" data-action="tb-reply-prompt:'+key+'">'+text+'</button>').join('')+'</div></section>'+send('reply','Post reply',draft);
   }
   function input(event,data){
@@ -2377,20 +2391,21 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
   function replyCard(reply){
     return '<div class="nf-reply">'+portrait(reply.avatar,reply.name)+'<div><b>'+escape(reply.name)+'</b><p>'+escape(reply.text)+'</p></div></div>';
   }
-  function workoutCard(post){
+  function workoutCard(post,kind=post.recommended?'recommended':'completed'){
     if(!post.workout) return '';
     const info=window.MagicExplore.classInfo(post.workout);
     if(!info) return '';
     const {id,name,trainer,category,minutes}=info;
-    const kind=post.recommended?'Recommended class':'Workout complete';
+    const completed=kind==='completed';
+    const label=completed?'Workout complete':kind==='recommended'?'Recommended class':'Mentioned class';
     const artwork=window.MagicExplore.photo(id);
     const metric=minutes ? minutes+' min' : '';
     const meta=[category,metric].filter(Boolean).join(' · ');
-    return '<button class="nf-workout '+(post.recommended?'nf-pick':'nf-result')+'" type="button" data-nf-action="workout" data-nf-workout="'+escape(id)+'" aria-label="View '+escape(name)+' with '+escape(trainer)+'">'+
+    return '<button class="nf-workout '+(completed?'nf-result':'nf-pick')+'" type="button" data-nf-action="workout" data-nf-workout="'+escape(id)+'" aria-label="View '+escape(name)+' with '+escape(trainer)+'">'+
       '<span class="nf-workout-summary">'+(artwork?'<img alt="" loading="lazy" src="'+escape(artwork)+'">':'')+'<span class="nf-workout-copy">'+
-      '<small class="nf-workout-kind">'+(post.recommended?'':icon('done'))+kind+'</small>'+
+      '<small class="nf-workout-kind">'+(completed?icon('done'):'')+label+'</small>'+
       '<strong>'+escape(name)+'</strong><span class="nf-trainer">with '+escape(trainer)+'</span></span>'+icon('next')+'</span>'+
-      (post.recommended?'<span class="nf-workout-meta">'+escape(meta)+'</span>':'<span class="nf-workout-stats">'+
+      (!completed?'<span class="nf-workout-meta">'+escape(meta)+'</span>':'<span class="nf-workout-stats">'+
         (metric?'<span><small>Duration</small><b>'+escape(metric)+'</b></span>':'')+
         '<span><small>Workout type</small><b>'+escape(category)+'</b></span>'+
         (post.score!=null?'<span><small>Class Score</small><b>'+escape(post.score)+'</b></span>':'')+'</span>')+'</button>';
@@ -2541,7 +2556,7 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
     if(!e.newValue)memory=blank();
     refresh();
   });
-  window.MagicNewsFeed={render};
+  window.MagicNewsFeed={render,workoutCard};
 })();
 
 </script><script>
@@ -2556,7 +2571,7 @@ if(['return','mirror'].includes(window.MagicDemo?.mode)){
  const monday=localMonday();
  data.calendar={monday,priorStreak:0,priorActiveWeeks:4,presetWorkouts:0,best:4,afterBreak:true};
  data.historyBest=4;
- data.workoutHistory=Array.from({length:8},(_,i)=>({id:'reset-your-energy',name:'Reset Your Energy',trainer:'Emma',category:'Qigong',minutes:15,at:new Date((monday-14-Math.floor(i/2)*7+(i%2?2:4))*86400000+43200000).toISOString()}));
+ data.workoutHistory=returningHistory(monday-14);
 }
 const levelNames={similar:'Similar experience',mixed:'A mix of experience levels'};
 const experienceNames={returning:'Starting or returning',building:'Building a routine',established:'Training regularly'};
@@ -2751,6 +2766,62 @@ if(data.scenario!=='fresh'&&trials[data.scenario]){
   nomination:'',volunteer:false,returnClass:'Reset Your Energy'};
  synchronizeWeek(data);
 }
+function sampleWorkout(id,day,hour,minute){
+ const workout=window.MagicExplore.classInfo(id);
+ const date=new Date(day*86400000);
+ const at=new Date(date.getUTCFullYear(),date.getUTCMonth(),date.getUTCDate(),hour,minute).toISOString();
+ return {...workout,at};
+}
+function returningHistory(latestMonday){
+ // Two classes each week, followed by the missed week in the return journey.
+ const sessions=[
+  ['stretch-flow',4,12,25],['boxing-blast',1,7,15],
+  ['fusion',5,10,10],['bedtime-unwind',2,19,30],
+  ['back-focus',4,7,10],['arms-shoulders',0,18,15],
+  ['reset-your-energy',6,9,20],['spine-core',2,12,10]
+ ];
+ return sessions.map(([id,day,hour,minute],i)=>sampleWorkout(id,latestMonday-7*Math.floor(i/2)+day,hour,minute));
+}
+function replaceLegacyReturnSessions(entries){
+ // The original fixture was four consecutive Wednesday/Friday pairs at UTC noon.
+ // Match that whole sequence so real completions of the same class stay in the log.
+ const candidates=entries.filter(e=>e.id==='reset-your-energy' && e.name==='Reset Your Energy' &&
+  e.trainer==='Emma' && e.category==='Qigong' && e.minutes===15 && Object.keys(e).length===6 &&
+  typeof e.at==='string' && e.at.endsWith('T12:00:00.000Z'));
+ for(const friday of candidates){
+  const date=new Date(friday.at);
+  if(date.getUTCDay()!==5)continue;
+  const monday=Math.floor(date.getTime()/86400000)-4;
+  const original=Array.from({length:8},(_,i)=>{
+   const at=new Date((monday-7*Math.floor(i/2)+(i%2?2:4))*86400000+43200000).toISOString();
+   return candidates.find(e=>e.at===at);
+  });
+  if(original.every(Boolean))return [...entries.filter(e=>!original.includes(e)),...returningHistory(monday)];
+ }
+ return entries;
+}
+function extendStartingHistory(profile){
+ let entries=profile.workoutHistory;
+ if(profile.hasExtendedHistory || !profile.hasStartingHistory || !entries?.length)return false;
+ if(['return','mirror'].includes(window.MagicDemo?.mode))entries=replaceLegacyReturnSessions(entries);
+ const weeks=new Set(entries.map(e=>localMonday(new Date(e.at))).filter(Number.isFinite));
+ if(!weeks.size)return false;
+ const earliest=Math.min(...weeks);
+ // Earlier, intermittent sessions leave a break before the established streak.
+ const earlier=[
+  [2,5,'lower-body-bomb',10,5],[2,2,'boxing-blast',7,20],
+  [3,1,'hard-core-heroes',18,10],
+  [5,4,'bedtime-unwind',20,30],[5,0,'back-focus',12,35],
+  [7,5,'inferno',9,45],
+  [9,4,'bodyweight-control',17,50],[9,1,'reset-your-energy',7,30]
+ ];
+ const samples=earlier.map(([ago,day,id,hour,minute])=>sampleWorkout(id,earliest-7*ago+day,hour,minute));
+ profile.workoutHistory=[...entries,...samples].sort((a,b)=>Date.parse(b.at)-Date.parse(a.at));
+ const priorWeeks=new Set(profile.workoutHistory.map(e=>localMonday(new Date(e.at))).filter(week=>week<profile.calendar.monday));
+ profile.calendar.priorActiveWeeks=Math.max(profile.calendar.priorActiveWeeks,priorWeeks.size);
+ profile.hasExtendedHistory=true;
+ return true;
+}
 // Give the prototype member two qualifying weeks on first opening this version.
 function addStartingHistory(profile){
  const week=profile.calendar;
@@ -2780,10 +2851,10 @@ function addStartingHistory(profile){
  profile.hasStartingHistory=true;
 }
 const weekChanged=synchronizeWeek(live);
-if(!live.hasStartingHistory){
- addStartingHistory(live);
- save();
-}else if(weekChanged)save();
+const needsStartingHistory=!live.hasStartingHistory;
+if(needsStartingHistory)addStartingHistory(live);
+const historyChanged=extendStartingHistory(live);
+if(weekChanged||needsStartingHistory||historyChanged)save();
 
 function logWorkout(member){
  synchronizeWeek(member);
@@ -5506,9 +5577,15 @@ QRCode.createBytes = function(buffer, rsBlocks) {
     return teamHeader('My Team')+teamBody('<h1>'+(reply?'Team conversation':'Share with My Team')+'</h1>'+message+'<label class="mir-message-label">'+(reply?'Your reply':'Your message')+'<textarea id="mir-message" maxlength="280" rows="3">'+esc(draftText)+'</textarea></label>'+
       (reply?btn('fill-cheer','Cheering you on!','mir-secondary'):'')+'<p>Your team can read this when you post it.</p>')+footer(btn('back','Cancel','mir-secondary'),'<button class="mir-primary" data-m="post-send" '+(draftText.trim()?'':'disabled')+'>'+(reply?'Post reply':'Post to My Team')+'</button>');
   }
+  function historyRow(entry){
+    const date=new Date(entry.at);
+    const dateLabel=date.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:date.getFullYear()===new Date().getFullYear()?undefined:'numeric'});
+    const details=[entry.category,entry.minutes?entry.minutes+' min':'',entry.trainer].filter(Boolean).join(' · ');
+    return '<li class="mir-log"><div><strong>'+esc(entry.name)+'</strong>'+(details?'<small>'+esc(details)+'</small>':'')+'</div><time datetime="'+esc(entry.at)+'">'+esc(dateLabel)+'</time></li>';
+  }
   function progressPage(){
     const p=window.MagicTeam.personalProgress();
-    return header()+'<div class="mir-body"><h1>My Progress</h1><div class="mir-progress-hero"><div class="mir-flame">'+window.MagicProgress.flame+'</div><strong>'+p.streak+' '+(p.streak===1?'week':'weeks')+'</strong><span>Current streak</span>'+(p.streak>0?'<button type="button" class="mir-share-streak" data-feed-share="mirror">Share streak to Community</button>':'')+'</div>'+titleRow('This week')+'<div class="mir-summary"><strong>'+p.current+' of '+p.goal+' workouts</strong><span>Weekly goal · '+p.goal+'</span><progress max="'+p.goal+'" value="'+p.current+'"></progress></div>'+titleRow('Personal best')+'<p>Longest streak · '+p.best+' weeks</p>'+btn('milestones','Weekly milestones','mir-setting')+titleRow('Workout history')+(p.entries.length?p.entries.map(e=>'<p class="mir-log">'+esc(e.name)+'<span>'+esc(new Date(e.at).toLocaleDateString('en-GB',{day:'numeric',month:'short'}))+'</span></p>').join(''):'<p>Complete a preview to see it here.</p>')+'</div>'+footer(btn('mirror-goal-change','Change weekly goal','mir-primary'));
+    return header()+'<div class="mir-body"><h1>My Progress</h1><div class="mir-progress-hero"><div class="mir-flame">'+window.MagicProgress.flame+'</div><strong>'+p.streak+' '+(p.streak===1?'week':'weeks')+'</strong><span>Current streak</span>'+(p.streak>0?'<button type="button" class="mir-share-streak" data-feed-share="mirror">Share streak to Community</button>':'')+'</div>'+titleRow('This week')+'<div class="mir-summary"><strong>'+p.current+' of '+p.goal+' workouts</strong><span>Weekly goal · '+p.goal+'</span><progress max="'+p.goal+'" value="'+p.current+'"></progress></div>'+titleRow('Personal best')+'<p>Longest streak · '+p.best+' weeks</p>'+btn('milestones','Weekly milestones','mir-setting')+titleRow('Workout history')+(p.entries.length?('<ol class="mir-history" aria-label="Workout history">'+p.entries.map(historyRow).join('')+'</ol>'):'<p>Complete a preview to see it here.</p>')+'</div>'+footer(btn('mirror-goal-change','Change weekly goal','mir-primary'));
   }
   function builder(){
     return '<header class="mir-top">'+back()+'</header><div class="mir-body"><h1>Create Your Workout</h1><p>Select moves in the order you want to do them.</p>'+movementOptions.map(m=>btn('move-'+m,esc(m)+'<b>'+(draftMoves.includes(m)?draftMoves.indexOf(m)+1:'＋')+'</b>','mir-setting')).join('')+'</div>'+footer('<button class="mir-primary" data-m="save-workout" '+(draftMoves.length?'':'disabled')+'>Save workout'+(draftMoves.length?' · '+draftMoves.length+' moves':'')+'</button>');
