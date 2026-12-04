@@ -426,9 +426,31 @@
 .mc-home-invitation .mp-facebook img{width:20%;max-height:100%;border-radius:6px}
 .mc-home-invitation a:focus-visible{outline:2px solid #ceff00;outline-offset:2px}
 
-.mc-nav{display:flex;gap:4px;margin:14px 0 18px;padding:4px;background:#1b1b1b;border-radius:30px}
-.mt-page .mc-nav button{flex:1;min-width:0;min-height:40px;padding:4px 5px;background:transparent;border:0;border-radius:24px;color:#c5c5c5;font:500 12px/16px Poppins,Arial,sans-serif;white-space:nowrap}
-.mt-page .mc-nav button[aria-current]{background:#ceff00;color:#10110c}
+.mc-nav {
+  --mc-nav-unit: 1px;
+  display: flex;
+  gap: calc(4 * var(--mc-nav-unit));
+  margin: calc(14 * var(--mc-nav-unit)) 0 calc(18 * var(--mc-nav-unit));
+  padding: calc(4 * var(--mc-nav-unit));
+  background: #1b1b1b;
+  border-radius: calc(30 * var(--mc-nav-unit));
+}
+:is(.mt-page, .mir-frame) .mc-nav button {
+  flex: 1;
+  min-width: 0;
+  min-height: calc(40 * var(--mc-nav-unit));
+  padding: calc(4 * var(--mc-nav-unit)) calc(5 * var(--mc-nav-unit));
+  background: transparent;
+  border: 0;
+  border-radius: calc(24 * var(--mc-nav-unit));
+  color: #c5c5c5;
+  font: 500 calc(12 * var(--mc-nav-unit))/calc(16 * var(--mc-nav-unit)) Poppins, Arial, sans-serif;
+  white-space: nowrap;
+}
+:is(.mt-page, .mir-frame) .mc-nav button[aria-current="page"] {
+  background: #ceff00;
+  color: #10110c;
+}
 .mc-team-choices{margin:22px 0 0}
 .mc-team-choices h2,.mc-about h2,.mc-team-example>h2{margin:0;color:#fff;font:500 20px/26px Poppins,Arial,sans-serif}
 .mc-team-choices>p,.mc-about p{margin:5px 0 16px;color:#c5c5c5;font:400 14px/21px Poppins,Arial,sans-serif}
@@ -873,7 +895,6 @@ button.app-back-brand{left:16px;top:55px}
 .mir-update{margin:2.7cqw 0;background:#191919;border-radius:3cqw;padding:3cqw}.mir-update .mir-host-id{margin:0}.mir-update p{margin:2cqw 0}.mir-update .mir-secondary{font-size:3cqw;min-height:7cqw}
 .mir-fb{display:flex;align-items:center;gap:2cqw;padding:1.2cqw 2cqw;color:#eee;background:#1b1b1b;border-radius:2cqw;text-decoration:none;font-size:3cqw;font-weight:500}
 .mir-fb img{width:12cqw;aspect-ratio:2/1;object-fit:contain;border-radius:1cqw}.mir-fb svg,.mir-board-door svg{margin-left:auto}
-.mir-community-nav{display:flex;gap:1.3cqw;margin:2.8cqw 0}.mir-community-nav button{flex:1;min-height:8.4cqw;border-radius:99px;font-size:3.4cqw;background:#202020}.mir-community-nav .selected{box-shadow:inset 0 0 0 1.5px #eee}
 .mir-frame .mir-find-team{position:relative;display:flex;align-items:flex-end;text-align:left;width:100%;height:28cqw;isolation:isolate;overflow:hidden;border-radius:3cqw;padding:3.2cqw;margin-bottom:2cqw;background:#202020}
 .mir-find-team img{position:absolute;z-index:-2;inset:0;object-fit:cover;width:100%;height:100%}.mir-find-team:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#000b,transparent 75%)}.mir-find-team strong{font-size:6.5cqw;font-weight:500;line-height:1.12}
 .mir-team-run,.mir-frame .mir-board-door{display:flex;align-items:center;gap:2.4cqw;margin:2.4cqw 0;padding:2.8cqw;width:100%;border-radius:2.4cqw;text-align:left;background:#201a17}.mir-team-run>svg{width:7cqw;height:7cqw;stroke:none}
@@ -950,9 +971,8 @@ button.app-back-brand{left:16px;top:55px}
 .mir-peer-stages b{font-size:3cqw;font-weight:500}
 .mir-peer-stages span{color:#ccc;font-size:2.8cqw}
 
-.mir-frame .mir-community-nav{display:flex;gap:.6cqw;margin:0 0 4.5cqw;padding:.7cqw;background:#191919;border-radius:99px}
-.mir-community-nav button{min-width:0;background:transparent;font-size:3.05cqw;min-height:7.4cqw;padding:.9cqw 1.3cqw;color:#c4c4c4}
-.mir-community-nav button[aria-current=page]{background:#303030;box-shadow:inset 0 0 0 1px #666;color:white;font-weight:500}
+/* Scale the mobile selector's 375-point design with the Mirror frame. */
+.mir-frame .mc-nav{--mc-nav-unit:calc(100cqw / 375)}
 .mir-team-options{display:grid;gap:2.4cqw}
 .mir-frame .mir-team-option{display:grid;grid-template-columns:minmax(0,1fr) 36%;position:relative;overflow:hidden;isolation:isolate;padding:0;width:100%;min-height:35cqw;border-radius:3.2cqw;background:#202020;text-align:left}
 .mir-option-body{align-self:center;display:grid;gap:1.5cqw;padding:3.75cqw}
@@ -5222,8 +5242,8 @@ QRCode.createBytes = function(buffer, rsBlocks) {
   }
   function communityNav(active){
     const tabs=[['community','News feed'],['my-team','My team']];
-    return '<nav class="mir-community-nav" aria-label="Community sections">'+tabs.map(([id,label])=>
-      '<button type="button" data-m="'+id+'"'+(id===active?' class="selected" aria-current="page"':'')+'>'+label+'</button>').join('')+'</nav>';
+    return '<nav class="mc-nav" aria-label="Community sections">'+tabs.map(([id,label])=>
+      '<button type="button" data-m="'+id+'"'+(id===active?' aria-current="page"':'')+'>'+label+'</button>').join('')+'</nav>';
   }
   function communityFeed(){
     return teamHeader('Community')+teamBody(communityNav('community')+window.MagicNewsFeed.render('mirror'));
