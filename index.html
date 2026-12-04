@@ -2393,14 +2393,13 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
         (post.score!=null?'<span><small>Class Score</small><b>'+escape(post.score)+'</b></span>':'')+'</span>')+'</button>';
   }
   function postCard(post,data){
-    const id = escape(post.id), comments = replies(post,data);
+    const id = escape(post.id), replyCount = replies(post,data).length;
     const cheered = !!data.cheered[post.id], tally = (post.cheers || 0) + Number(cheered);
     return '<article class="nf-post" aria-label="Post from '+escape(post.name)+'" data-nf-post="'+id+'" tabindex="-1">'+
       '<header class="nf-author">'+portrait(post.avatar,post.name)+'<div><strong>'+escape(post.name)+'</strong><small>'+escape(time(post))+'</small></div></header>'+
       (post.weeks ? streak(post.weeks) : '')+(post.text ? '<p class="nf-copy">'+escape(post.text)+'</p>' : '')+workoutCard(post)+
-      (comments.length ? replyCard(comments.at(-1)) : '')+
       '<div class="nf-post-actions"><button type="button" data-nf-action="cheer" data-nf-id="'+id+'" aria-pressed="'+cheered+'">'+icon('heart')+(cheered?'Cheered':'Cheer')+(tally?' · '+tally:'')+'</button>'+
-      '<button type="button" data-nf-action="reply" data-nf-id="'+id+'">'+icon('reply')+(comments.length ? comments.length+' '+(comments.length===1?'reply':'replies') : 'Reply')+'</button></div></article>';
+      '<button type="button" data-nf-action="reply" data-nf-id="'+id+'">'+icon('reply')+'Reply'+(replyCount?' · '+replyCount:'')+'</button></div></article>';
   }
   function postList(data){ return posts(data).map(post=>postCard(post,data)).join(''); }
   function render(device, discoveryHtml=''){
