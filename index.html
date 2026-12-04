@@ -654,10 +654,6 @@ button.app-back-brand{left:16px;top:55px}
 .tb-post{background:#1b1b1b;border-radius:18px;padding:15px 16px 3px;min-width:0}
 .tb-byline{border:0;background:none;padding:0;min-height:44px;color:#fff;text-align:left}
 .tb-avatar{width:32px;height:32px;display:grid;place-items:center;background:#d0ff00;color:#131313;border-radius:50%;font-size:14px;font-weight:500}.tb-avatar-sam{background:#d7bcfb}.tb-avatar-jo{background:#b8e1eb}.tb-avatar-you{background:#fff}
-.tb-reply p{color:#e4e4e4;white-space:pre-wrap;overflow-wrap:anywhere}
-.tb-post-actions{display:flex;gap:16px;border-top:1px solid #333;margin-top:11px}
-.tb-post-actions button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 3px;border:0;background:transparent;color:#ddd;font-size:12px}
-.mt-page .tb-post-actions svg{width:16px;height:16px}.tb-post-actions button[aria-pressed=true]{color:#d1ff00}.tb-post-actions button[aria-pressed=true] svg{fill:currentColor}
 .tb-class-actions{display:flex;align-items:center;flex-wrap:wrap;column-gap:18px}
 .mt-page .tb-class-actions button{min-height:40px;padding:0;border:0;background:none;color:var(--mt-green);font:500 13px/18px var(--app-font);text-align:left;text-decoration:underline;text-underline-offset:3px}
 .mt-page .tb-class-actions button+button{color:#ddd}
@@ -665,7 +661,7 @@ button.app-back-brand{left:16px;top:55px}
 .tb-field{display:block;margin:16px 0 7px;color:#bbb;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
 .mt-page .tb-input{display:block;width:100%;min-height:94px;background:#202020;border:1px solid #3c3c3c;border-radius:15px;color:#fff;padding:13px;font:400 15px/1.5 Poppins,Arial,sans-serif;resize:vertical}
 .tb-input::placeholder{color:#aaa}
-.tb-reply{padding:10px 0;border-bottom:1px solid #2e2e2e}.tb-reply p{margin:5px 0 8px 41px}
+.tb-reply{padding:10px 0;border-bottom:1px solid #2e2e2e}.tb-thread .tb-reply .nf-reply-copy{margin:5px 0 8px 41px}
 .tb-author-row{display:flex;align-items:center;justify-content:space-between;gap:8px}.tb-author-row time{color:#b9b9b9;font:400 var(--nf-note)/1.4 var(--app-font);text-align:right}
 .tb-empty{margin:9px 0 0;padding:18px;border-radius:18px;background:#1b1b1b;color:#bbb;font:var(--app-body);overflow-wrap:anywhere}
 
@@ -728,7 +724,7 @@ button.app-back-brand{left:16px;top:55px}
 .ma-body, .ma-panel p, .mt-copy, .mc-team-invite ~ .mt-copy, .mt-page .mt-field,
 .mt-page .mt-choice, .mt-cardtitle, .mt-row, .mt-page .mt-rowbtn,
 .mt-byline b, .mi-team-preview strong, .mi-matched strong, .mt-pick-row b,
-.tb-reply p, .mt-page .tb-input,
+.mt-page .tb-input,
 .tb-class b,
 .mp-history-row b, .mp-page .mp-mile-copy p, .mp-scroll > p {
   font: var(--app-body);
@@ -744,7 +740,7 @@ button.app-back-brand{left:16px;top:55px}
   font: var(--app-caption);
   letter-spacing: normal;
 }
-.tb-quick button, .tb-post-actions button,
+.tb-quick button,
 .mc-facebook .mp-facebook, .mp-token-tray button, .mp-summary .mp-collection-link {
   font: var(--app-action-small);
   letter-spacing: normal;
@@ -958,7 +954,10 @@ button.app-back-brand{left:16px;top:55px}
 .mir-search-spinner{width:7cqw;height:7cqw;border:.7cqw solid #323232;border-top-color:#ceff00;border-radius:50%;animation:mir-search-spin .8s linear infinite}
 @keyframes mir-search-spin{to{transform:rotate(1turn)}}
 @media(prefers-reduced-motion:reduce){.mir-search-spinner{animation:none}}
-.mir-candidates,.mir-private-feed{display:grid;gap:2.5cqw;margin:3cqw 0}
+.mir-candidates{display:grid;gap:2.5cqw;margin:3cqw 0}
+.mir-team-thread .nf-post{padding-bottom:var(--nf-pad)}
+.mir-team-thread>h2{margin-top:var(--nf-gap)}
+.mir-team-thread .nf-reply>div{flex:1;min-width:0}
 .mir-frame .mir-candidate{display:grid;gap:1cqw;text-align:left;min-width:0;width:100%;padding:3cqw;border-radius:3cqw;background:#202020}
 .mir-candidate-head,.mir-candidate-footer{display:flex;align-items:center;justify-content:space-between;gap:2cqw}
 .mir-candidate-head .mir-people{padding:0}
@@ -966,9 +965,8 @@ button.app-back-brand{left:16px;top:55px}
 .mir-candidate strong{font-size:4.2cqw;font-weight:500}
 .mir-candidate-description{font-size:3.1cqw;color:#ddd}
 .mir-candidate-head>span:last-child,.mir-candidate-footer{font-size:2.8cqw;color:#ccc}
-.mir-candidate-footer svg,.mir-feed-class svg{width:3.1cqw;height:3.1cqw}
+.mir-candidate-footer svg{width:3.1cqw;height:3.1cqw}
 .mir-team-body>.mir-feed-audience{margin:0 0 3cqw;font-size:2.9cqw;color:#c6c6c6}
-.mir-frame .mir-feed-class{display:inline-flex;align-items:center;gap:1cqw;margin-top:1.2cqw;min-height:6.5cqw;font-size:3.1cqw;text-decoration:underline;color:#ceff00}
 .mir-team-manage{margin-top:3cqw}
 .mir-team-manage summary{padding:2cqw 0;cursor:pointer;font-size:3.3cqw}
 .mir-team-body>p+.mir-name,.mir-name+.mir-name{margin-top:4cqw}
@@ -1184,16 +1182,16 @@ button.app-back-brand{left:16px;top:55px}
   color:#f4f4f4; text-align:left; font-size:var(--nf-body); font-weight:400; line-height:1.4;
 }
 .nf-compose-button svg {color:#cbff00;}
-.nf-stream {display:grid; gap:var(--nf-gap); padding-block:var(--nf-gap);}
+.nf-stream, .mir-private-feed {display:grid; gap:var(--nf-gap); padding-block:var(--nf-gap);}
 .nf-post {min-width:0; padding:var(--nf-pad) var(--nf-pad) 0; border-radius:var(--nf-radius); background:#1c1c1c; outline:none;}
 .nf-post:focus-visible {outline:2px solid #d2ff00; outline-offset:-2px;}
 .nf-author {display:flex; gap:var(--nf-small); align-items:center;}
 .nf-author strong,.nf-reply b {display:block; font-weight:500; font-size:var(--nf-name); line-height:1.3; color:white;}
 .nf-surface .nf-author small {display:block; color:#b9b9b9; font-size:var(--nf-note); line-height:1.4; letter-spacing:normal; font-weight:400;}
-.nf-surface .nf-copy,.nf-surface .nf-reply p {font-size:var(--nf-body); line-height:1.5; color:#ededed; margin:var(--nf-gap) 0 0; overflow-wrap:anywhere; white-space:pre-line;}
+.nf-surface .nf-copy,.nf-surface .nf-reply p,.nf-surface .nf-reply-copy {font-size:var(--nf-body); line-height:1.5; color:#ededed; margin:var(--nf-gap) 0 0; overflow-wrap:anywhere; white-space:pre-line;}
 .nf-surface .nf-reply {display:flex; align-items:flex-start; gap:var(--nf-small); border-left:2px solid #444; margin:var(--nf-gap) 0 0; padding-left:var(--nf-gap);}
 .nf-reply .nf-avatar {width:calc(var(--nf-avatar)*.72); height:calc(var(--nf-avatar)*.72);}
-.nf-surface .nf-reply p {margin:2px 0 0; font-size:calc(var(--nf-body)*.95); color:#d5d5d5;}
+.nf-surface .nf-reply p,.nf-surface .nf-reply-copy {margin:2px 0 0; font-size:calc(var(--nf-body)*.95); color:#d5d5d5;}
 .nf-post-actions {display:flex; gap:var(--nf-gap); align-items:center; border-top:1px solid #343434; margin-top:var(--nf-gap);}
 .nf-surface .nf-post-actions button,.nf-surface .nf-attach,.nf-surface .nf-prompts button {
   display:inline-flex; align-items:center; gap:calc(var(--nf-small)*.75); padding:0; min-height:var(--nf-tap);
@@ -1368,6 +1366,10 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
     ['strength-with-ben','Strength with Ben','Ben','Strength',null]
   ];
   const classes=rows.map(([id,name,trainer,category,minutes])=>({id,name,trainer,category,minutes}));
+  // The mobile browse lists use their own selection. Feed mentions and details use both catalogues.
+  const catalogue=classes.slice();
+  const byId=new Map(classes.map(entry=>[entry.id,entry]));
+  const mirrorArtwork=new Map();
   const defaults=classes.slice(4,12).map(c=>c.id);
   const kinds={'Strength':['Class','Workout'],'Mind & Body':['Yoga','Pilates','Mobility','Qigong'],Cardio:['HIIT','Dance','Dance Fit','Box Fit']};
   const exercises=[
@@ -1379,23 +1381,35 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
   const state={saved:[...defaults],releases:[]};
   try {
     const existing=JSON.parse(localStorage.getItem(storage)||'{}');
-    if(Array.isArray(existing.saved))state.saved=[...new Set(existing.saved.filter(id=>classes.some(c=>c.id===id)))];
+    if(Array.isArray(existing.saved))state.saved=[...new Set(existing.saved.filter(id=>typeof id==='string'))];
     if(Array.isArray(existing.releases))state.releases=existing.releases.filter(x=>releases[x]||x==='halfway');
   } catch {}
   const persist=()=>{try {localStorage.setItem(storage,JSON.stringify(state));}catch {}};
   function normal(value){return String(value||'').trim().toLowerCase().replace(/[’‘']/g,'').replace(/&/g,'and').replace(/[^a-z0-9]+/g,'');}
+  function registerMirrorClasses(entries){
+    for(const {id,name,trainer,category,minutes} of entries){
+      if(byId.has(id))continue;
+      const same=catalogue.find(entry=>normal(entry.name)===normal(name)&&normal(entry.trainer)===normal(trainer));
+      if(same){byId.set(id,same);continue;}
+      const entry={id,name,trainer,category,minutes};
+      catalogue.push(entry);
+      byId.set(id,entry);
+      mirrorArtwork.set(id,'mirror-assets/'+(id==='dumbbell-lunges'?'practice':id)+'.webp');
+    }
+    state.saved=[...new Set(state.saved.map(id=>byId.get(id)?.id).filter(Boolean))];
+  }
   function record(value,trainer){
     if(!value)return null;
     const [id,name,who]=typeof value==='string'?['',value,trainer]:[value.id,value.name||value.title,value.trainer||value.coach];
-    return classes.find(c=>id&&c.id===id)||classes.find(c=>c.id===name)||
-      classes.find(c=>(normal(c.name)===normal(name)||normal(c.name+' with '+c.trainer)===normal(name))&&(!who||normal(who)===normal(c.trainer)))||
+    return byId.get(id)||byId.get(name)||
+      catalogue.find(c=>(normal(c.name)===normal(name)||normal(c.name+' with '+c.trainer)===normal(name))&&(!who||normal(who)===normal(c.trainer)))||
       classes.find(c=>c.id.indexOf('strength-with-')===0&&who&&normal(c.trainer)===normal(who))||null;
   }
   function mentionedClasses(text){
     // Keep word boundaries so “confusion” cannot match “Fusion”.
     const words=value=>' '+String(value).toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim()+' ';
     const message=words(text);
-    const matches=classes.filter(c=>message.includes(words(c.name)));
+    const matches=catalogue.filter(c=>message.includes(words(c.name)));
     return matches.filter(c=>
       !matches.some(other=>other.id!==c.id && other.name===c.name) ||
       message.includes(words(c.trainer.split(' ')[0]))
@@ -1404,7 +1418,11 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
   const asset=p=>window.MAGIC_FILES?.[p]||p;
   const pic=id=>asset('explore-assets/'+id+'.webp');
   const unavailablePhotos=new Set(['agility-fit','iron-abs']);
-  function photo(name,trainer){const c=record(name,trainer);return c&&!unavailablePhotos.has(c.id)?pic(c.id):'';}
+  function photo(name,trainer){
+    const c=record(name,trainer);
+    if(!c||unavailablePhotos.has(c.id))return '';
+    return mirrorArtwork.has(c.id)?asset(mirrorArtwork.get(c.id)):pic(c.id);
+  }
   function artwork(c,cls=''){
     const src=photo(c);
     return src?'<img class="'+cls+'" src="'+esc(src)+'" alt="">':'<span class="mx-no-art '+cls+'" aria-hidden="true">'+esc(c.category)+'</span>';
@@ -1450,7 +1468,7 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
     return 'Strength';
   }
   function listData(name,filters){
-    let group=name==='Favourites'?state.saved.map(id=>classes.find(c=>c.id===id)).filter(Boolean):
+    let group=name==='Favourites'?state.saved.map(id=>byId.get(id)).filter(Boolean):
       classes.filter(c=>name==='Strength'?['Strength','Workout'].includes(c.category):(kinds[name]||[]).includes(c.category));
     const {tag='',duration='',trainer=''}=filters;
     if(tag)group=group.filter(c=>tag==='Class'?c.category==='Strength':c.category===tag);
@@ -1668,7 +1686,8 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
     }
     return true;
   }
-  window.MagicExplore={mount,isSaved,toggleSaved,favouritesChanged,photo,mentionedClasses,
+  window.MagicExplore={mount,isSaved,toggleSaved,favouritesChanged,photo,mentionedClasses,registerMirrorClasses,
+    classList(){return catalogue.map(entry=>({...entry}));},
     classInfo(id){const entry=record(id);return entry?{...entry}:null;}
   };
 })();
@@ -2143,7 +2162,6 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
   const paths = {
     reply:'<path d="M20 12a7.7 7.7 0 0 1-8 7.4c-1.2 0-2.4-.2-3.4-.7l-4.3 1.2 1.2-4A7.4 7.4 0 0 1 4 11.5 7.7 7.7 0 0 1 12 4a7.7 7.7 0 0 1 8 8Z"/>',
     heart:'<path d="M20.1 5.9a4.8 4.8 0 0 0-6.8 0L12 7.2l-1.3-1.3a4.8 4.8 0 1 0-6.8 6.8l7.1 7a1.4 1.4 0 0 0 2 0l7.1-7a4.8 4.8 0 0 0 0-6.8Z"/>',
-    write:'<path d="m5 15-.7 4.7 4.6-.8L20 7.7 16.2 4Z"/><path d="m14.3 5.9 3.8 3.8"/>',
     arrow:'<path d="m9 4 8 8-8 8"/>'
   };
   const icon = name => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths[name]+'</svg>';
@@ -2234,12 +2252,6 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
     }
     return [...examples,...(board(data).replies[id]||[])];
   }
-  function workoutMentions(item){
-    if(!item.text)return '';
-    return window.MagicExplore.mentionedClasses(item.text).map(id=>
-      window.MagicNewsFeed.workoutCard({workout:id},item.pick?'recommended':'mentioned')
-    ).join('');
-  }
   function mirrorPickAction(){
     const saved=window.MagicMirror?.hasPick();
     return '<div class="tb-class-actions"><button type="button" data-action="'+(saved?'open-mirror':'save-host-pick')+'">'+(saved?'Open on Mirror':'Save for my Mirror')+'</button></div>';
@@ -2250,15 +2262,14 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
     const streakText=item.author==='you'?'Your weekly goal is becoming a habit. Nice work!':item.author==='sam'?'Another week of showing up. Nice work, '+name+'!':item.author==='jo'?(item.weeks===1?'A first weekly goal in the books. Well done, '+name+'!':'Finding your rhythm, '+name+'. Well done!'):'A little consistency every week. Keep going, '+name+'!';
     const body=item.weeks?'<div class="nf-streak">'+streakFlame()+'<strong>'+item.weeks+'-week streak</strong></div><p class="nf-copy">'+esc(streakText)+'</p>':
       '<p class="nf-copy">'+esc(item.text)+'</p>';
-    return '<article class="tb-post'+(inThread?' nf-surface':'')+'"><div class="tb-author-row">'+byline(data,item.author)+time(item.at)+'</div>'+body+workoutMentions(item)+(item.pick?mirrorPickAction():'')+
-      '<div class="tb-post-actions"><button type="button" data-action="tb-cheer:'+item.id+'" aria-pressed="'+reacted+'">'+icon('heart')+(reacted?'Cheered':'Cheer')+'</button>'+
+    return '<article class="tb-post'+(inThread?' nf-surface':'')+'" aria-label="Post from '+esc(name)+'"><div class="tb-author-row">'+byline(data,item.author)+time(item.at)+'</div>'+body+window.MagicNewsFeed.workoutMentions(item)+(item.pick?mirrorPickAction():'')+
+      '<div class="nf-post-actions"><button type="button" data-action="tb-cheer:'+item.id+'" aria-pressed="'+reacted+'">'+icon('heart')+(reacted?'Cheered':'Cheer')+'</button>'+
       (inThread?'':'<button type="button" data-action="tb-thread:'+item.id+'">'+icon('reply')+'Reply'+(total?' · '+total:'')+'</button>')+'</div></article>';
   }
   function render(data,progress){
     const items=activity(data,progress);
     const emptyMessage='<p class="tb-empty">Class tips and replies from your team will appear here.</p>';
-    const portrait=window.MagicPortrait.image('you',person(data,'you').name);
-    return '<section class="tb-board nf-surface" aria-label="Team message board"><div class="tb-compose-bar"><div class="nf-composer"><span class="nf-avatar" aria-hidden="true">'+portrait+'</span><button data-action="tb-compose" class="nf-compose-button" type="button">Share with your team'+icon('write')+'</button></div>'+
+    return '<section class="tb-board nf-surface" aria-label="Team message board"><div class="tb-compose-bar">'+window.MagicNewsFeed.composer('app',true)+
       '<div class="tb-quick"><button type="button" data-action="tb-prompt:hello">Say hello</button><button type="button" data-action="tb-prompt:nudge">Ask for a cheer</button></div></div>'+
       '<div class="tb-feed" aria-label="Team updates">'+(items.length?items.map(item=>post(data,item)).join(''):emptyMessage)+'</div></section>';
   }
@@ -2275,7 +2286,7 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
     const state=ui(data),item=activity(data,progress).find(i=>i.id===state.thread);
     if(!item)return '<p class="mt-copy">This update is no longer available.</p><div class="mt-actions"><button class="mt-btn primary" data-action="back">Back to My Team</button></div>';
     const comments=replies(data,item.id),draft=state.replies[item.id]||'';
-    return post(data,item,true)+'<section class="tb-thread nf-surface"><h2>Replies</h2>'+comments.map(r=>'<div class="tb-reply"><div class="tb-author-row">'+byline(data,r.author)+time(r.at)+'</div><p>'+esc(r.text)+'</p>'+workoutMentions(r)+'</div>').join('')+
+    return post(data,item,true)+'<section class="tb-thread nf-surface"><h2>Replies</h2>'+comments.map(r=>'<div class="tb-reply"><div class="tb-author-row">'+byline(data,r.author)+time(r.at)+'</div><p class="nf-reply-copy">'+esc(r.text)+'</p>'+window.MagicNewsFeed.workoutMentions(r)+'</div>').join('')+
       field('reply',draft)+'<div class="tb-quick">'+Object.entries(replyPrompts).map(([key,text])=>'<button type="button" data-action="tb-reply-prompt:'+key+'">'+text+'</button>').join('')+'</div></section>'+send('reply','Post reply',draft);
   }
   function input(event,data){
@@ -2410,21 +2421,34 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
         '<span><small>Workout type</small><b>'+escape(category)+'</b></span>'+
         (post.score!=null?'<span><small>Class Score</small><b>'+escape(post.score)+'</b></span>':'')+'</span>')+'</button>';
   }
+  function postIntro(post){
+    return '<header class="nf-author">'+portrait(post.avatar,post.name)+'<div><strong>'+escape(post.name)+'</strong><small>'+escape(time(post))+'</small></div></header>'+
+      (post.weeks ? streak(post.weeks) : '')+(post.text ? '<p class="nf-copy">'+escape(post.text)+'</p>' : '');
+  }
+  function workoutMentions(item){
+    if(!item.text)return '';
+    const attachedId=item.workout ? window.MagicExplore.classInfo(item.workout)?.id : null;
+    return window.MagicExplore.mentionedClasses(item.text)
+      .filter(id=>id!==attachedId)
+      .map(id=>workoutCard({workout:id},item.pick?'recommended':'mentioned')).join('');
+  }
   function postCard(post,data){
     const id = escape(post.id), replyCount = replies(post,data).length;
     const cheered = !!data.cheered[post.id], tally = (post.cheers || 0) + Number(cheered);
     return '<article class="nf-post" aria-label="Post from '+escape(post.name)+'" data-nf-post="'+id+'" tabindex="-1">'+
-      '<header class="nf-author">'+portrait(post.avatar,post.name)+'<div><strong>'+escape(post.name)+'</strong><small>'+escape(time(post))+'</small></div></header>'+
-      (post.weeks ? streak(post.weeks) : '')+(post.text ? '<p class="nf-copy">'+escape(post.text)+'</p>' : '')+workoutCard(post)+
+      postIntro(post)+workoutCard(post)+workoutMentions(post)+
       '<div class="nf-post-actions"><button type="button" data-nf-action="cheer" data-nf-id="'+id+'" aria-pressed="'+cheered+'">'+icon('heart')+(cheered?'Cheered':'Cheer')+(tally?' · '+tally:'')+'</button>'+
       '<button type="button" data-nf-action="reply" data-nf-id="'+id+'">'+icon('reply')+'Reply'+(replyCount?' · '+replyCount:'')+'</button></div></article>';
   }
   function postList(data){ return posts(data).map(post=>postCard(post,data)).join(''); }
+  function composer(device,privateTeam=false){
+    const action=privateTeam?(device==='mirror'?'data-m="post-compose"':'data-action="tb-compose"'):'data-nf-action="compose"';
+    return '<div class="nf-surface nf-composer" data-nf-device="'+device+'">'+portrait('you',ownName())+
+      '<button class="nf-compose-button" '+action+' type="button">'+(privateTeam?'Share with your team':'Share an update')+icon('write')+'</button></div>';
+  }
   function render(device, discoveryHtml=''){
-    const composer = '<div class="nf-surface nf-composer" data-nf-device="'+device+'">'+portrait('you',ownName())+
-      '<button class="nf-compose-button" data-nf-action="compose" type="button">Share an update'+icon('write')+'</button></div>';
     const stream = '<section class="nf-surface nf-stream" aria-label="Community posts" data-nf-device="'+device+'">'+postList(read())+'</section>';
-    return composer+discoveryHtml+stream;
+    return composer(device)+discoveryHtml+stream;
   }
   function refresh(){
     const data=read();
@@ -2519,7 +2543,7 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
     if(action==='workout'){
       const info=window.MagicExplore.classInfo(target.dataset.nfWorkout);
       if(!info) return;
-      if(device==='mirror') window.MagicMirror.openFeedWorkout(info.id);
+      if(device==='mirror') window.MagicMirror.openFeedWorkout(info.id,target);
       else window.MagicNavigate({type:'workout',id:info.id,name:info.name,trainer:info.trainer});
       return;
     }
@@ -2556,7 +2580,7 @@ window.MagicRefLayout={"home":{"shift":509.6666666666667,"cut":684},"discover":{
     if(!e.newValue)memory=blank();
     refresh();
   });
-  window.MagicNewsFeed={render,workoutCard};
+  window.MagicNewsFeed={render,workoutCard,workoutMentions,composer,postIntro};
 })();
 
 </script><script>
@@ -5239,18 +5263,39 @@ QRCode.createBytes = function(buffer, rsBlocks) {
     if(!moves.length)return;
     classes.push({id:'my-workout',name:'My workout',trainer:'You',category:'Strength',focus:'Full Body',kind:'Workout',minutes:null,steps:moves});
   }
+  window.MagicExplore.registerMirrorClasses(classes);
+  // Older Mirrors kept favourites for Mirror-only classes separately from the app.
+  const oldFavourites=new Set(Array.isArray(state.saves)?state.saves:[]);
+  if(state.lungeFavourite)oldFavourites.add('dumbbell-lunges');
+  const sharedFavourites=[...oldFavourites].filter(id=>window.MagicExplore.classInfo(id));
+  if(sharedFavourites.length){
+    for(const id of sharedFavourites){
+      if(!window.MagicExplore.isSaved(id))window.MagicExplore.toggleSaved(id);
+      oldFavourites.delete(id);
+    }
+    state.saves=[...oldFavourites];delete state.lungeFavourite;persist();
+  }
   restoreCustom();
-  const byId=id=>classes.find(c=>c.id===id)||classes[0];
+  const feedClasses=new Map(window.MagicExplore.classList().map(info=>{
+    const native=classes.find(c=>c.id===info.id || (c.name===info.name && c.trainer===info.trainer));
+    return [info.id,native || {...info,steps:['Find your starting position','Follow '+info.trainer+' on screen','Finish the class']}];
+  }));
+  const byId=id=>classes.find(c=>c.id===id)||feedClasses.get(id)||classes[0];
   let view=state.session?(state.session.done?'complete':'workout'):'home';
   const remote=document.getElementById('mirror-remote');
-  let selected=byId(state.session?.id),device='app',timing,backTo='home',audioCtx,feedReturnScroll=0;
+  let selected=byId(state.session?.id),device='app',timing,backTo='home',audioCtx,feedReturn;
   const images=window.MAGIC_FILES;
   const art=id=>images['mirror-assets/'+id+'.webp'];
   const photo=c=>art(c.id)||((c.id==='dumbbell-lunges'||c.id==='my-workout')?art('practice'):window.MagicExplore.photo(c.id));
+  function classImage(c,alt=''){
+    const src=photo(c);
+    return src?'<img alt="'+alt+'" src="'+src+'">':'';
+  }
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const iconPaths={home:'<path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/>',classes:'<path d="M3 4h7v7H3zm11 0h7v7h-7zM3 15h7v6H3zm11 0h7v6h-7z"/>',heart:'<path d="M20 5c-3-3-6-1-8 1-3-3-6-4-9-1-2 3-1 6 1 9l8 7 8-7c3-3 3-6 0-9z"/>',settings:'<path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="10" cy="18" r="2"/>',back:'<path d="m15 4-8 8 8 8"/>',play:'<path d="m8 4 12 8-12 8z"/>',pause:'<path d="M8 5v14M16 5v14"/>',check:'<path d="m4 12 5 5L20 6"/>'};
   Object.assign(iconPaths,{
     next:'<path d="m9 5 7 7-7 7"/>',
+    reply:'<path d="M21 11a8 8 0 0 1-8.5 8 11 11 0 0 1-3.7-.7L4 20l1.4-4.1A7.8 7.8 0 0 1 4 11a8 8 0 0 1 8.5-8A8 8 0 0 1 21 11Z"/>',
     classes:'<circle cx="12" cy="4" r="2"/><path d="M4 8l4-4m12 4-4-4M5 15l5-3 2 8 2-8 5 3M2 11h20"/>',
     people:'<circle cx="12" cy="8" r="3"/><path d="M6.5 19v-1.6c0-3 2.5-5 5.5-5s5.5 2 5.5 5V19"/><circle cx="5.6" cy="8.7" r="2.1"/><circle cx="18.4" cy="8.7" r="2.1"/><path d="M1.8 17.5v-.8c0-2.2 1.4-3.8 3.7-4m16.7 4.8v-.8c0-2.2-1.4-3.8-3.7-4"/>',
     stats:'<path d="M4 20V10h3v10zm6 0V4h3v16zm6 0v-7h3v7z" fill="currentColor" stroke="none"/>',
@@ -5278,7 +5323,7 @@ QRCode.createBytes = function(buffer, rsBlocks) {
   }
   const label=c=>[c.category.toUpperCase(),c.minutes?c.minutes+' MIN':'',c.focus?.toUpperCase()].filter(Boolean).join(' • ');
   const family=c=>['Yoga','Pilates','Mobility','Qigong'].includes(c.category)?'Mind & Body':c.category==='Strength'?'Strength':'Cardio';
-  const tile=(c,tag='')=>'<article class="mir-item" data-family="'+family(c)+'">'+btn('class-'+c.id,'<div class="mir-cover"><img alt="" src="'+photo(c)+'">'+(tag?'<em>'+tag+'</em>':'')+'</div><small>'+esc(label(c))+'</small><b>'+esc(c.name)+'</b><span>'+esc(c.trainer)+'</span>','mir-tile')+btn('save-'+c.id,icon('heart'),'mir-tile-heart'+(isFav(c)?' saved':''),(isFav(c)?'Remove ':'Save ')+c.name+(isFav(c)?' from':' to')+' favourites')+'</article>';
+  const tile=(c,tag='')=>'<article class="mir-item" data-family="'+family(c)+'">'+btn('class-'+c.id,'<div class="mir-cover">'+classImage(c)+(tag?'<em>'+tag+'</em>':'')+'</div><small>'+esc(label(c))+'</small><b>'+esc(c.name)+'</b><span>'+esc(c.trainer)+'</span>','mir-tile')+btn('save-'+c.id,icon('heart'),'mir-tile-heart'+(isFav(c)?' saved':''),(isFav(c)?'Remove ':'Save ')+c.name+(isFav(c)?' from':' to')+' favourites')+'</article>';
   const row=(items,featured=false)=>'<div class="mir-row'+(featured?' mir-featured-row':'')+'">'+items.join('')+'</div>';
   const footer=(...els)=>'<footer class="mir-actions">'+els.join('')+'</footer>';
   const titleRow=(title,action,text='View all',buttonClass='mir-link')=>'<div class="mir-heading"><h2>'+esc(title)+'</h2>'+(action?btn(action,text,buttonClass):'')+'</div>';
@@ -5504,7 +5549,7 @@ QRCode.createBytes = function(buffer, rsBlocks) {
   const groups={'Strength':['All','Full Body','Upper Body','Lower Body','Core'],'Mind & Body':['All','Yoga','Pilates','Mobility','Qigong'],'Cardio':['All','Box Fit','Dance Fit']};
   const matching=(group,kind)=>classes.filter(c=>family(c)===group&&(!kind||c.kind===kind)&&(!sectionFilters[group]||sectionFilters[group]==='All'||c.focus===sectionFilters[group]));
   function browse(){
-    if(view==='heart')return header()+'<div class="mir-body"><h1>Favourites</h1>'+grid(classes.filter(isFav),'Save a class using the heart on its cover.')+'</div>';
+    if(view==='heart')return header()+'<div class="mir-body"><h1>Favourites</h1>'+grid([...new Set([...classes,...feedClasses.values()])].filter(isFav),'Save a class using the heart on its cover.')+'</div>';
     const sections=Object.entries(groups).map(([group,options])=>{
       const strength=group==='Strength';
       const list=matching(group,'Class').sort((a,b)=>Number(!art(a.id))-Number(!art(b.id)));
@@ -5521,14 +5566,13 @@ QRCode.createBytes = function(buffer, rsBlocks) {
     const items=release?['new-core','new-mobility','new-strength','christmas-kick-off','christmas-party'].map(byId):instructor?classes.filter(c=>c.trainer===coach):matching(collection.startsWith('Strength')?'Strength':collection,collection.endsWith('workouts')?'Workout':collection.endsWith('classes')?'Class':null);
     return '<header class="mir-top">'+back()+'</header><div class="mir-body"><h1>'+esc(release?'New Releases':instructor?'Train with '+coach:collection)+'</h1>'+grid(items,'Try another filter in Classes.')+'</div>';
   }
-  function isFav(c){return c.id==='dumbbell-lunges'?!!state.lungeFavourite:window.MagicExplore.photo(c.id)?window.MagicExplore.isSaved(c.id):!!state.saves?.includes(c.id);}
+  function isFav(c){return window.MagicExplore.classInfo(c.id)?window.MagicExplore.isSaved(c.id):!!state.saves?.includes(c.id);}
   function toggleFav(c){
-    if(c.id==='dumbbell-lunges')state.lungeFavourite=!state.lungeFavourite;
-    else if(window.MagicExplore.photo(c.id))window.MagicExplore.toggleSaved(c.id);
+    if(window.MagicExplore.classInfo(c.id))window.MagicExplore.toggleSaved(c.id);
     else {const saves=state.saves||[];state.saves=saves.includes(c.id)?saves.filter(id=>id!==c.id):[...saves,c.id];}
     persist();
   }
-  function detail(){return '<header class="mir-top">'+back()+btn('favourite',icon('heart'),'mir-icon'+(isFav(selected)?' active':''),isFav(selected)?'Remove from favourites':'Add to favourites')+'</header><div class="mir-detail"><img alt="" src="'+photo(selected)+'"><small>'+esc(label(selected))+'</small><h1>'+esc(selected.name)+'</h1><p>with '+esc(selected.trainer)+'</p><section class="mir-outline"><h2>In this preview</h2><ol>'+selected.steps.map(move=>'<li>'+esc(move)+'</li>').join('')+'</ol></section></div>'+footer(btn('prepare','Start class','mir-primary'));}
+  function detail(){return '<header class="mir-top">'+back()+btn('favourite',icon('heart'),'mir-icon'+(isFav(selected)?' active':''),isFav(selected)?'Remove from favourites':'Add to favourites')+'</header><div class="mir-detail">'+classImage(selected)+'<small>'+esc(label(selected))+'</small><h1>'+esc(selected.name)+'</h1><p>with '+esc(selected.trainer)+'</p><section class="mir-outline"><h2>In this preview</h2><ol>'+selected.steps.map(move=>'<li>'+esc(move)+'</li>').join('')+'</ol></section></div>'+footer(btn('prepare','Start class','mir-primary'));}
   function setup(){return '<header class="mir-top">'+back()+btn('setup-help',icon('info'),'mir-icon','Positioning tips')+'</header><div class="mir-setup"><h1>Position your entire body in the camera feed.</h1><figure><img src="'+art('set-up')+'" alt="Full-body positioning example with a pose outline and green alignment band"><figcaption>Example camera view</figcaption></figure><p>'+(help?'Step back until your head and feet fit inside the frame. Leave space to move on both sides.':'Your camera view stays private. This preview uses the supplied positioning image.')+'</p></div>'+footer(btn('begin','Begin preview','mir-primary'));}
   function challengePage(){
     return '<header class="mir-top">'+back()+'</header><div class="mir-body"><img class="mir-banner" src="'+images['explore-assets/challenge.webp']+'" alt="12 Days of MAGIC"><h1>12 Days of MAGIC</h1><p>Follow the December series with Sarah. Start with the opening class and explore the upcoming sessions.</p>'+titleRow('Your classes')+row([tile(byId('christmas-kick-off')),tile(byId('christmas-party'))])+titleRow('Coming up')+row(challengeDays.map(([d,cat,min])=>imageCard('day-'+d,images['explore-assets/dec-'+d+'.webp'],cat+' • '+min+' MIN','Coming soon',d+' Dec')))+'</div>'+footer(btn('join-challenge',state.challenge?'Leave challenge':'Join challenge',state.challenge?'mir-secondary':'mir-primary'));
@@ -5550,19 +5594,20 @@ QRCode.createBytes = function(buffer, rsBlocks) {
     }
     return teamHeader('My Progress')+teamBody('<h1>Weekly milestones</h1><p>Each milestone you earn is yours to keep.</p><div class="mir-awards">'+awards+'</div><section class="mir-award-detail" aria-live="polite">'+window.MagicProgress.milestoneDetail(selected,p)+'</section>'+perk);
   }
+  function teamPostContent(profile,item){
+    const {name,avatar,detail}=teamBoard.person(profile,item.author);
+    return window.MagicNewsFeed.postIntro({name,avatar,time:item.at?'':detail,at:item.at,text:item.text,weeks:item.weeks})+
+      window.MagicNewsFeed.workoutMentions(item);
+  }
   function teamUpdates(profile){
     const reactions=teamBoard.board(profile).reactions;
-    const composer='<div class="nf-surface nf-composer" data-nf-device="mirror"><span class="nf-avatar">'+
-      window.MagicPortrait.image('you',profile.name)+'</span>'+btn('post-compose','Share with your team','nf-compose-button')+'</div>';
+    const composer=window.MagicNewsFeed.composer('mirror',true);
     const posts=teamBoard.activity(profile,team.personalProgress()).map(item=>{
-      const {name,avatar}=teamBoard.person(profile,item.author);
+      const {name}=teamBoard.person(profile,item.author);
       const count=teamBoard.replies(profile,item.id).length;
-      const body=item.weeks?name+' reached a '+item.weeks+'-week streak.':item.text;
-      const classLink=item.pick?btn('start-pick',esc(classes[0].name)+' · '+classes[0].minutes+' min '+icon('next'),'mir-feed-class'):'';
-      return '<article class="nf-post" aria-label="Post from '+esc(name)+'"><header class="nf-author"><span class="nf-avatar">'+
-        window.MagicPortrait.image(avatar,name)+'</span><strong>'+esc(name)+'</strong></header><p class="nf-copy">'+esc(body)+'</p>'+classLink+
+      return '<article class="nf-post"'+(item.pick?' data-mir-host-pick':'')+' aria-label="Post from '+esc(name)+'">'+teamPostContent(profile,item)+
         '<div class="nf-post-actions"><button type="button" data-m="cheer-'+esc(item.id)+'" aria-pressed="'+!!reactions[item.id]+'">'+icon('heart')+(reactions[item.id]?'Cheered':'Cheer')+'</button>'+
-        btn('thread-'+esc(item.id),'Reply'+(count?' · '+count:''))+'</div></article>';
+        btn('thread-'+esc(item.id),icon('reply')+'Reply'+(count?' · '+count:''))+'</div></article>';
     }).join('');
     return composer+'<section class="nf-surface mir-private-feed" data-nf-device="mirror" aria-label="Team news feed">'+
       (posts||'<p>Share a message to start your team’s feed.</p>')+'</section>';
@@ -5572,8 +5617,11 @@ QRCode.createBytes = function(buffer, rsBlocks) {
     const m=member(),board=window.MagicTeamBoard;
     if(!m.joined)return teamCommunity();
     const item=reply?board.activity(m,team.personalProgress()).find(i=>i.id===threadId):null;
-    const message=item?'<section class="mir-update"><b>'+esc(board.person(m,item.author).name)+'</b><p>'+esc(item.weeks?item.weeks+'-week streak':item.text)+'</p></section><h2>Replies</h2>'+
-      board.replies(m,threadId).map(r=>'<div class="mir-update"><b>'+esc(board.person(m,r.author).name)+'</b><p>'+esc(r.text)+'</p></div>').join(''):'';
+    const message=item?'<div class="nf-surface mir-team-thread" data-nf-device="mirror"><article class="nf-post"'+(item.pick?' data-mir-host-pick':'')+'>'+teamPostContent(m,item)+'</article><h2>Replies</h2>'+
+      board.replies(m,threadId).map(r=>{
+        const {name,avatar}=board.person(m,r.author);
+        return '<div class="nf-reply"><span class="nf-avatar" aria-hidden="true">'+window.MagicPortrait.image(avatar,name)+'</span><div><b>'+esc(name)+'</b><p>'+esc(r.text)+'</p>'+window.MagicNewsFeed.workoutMentions(r)+'</div></div>';
+      }).join('')+'</div>':'';
     return teamHeader('My Team')+teamBody('<h1>'+(reply?'Team conversation':'Share with My Team')+'</h1>'+message+'<label class="mir-message-label">'+(reply?'Your reply':'Your message')+'<textarea id="mir-message" maxlength="280" rows="3">'+esc(draftText)+'</textarea></label>'+
       (reply?btn('fill-cheer','Cheering you on!','mir-secondary'):'')+'<p>Your team can read this when you post it.</p>')+footer(btn('back','Cancel','mir-secondary'),'<button class="mir-primary" data-m="post-send" '+(draftText.trim()?'':'disabled')+'>'+(reply?'Post reply':'Post to My Team')+'</button>');
   }
@@ -5596,9 +5644,9 @@ QRCode.createBytes = function(buffer, rsBlocks) {
     const seconds=(total-session.step-1)*8+session.left;
     const strength=selected.category==='Strength';
     return '<header class="mir-hud"><div>'+btn('exit',icon('back'),'mir-icon','Leave workout')+'<span>Face forward</span></div><div class="mir-ring" style="--arc:'+Math.round((8-session.left)/8*360)+'deg"><b>'+(strength?String(8-session.left).padStart(2,'0'):session.left)+'</b><small>'+(strength?'REPS':'SEC')+'</small></div><section><progress max="'+(total*8)+'" value="'+(total*8-seconds)+'"></progress><small>Preview remaining</small><strong class="mir-time">'+seconds+'s</strong></section></header>'+
-      '<div class="mir-live"><div class="mir-cue"><span aria-hidden="true">↗</span><h1>'+esc(selected.steps[session.step])+'</h1></div><img alt="Instructor movement reference" src="'+photo(selected)+'"><p>'+ (session.paused?'Paused':esc(selected.name)+' · '+esc(selected.trainer))+'</p></div>'+
+      '<div class="mir-live"><div class="mir-cue"><span aria-hidden="true">↗</span><h1>'+esc(selected.steps[session.step])+'</h1></div>'+classImage(selected,'Instructor movement reference')+'<p>'+ (session.paused?'Paused':esc(selected.name)+' · '+esc(selected.trainer))+'</p></div>'+
       (strength?'<div class="mir-weight">'+btn('weight-down','−','mir-icon','Reduce example dumbbell weight')+'<b>'+Number(session.weight||0)+' kg × 2</b>'+btn('weight-up','＋','mir-icon','Increase example dumbbell weight')+'</div>':'')+
-      '<div class="mir-hud-bottom"><div><b>'+String(session.step+1).padStart(2,'0')+' / '+String(total).padStart(2,'0')+'</b><small>MOVEMENT</small></div><div><b>'+esc(selected.focus)+'</b><small>FOCUS</small></div><div><b>Simulated</b><small>TRACKING</small></div></div>'+
+      '<div class="mir-hud-bottom"><div><b>'+String(session.step+1).padStart(2,'0')+' / '+String(total).padStart(2,'0')+'</b><small>MOVEMENT</small></div><div><b>'+esc(selected.focus||selected.category)+'</b><small>FOCUS</small></div><div><b>Simulated</b><small>TRACKING</small></div></div>'+
       footer(btn('pause',icon(session.paused?'play':'pause')+(session.paused?'Resume':'Pause'),'mir-secondary'),btn('next',session.step===total-1?'Finish preview':'Next movement','mir-primary'));
   }
   function finish(){
@@ -5672,7 +5720,7 @@ QRCode.createBytes = function(buffer, rsBlocks) {
   }
   function onAction(action){
     const oldView=view, oldScroll=surface.querySelector('.mir-body')?.scrollTop||0;
-    if(action.startsWith('class-')){backTo=view;selected=byId(action.slice(6));view='detail';}
+    if(action.startsWith('class-')){feedReturn=null;backTo=view;selected=byId(action.slice(6));view='detail';}
     else if(action.startsWith('save-')&&action!=='save-workout'){toggleFav(byId(action.slice(5)));}
     else if(action.startsWith('chip-')){const [group,value]=action.slice(5).split('|');sectionFilters[group]=value;}
     else if(action.startsWith('all-')){collection=action.slice(4);view='collection';}
@@ -5745,7 +5793,7 @@ QRCode.createBytes = function(buffer, rsBlocks) {
         if(!draftMoves.length)return;
         state.customWorkout={moves:[...draftMoves]};persist();
         const existing=classes.findIndex(c=>c.id==='my-workout');if(existing>=0)classes.splice(existing,1);
-        restoreCustom();selected=byId('my-workout');backTo='classes';view='detail';break;
+        restoreCustom();selected=byId('my-workout');feedReturn=null;backTo='classes';view='detail';break;
       }
       case 'back':{
         if(view==='team-search')clearTimeout(teamSearchTimer);
@@ -5757,7 +5805,7 @@ QRCode.createBytes = function(buffer, rsBlocks) {
       case 'favourite':toggleFav(selected);break;
       case 'start-community-class':selected=weeklyCommunityClass();pickSource='community';pickOrigin=view;help=false;view='setup';break;
       case 'start-pick':selected=classes[0];pickSource='team';pickOrigin=view;help=false;view='setup';break;
-      case 'prepare':pickSource='catalogue';pickOrigin='detail';help=false;view='setup';break;
+      case 'prepare':pickSource=feedReturn?.hostPick?'team':'catalogue';pickOrigin='detail';help=false;view='setup';break;
       case 'begin':if(state.sound)audioOn();start();return;
       case 'pause':case 'resume':state.session.paused=action==='pause'?!state.session.paused:false;view='workout';persist();startTimer();break;
       case 'weight-up':case 'weight-down':state.session.weight=Math.max(0,Math.min(50,(state.session.weight||0)+(action==='weight-up'?1:-1)));persist();break;
@@ -5769,9 +5817,11 @@ QRCode.createBytes = function(buffer, rsBlocks) {
     }
     render();
     if(view===oldView){const body=surface.querySelector('.mir-body');if(body)body.scrollTop=oldScroll;}
-    if(action==='back'&&oldView==='detail'&&view==='community'){
+    if(action==='back'&&oldView==='detail'&&feedReturn){
       const feed=surface.querySelector('.mir-body');
-      if(feed)feed.scrollTop=feedReturnScroll;
+      surface.querySelectorAll('[data-nf-workout]')[feedReturn.tile]?.focus({preventScroll:true});
+      if(feed)feed.scrollTop=feedReturn.scroll;
+      feedReturn=null;
     }
   }
   surface.oninput=e=>{if(e.target.id==='mir-message'){draftText=e.target.value;surface.querySelector('[data-m="post-send"]').disabled=!draftText.trim();}if(e.target.id==='mirror-display-name'&&teamDraft)teamDraft.name=e.target.value; if(e.target.id==='mirror-team-name'&&teamDraft){teamDraft.teamName=e.target.value;surface.querySelector('[data-m="mirror-privacy"]').disabled=!teamDraft.teamName.trim();}};
@@ -5782,10 +5832,13 @@ QRCode.createBytes = function(buffer, rsBlocks) {
   remote.onclick=e=>{const b=e.target.closest('button[data-m]');if(!b)return;if(b.dataset.m==='show')setDevice('mirror');else onAction(b.dataset.m);};
   window.MagicMirror={
     openNewsFeed(){view='community';setDevice('mirror');},
-    openFeedWorkout(id){
-      if(device!=='mirror'||view!=='community'||!classes.some(item=>item.id===id))return false;
-      feedReturnScroll=surface.querySelector('.mir-body')?.scrollTop||0;
-      onAction('class-'+id);
+    openFeedWorkout(id,trigger){
+      const workout=feedClasses.get(id);
+      if(device!=='mirror'||!['community','my-team','thread'].includes(view)||!workout)return false;
+      feedReturn={scroll:surface.querySelector('.mir-body')?.scrollTop||0,
+        tile:[...surface.querySelectorAll('[data-nf-workout]')].indexOf(trigger),
+        hostPick:!!trigger?.closest('[data-mir-host-pick]')};
+      backTo=view;selected=workout;view='detail';render();
       return true;
     },
     savePick(){state.pick=true;persist();},
